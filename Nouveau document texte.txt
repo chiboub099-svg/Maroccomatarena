@@ -1,0 +1,1 @@
+Souhaitez-vous que je poursuive l'implémentation du JavaScript pour rendre les filtres de products.html totalement opérationnels, ou préférez-vous que je commence directement par la création de la fiche produit product.html ?

@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Disallow private / dynamic pages
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /account.html
+Disallow: /*.json$
+Disallow: /*.xml$
+Disallow: /search.html?q=*
+Disallow: /product.html?id=*
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 10
+
+# Sitemap
+Sitemap: https://combatarena.ma/sitemap.xml
+
+# Host
+Host: https://combatarena.ma

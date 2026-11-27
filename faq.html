@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - FAQ complète : commande, paiement, livraison, retours, tailles, produits, compte client. Recherche instantanée.">
+    <title>FAQ - Questions Fréquentes | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .faq-page { padding: var(--space-3xl) 0 var(--space-4xl); }
+        .faq-hero {
+            text-align: center;
+            padding: var(--space-4xl) 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232, 62, 62, 0.1) 0%, transparent 70%),
+                var(--ufc-black);
+            margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--container-padding)) var(--space-4xl);
+            padding-left: var(--container-padding);
+            padding-right: var(--container-padding);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+        .faq-search {
+            max-width: 600px;
+            margin: 0 auto var(--space-2xl);
+        }
+        .search-input-wrapper {
+            position: relative;
+        }
+        .search-input-wrapper svg {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            color: var(--ufc-gray);
+            pointer-events: none;
+        }
+        .faq-search-input {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            font-family: var(--font-arabic);
+            font-size: 1rem;
+            color: var(--ufc-white);
+            transition: all var(--transition-fast);
+        }
+        body.lang-fr .faq-search-input { font-family: var(--font-latin); }
+        .faq-search-input:focus { outline: none; border-color: var(--ufc-red); box-shadow: 0 0 0 3px var(--ufc-red-glow); }
+        .faq-search-input::placeholder { color: var(--ufc-gray-dark); }
+        .faq-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-bottom: var(--space-2xl);
+        }
+        .faq-category-btn {
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--ufc-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+        body.lang-fr .faq-category-btn { font-family: var(--font-latin); }
+        .faq-category-btn:hover,
+        .faq-category-btn.active {
+            background: var(--ufc-red);
+            border-color: var(--ufc-red);
+            color: var(--ufc-white);
+        }
+        .faq-section {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-xl);
+            overflow: hidden;
+        }
+        .faq-category-header {
+            padding: var(--space-lg) var(--space-xl);
+            background: var(--ufc-black);
+            border-bottom: 1px solid var(--ufc-gray-border);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        .faq-category-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(232, 62, 62, 0.1);
+            border: 1px solid var(--ufc-red);
+            border-radius: var(--radius-sm);
+            color: var(--ufc-red);
+        }
+        .faq-category-icon svg { width: 22px; height: 22px; }
+        .faq-category-header h2 {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--ufc-white);
+            margin: 0;
+        }
+        body.lang-fr .faq-category-header h2 { font-family: var(--font-latin); }
+        .faq-count { font-size: 0.8rem; color: var(--ufc-gray); font-family: var(--font-latin); }
+        .faq-list { padding: var(--space-md); }
+        .faq-item {
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md) var(--space-lg);
+            background: var(--ufc-black);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+        .faq-question:hover { background: rgba(232, 62, 62, 0.05); }
+        .faq-question h3 {
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--ufc-white);
+            margin: 0;
+            flex: 1;
+        }
+        body.lang-fr .faq-question h3 { font-family: var(--font-latin); }
+        .faq-question svg {
+            width: 20px;
+            height: 20px;
+            color: var(--ufc-gold);
+            transition: transform var(--transition-fast);
+            flex-shrink: 0;
+            margin-right: var(--space-md);
+        }
+        .faq-item.open .faq-question svg { transform: rotate(180deg); }
+        .faq-answer {
+            padding: 0 var(--space-lg);
+            max-height: 0;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        .faq-item.open .faq-answer {
+            padding: var(--space-md) var(--space-lg);
+            max-height: 500px;
+        }
+        .faq-answer p { color: var(--ufc-gray); line-height: 1.7; margin: 0; }
+        .faq-answer a { color: var(--ufc-gold); text-decoration: underline; }
+        .faq-answer a:hover { color: var(--ufc-red); }
+        .faq-answer ul { padding-right: var(--space-xl); margin: var(--space-md) 0; }
+        .faq-answer li { margin-bottom: var(--space-sm); color: var(--ufc-gray); line-height: 1.7; }
+        .faq-answer table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-md) 0;
+        }
+        .faq-answer th, .faq-answer td {
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--ufc-gray-border);
+            text-align: center;
+        }
+        .faq-answer th {
+            background: var(--ufc-black);
+            font-weight: 600;
+            color: var(--ufc-white);
+        }
+        .faq-answer td { color: var(--ufc-gray); }
+        .no-results {
+            text-align: center;
+            padding: var(--space-4xl);
+            color: var(--ufc-gray);
+        }
+        .no-results svg { width: 64px; height: 64px; margin-bottom: var(--space-lg); opacity: 0.5; }
+        .contact-cta {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-2xl);
+            text-align: center;
+            margin-top: var(--space-2xl);
+        }
+        .contact-cta h3 { color: var(--ufc-white); margin-bottom: var(--space-md); }
+        .contact-cta p { color: var(--ufc-gray); margin-bottom: var(--space-xl); }
+        .contact-cta .btn-group { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; }
+        @media (max-width: 768px) {
+            .faq-categories { overflow-x: auto; padding-bottom: var(--space-sm); justify-content: flex-start; }
+            .faq-category-btn { flex-shrink: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar"><span class="announcement-text">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span></div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue"><span class="lang-current">AR</span><span class="lang-divider">/</span><span class="lang-other">FR</span></button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="cartCount" style="display: none;">0</span></a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a>
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown"><button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">DISCIPLINES ▼</button><ul class="dropdown-menu" role="menu"><li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li><li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li><li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li><li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li><li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li></ul></li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+                <div class="nav-search"><form class="search-form" role="search" action="search.html"><label for="searchInput" class="sr-only">Rechercher des produits</label><input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off"><button type="submit" class="search-btn" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button></form></div>
+            </div>
+        </nav>
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></div>
+    </header>
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile"><div class="mobile-nav-header"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span></a><button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button></div><nav class="mobile-nav-menu"><ul><li><a href="index.html">Accueil</a></li><li class="mobile-dropdown"><button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button><ul class="mobile-dropdown-menu"><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></li><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promos</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></nav><div class="mobile-nav-footer"><button class="lang-toggle" id="mobileLangToggle">AR / FR</button></div></aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <section class="faq-hero" aria-labelledby="faq-title">
+        <div class="container"><div class="contact-hero-content"><div class="hero-badge"><span class="badge-text">QUESTIONS FRÉQUENTES</span></div><h1 id="faq-title" class="section-title" style="font-size: clamp(2rem, 5vw, 3rem);"><span class="title-line" data-text="RÉPONSES">RÉPONSES</span><span class="title-line title-accent" data-text="RAPIDES">RAPIDES</span></h1><p style="color: var(--ufc-white-muted); max-width: 600px; margin: var(--space-lg) auto 0;">Trouvez votre réponse en secondes. Sinon, on vous répond sous 2h.</p></div></div>
+    </section>
+
+    <main class="faq-page" role="main">
+        <div class="container">
+            <!-- Search -->
+            <div class="faq-search" role="search" aria-label="Rechercher dans la FAQ">
+                <div class="search-input-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="search" class="faq-search-input" id="faqSearch" placeholder="Tapez votre question... (ex: livraison, taille gants, retour, paiement)" autocomplete="off" aria-label="Rechercher dans la FAQ">
+                </div>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="faq-categories" role="tablist" aria-label="Filtrer par catégorie">
+                <button class="faq-category-btn active" data-category="all" role="tab" aria-selected="true">TOUT</button>
+                <button class="faq-category-btn" data-category="commande" role="tab" aria-selected="false">COMMANDE</button>
+                <button class="faq-category-btn" data-category="paiement" role="tab" aria-selected="false">PAIEMENT</button>
+                <button class="faq-category-btn" data-category="livraison" role="tab" aria-selected="false">LIVRAISON</button>
+                <button class="faq-category-btn" data-category="retours" role="tab" aria-selected="false">RETOURS</button>
+                <button class="faq-category-btn" data-category="tailles" role="tab" aria-selected="false">TAILLES</button>
+                <button class="faq-category-btn" data-category="produits" role="tab" aria-selected="false">PRODUITS</button>
+                <button class="faq-category-btn" data-category="compte" role="tab" aria-selected="false">COMPTE</button>
+            </div>
+
+            <!-- FAQ Sections (injected by JS) -->
+            <div id="faqContainer"></div>
+
+            <!-- No Results -->
+            <div class="no-results" id="noResults" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <h3>Aucun résultat</h3>
+                <p>Essayez d'autres mots-clés ou <a href="contact.html" style="color: var(--ufc-gold);">contactez-nous</a></p>
+            </div>
+
+            <!-- Contact CTA -->
+            <section class="contact-cta" aria-labelledby="contact-cta-title">
+                <h3 id="contact-cta-title">PAS TROUVÉ VOTRE RÉPONSE ?</h3>
+                <p>Notre équipe de combattants & coachs vous répond personnellement sous 2h ouvrées.</p>
+                <div class="btn-group">
+                    <a href="contact.html" class="btn btn-primary"><span>CONTACTER LE SUPPORT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+                    <a href="https://wa.me/212600000000" target="_blank" rel="noopener" class="btn btn-secondary"><span>WHATSAPP INSTANTANÉ</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.78 11.78 0 0 0 12 2C6.48 2 2 6.48 2 12c0 1.74.43 3.36 1.18 4.81L2 22l5.41-1.42A11.78 11.78 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zM12 18c-1.1 0-2-.42-2.7-1.13l-2.3.7.76-2.41A9.76 9.76 0 0 1 4 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8z"/></svg></a>
+                    <a href="tel:+212522000000" class="btn btn-outline"><span>APPELER 05 22 00 00 00</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.94 12.94 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.94 12.94 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a><p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p><div class="social-links"><a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/><path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/></svg></a><a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9"/></svg></a></div></div><nav class="footer-nav" aria-label="Liens rapides"><h4>LIENS RAPIDES</h4><ul><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promotions</a></li><li><a href="products.html?cat=new">Nouveautés</a></li><li><a href="products.html?cat=bestsellers">Best-sellers</a></li></ul></nav><nav class="footer-nav" aria-label="Disciplines"><h4>DISCIPLINES</h4><ul><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></nav><nav class="footer-nav" aria-label="Service client"><h4>SERVICE CLIENT</h4><ul><li><a href="contact.html">Contactez-nous</a></li><li><a href="shipping.html">Livraison & Retours</a></li><li><a href="faq.html">FAQ</a></li><li><a href="tracking.html">Suivre ma commande</a></li><li><a href="size-guide.html">Guide des tailles</a></li></ul></nav><div class="footer-contact"><h4>CONTACT</h4><address><p><strong>Combat Arena Maroc</strong></p><p>📍 Hay Riad, Agdal, Rabat</p><p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p><p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p><p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p></address></div></div></div></div><div class="footer-bottom"><div class="container"><div class="footer-bottom-content"><p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p><div class="footer-legal"><a href="terms.html">CGV</a><a href="privacy.html">Confidentialité</a><a href="legal.html">Mentions légales</a></div><div class="payment-methods" aria-label="Moyens de paiement acceptés"><span class="payment-label">Paiements :</span><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon"><span class="payment-cod">💵 Espèces à la livraison</span></div></div></div></div></footer>
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg></button>
+    <script src="script.js"></script>
+    <script>
+    (function() {
+        'use strict';
+
+        const faqData = {
+            commande: [
+                { q: "Comment passer commande ?", a: "Ajoutez vos produits au panier, cliquez sur 'Commander', choisissez compte ou invité, remplissez les adresses, sélectionnez livraison + paiement, validez. Confirmation email instantanée." },
+                { q: "Puis-je modifier ma commande après validation ?", a: "Uniquement avant expédition. Contactez-nous immédiatement (email/WhastApp) avec votre n° commande. Une fois expédiée, modification impossible." },
+                { q: "Commande sans compte (invité) possible ?", a: "Oui, option 'Continuer en invité' au moment de l'identification. Vous recevez quand même le suivi par email. Compte recommandé pour historique + fidélité." },
+                { q: "Produit en rupture, que faire ?", a: "Cliquez 'M'alerter' sur la fiche produit pour email auto au réappro. Ou contactez-nous pour alternative équivalente / délai estimé." },
+                { q: "Minimum de commande ?", a: "Aucun. Livraison gratuite dès 500 MAD sinon 49 MAD." },
+                { q: "Facture téléchargeable ?", a: "Oui, dans votre espace client > Mes commandes > Télécharger facture (PDF). Envoyée aussi par email à l'expédition." }
+            ],
+            paiement: [
+                { q: "Moyens de paiement acceptés ?", a: "Carte bancaire (CMI, Visa, Mastercard - 3D Secure), PayPal, Espèces à la livraison (partout Maroc, +19 MAD frais)." },
+                { q: "Paiement à la livraison : comment ça marche ?", a: "Choisissez 'Espèces à la livraison' au paiement. Vous payez le livreur en dirhams marocains à la réception. Frais fixes 19 MAD. Disponible sur tout le territoire." },
+                { q: "Paiement en plusieurs fois ?", a: "Pas encore disponible. Étudions le paiement 3x/4x sans frais pour 2026. Inscrivez-vous à la newsletter pour être informé." },
+                { q: "Mon paiement est refusé, pourquoi ?", a: "Causes fréquentes : plafond carte atteint, 3D Secure échoué (code SMS non reçu), suspicion fraude banque, solde insuffisant. Essayez une autre carte ou paiement à la livraison." },
+                { q: "Sécurité de ma carte bancaire ?", a: "Traitement par prestataires certifiés PCI-DSS Level 1 (CMI, PayPal, Stripe). Nous ne voyons JAMAIS votre numéro complet. Site 100% HTTPS (TLS 1.3)." },
+                { q: "Remboursement : délai ?", a: "Carte/PayPal : 5-10j ouvrés selon votre banque. Espèces à la livraison : virement sous 48h après réception retour entrepôt." }
+            ],
+            livraison: [
+                { q: "Délais de livraison au Maroc ?", a: "<table><thead><tr><th>Zone</th><th>Standard</th><th>Express</th><th>Point Relais</th></tr></thead><tbody><tr><td>Casa, Rabat, Marrakech, Tanger, Fès, Agadir</td><td>48h ouvrées</td><td>24h ouvrées</td><td>48h</td></tr><tr><td>Autres villes (50+)</td><td>3-5j</td><td>2-3j</td><td>3-5j</td></tr><tr><td>Zones rurales / Sahara</td><td>5-7j</td><td>N/A</td><td>5-7j</td></tr></tbody></table>" },
+                { q: "Frais de port ?", a: "Standard 49 MAD (gratuit dès 500 MAD). Express 99 MAD (gratuit dès 1500 MAD). Point Relais Amana 39 MAD (gratuit dès 500 MAD). Paiement à la livraison +19 MAD." },
+                { q: "Transporteurs utilisés ?", a: "Amana (La Poste Maroc) - principal. Chronopost Maroc - express. DHL Express - international. Point Relais Amana - 1000+ points." },
+                { q: "Suivi de colis ?", a: "N° suivi emailed à l'expédition. Suivez sur <a href='tracking.html'>notre page suivi</a> ou site transporteur (Amana/Chronopost/DHL). Notifications SMS/Email auto." },
+                { q: "Absent à la livraison ?", a: "Le livreur laisse un avis de passage. Colis en instance au bureau de poste 15j. Retrait sur pièce d'identité. 2ème passage possible sur demande." },
+                { q: "Modifier adresse après commande ?", a: "Possible UNIQUEMENT avant expédition. Contactez-nous URGEMMENT. Une fois expédiée : impossible, colis retourné si adresse erronée (frais retour à votre charge)." },
+                { q: "Livraison internationale ?", a: "Pas encore. Actuellement Maroc uniquement. Projet Europe/Amérique du Nord pour 2026. Newsletter pour être informé." }
+            ],
+            retours: [
+                { q: "Délai de rétractation ?", a: "14 jours calendaires à compter de la réception (Loi 31-08 Art. 49). Sans justification ni pénalité." },
+                { q: "Conditions de retour ?", a: "Produit NON utilisé, NON lavé, NON endommagé. Emballage d'origine COMPLET (boîte, étiquettes, accessoires, notice). Étiquettes prix/code-barres intactes." },
+                { q: "Produits non retournables ?", a: "Personnalisés (gravure, flocage). Sous-vêtements, protège-dents, bandages (hygiène) - sauf défectueux. Produits descellés (scellé sécurité brisé)." },
+                { q: "Frais de retour ?", a: "GRATUIT si erreur notre part (mauvais produit, défaut, taille erronée). 49 MAD déduits du remboursement si changement d'avis." },
+                { q: "Procédure de retour ?", a: "1) Déclarez via compte client ou email retours@combatarena.ma. 2) Recevez bon retour prépayé Amana par email. 3) Déposez en bureau de poste/point relais sous 14j. 4) Remboursement sous 14j après réception/contrôle." },
+                { q: "Échange taille ?", a: "Oui, même procédure. Précisez la nouvelle taille dans la déclaration. Envoi du nouvel article dès scan retour transporteur (sans attendre réception entrepôt)." },
+                { q: "Produit défectueux ?", a: "Garantie légale 2 ans (conformité) + vices cachés. Photos du défaut + n° commande → email. Remplacement ou remboursement total selon cas. Frais retour à notre charge." }
+            ],
+            tailles: [
+                { q: "Comment choisir ma taille de gants ?", a: "Selon votre poids corporel et usage. <a href='size-guide.html'>Guide complet ici</a>. Résumé : < 65kg → 10-12oz sac / 14oz sparring | 65-80kg → 12oz sac / 16oz sparring | > 80kg → 14-16oz. MMA : tour de main (S 17-19cm, M 19-21cm, L 21-23cm)." },
+                { q: "Comment choisir mon kimono JJB ?", a: "Standard A (Adult) / F (Female) / K (Kids) basé sur taille + poids. <a href='size-guide.html'>Tableau détaillé ici</a>. Kimonos rétrécissent 3-5% premier lavage. Entre 2 tailles → prenez la plus grande." },
+                { q: "Protège-tibias : quelle taille ?", a: "Mesurez longueur tibia (genou à cheville). <a href='size-guide.html'>Tableau ici</a>. S 30-35cm | M 35-40cm | L 40-45cm | XL 45-50cm. Tibia-pied intégré recommandé débutants." },
+                { q: "Rashguard/Spats : compression ou loose ?", a: "Coupe compression = taille habituelle. Coupe loose (shorts, t-shirts) = 1 taille au-dessus. Épaules larges → montez 1 taille." },
+                { q: "Échange taille gratuit ?", a: "OUI si erreur de NOTRE recommandation (vous nous avez donné vos mesures, on vous a conseillé). Sinon frais retour 49 MAD. Contactez-nous AVANT commande si doute." }
+            ],
+            produits: [
+                { q: "Produits authentiques garantis ?", a: "100%. Distributeurs OFFICIELS agréés : Venum, Fairtex, Twins, Top King, RDX, Hayabusa, Cleto Reyes, Winning, Shock Doctor, Adidas Combat Sports. Code traçabilité + garantie fabricant." },
+                { q: "Garantie fabricant ?", a: "Variable selon marques : Winning 1 an, Cleto Reyes 6 mois, Fairtex/Twins/Top King 6 mois, Venum/Hayabusa/RDX 1 an. S'ajoute à vos droits légaux (2 ans conformité)." },
+                { q: "Entretien gants / kimono ?", a: "<strong>Gants :</strong> Essuyer après CHAQUE séance. Laisser sécher À L'AIR LIBRE (pas radiateur, pas sac fermé). Baume cuir 1x/mois. <strong>Kimono :</strong> Lavage 30°C, séchage air, PAS sèche-linge. Ceinture : lavage main uniquement." },
+                { q: "Différence gants boxe vs Muay Thai ?", a: "Boxe : paume fermée, pouce libre, rembourrage concentré poings. Muay Thai : paume OUVERTE pour clinch, pouce ATTACHÉ (sécurité), coupe plus courte, rembourrage réparti différemment." },
+                { q: "Équipement pour débutant ?", a: "Boxe : gants 12-16oz + bandages 4.5m + protège-dents. MMA : gants 7oz + protège-tibias pieds intégrés + rashguard. Muay Thai : gants 12oz + tibia-pied + short. JJB : kimono A1/A2 + rashguard + ceinture. Kits 'Débutant' dispo sur site." },
+                { q: "Produits femme / enfant ?", a: "Oui. Shorts Muay Thai coupe femme (Fairtex), kimonos F1-F5 / K0-K4 (Venum/Hayabusa), gants tailles S/XS, protège-dents junior. Filtre 'Femme' / 'Enfant' sur page produits." }
+            ],
+            compte: [
+                { q: "Créer un compte ?", a: "Cliquez 'Mon compte' > 'Créer compte'. Email + mot de passe (8+ caractères, majuscule, chiffre). Confirmation email. Avantages : historique, adresses sauvegardées, fidélité, wishlist, factures, retours simplifiés." },
+                { q: "Mot de passe oublié ?", a: "Page connexion > 'Mot de passe oublié' > email > lien reset (valide 1h). Nouveau mot de passe : 8+ caractères, majuscule, chiffre, spécial." },
+                { q: "Double authentification (2FA) ?", a: "Oui, optionnelle mais recommandée. Compte > Sécurité > Activer 2FA (TOTP - Google Authenticator, Authy, etc.). Codes secours fournis." },
+                { q: "Supprimer mon compte ?", a: "Compte > Paramètres > Supprimer compte. Irréversible. Données anonymisées (conservation factures 10 ans obligation légale). Confirmation par email." },
+                { q: "Newsletter : se désabonner ?", a: "Lien 'Se désabonner' en bas de chaque email. Ou Compte > Notifications > Newsletter OFF. Traitement instantané." },
+                { q: "Programme fidélité ?", a: "1 MAD = 1 point. 100 pts = 10 MAD réduction. Paliers : Bronze (0%), Argent 5000 pts (5%), Or 15000 pts (10%), Diamant 50000 pts (15% + livraison gratuite illimitée + cadeaux). Parrainage : 200 pts vous + 200 pts filleul." }
+            ]
+        };
+
+        const categoryIcons = {
+            commande: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+            paiement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+            livraison: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5v5"/><path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><line x1="7" y1="17" x2="7" y2="7"/><line x1="17" y1="17" x2="17" y2="7"/></svg>',
+            retours: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+            tailles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="M8 12h8"/></svg>',
+            produits: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>',
+            compte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+        };
+
+        const categoryLabels = {
+            all: 'TOUT',
+            commande: 'COMMANDE',
+            paiement: 'PAIEMENT',
+            livraison: 'LIVRAISON',
+            retours: 'RETOURS',
+            tailles: 'TAILLES',
+            produits: 'PRODUITS',
+            compte: 'COMPTE'
+        };
+
+        const container = document.getElementById('faqContainer');
+        const searchInput = document.getElementById('faqSearch');
+        const categoryBtns = document.querySelectorAll('.faq-category-btn');
+        const noResults = document.getElementById('noResults');
+
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        function renderFAQ() {
+            let html = '';
+            let visibleCount = 0;
+
+            Object.entries(faqData).forEach(([catKey, items]) => {
+                if (activeCategory !== 'all' && activeCategory !== catKey) return;
+
+                const filteredItems = items.filter(item =>
+                    item.q.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    item.a.toLowerCase().includes(searchQuery.toLowerCase())
+                );
+
+                if (filteredItems.length === 0) return;
+
+                visibleCount += filteredItems.length;
+
+                html += `
+                    <section class="faq-section" data-category="${catKey}">
+                        <header class="faq-category-header">
+                            <div class="faq-category-icon">${categoryIcons[catKey]}</div>
+                            <h2>${categoryLabels[catKey]}</h2>
+                            <span class="faq-count">${filteredItems.length} question${filteredItems.length > 1 ? 's' : ''}</span>
+                        </header>
+                        <div class="faq-list">
+                            ${filteredItems.map((item, index) => `
+                                <article class="faq-item" data-question="${item.q.toLowerCase()}" data-answer="${item.a.toLowerCase()}">
+                                    <button class="faq-question" aria-expanded="false">
+                                        <h3>${item.q}</h3>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                                    </button>
+                                    <div class="faq-answer">${item.a}</div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+            noResults.hidden = visibleCount > 0;
+
+            // Attach click handlers
+            document.querySelectorAll('.faq-question').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const item = this.closest('.faq-item');
+                    const isOpen = item.classList.toggle('open');
+                    this.setAttribute('aria-expanded', isOpen);
+                });
+            });
+        }
+
+        // Search
+        let searchDebounce;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(() => {
+                searchQuery = this.value.trim();
+                renderFAQ();
+            }, 200);
+        });
+
+        // Category filter
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                activeCategory = this.dataset.category;
+                categoryBtns.forEach(b => {
+                    b.classList.toggle('active', b === this);
+                    b.setAttribute('aria-selected', b === this);
+                });
+                renderFAQ();
+            });
+        });
+
+        // Language change
+        const originalSetLang = window.setLangAttribute;
+        if (originalSetLang) {
+            window.setLangAttribute = function(lang) {
+                originalSetLang(lang);
+                renderFAQ();
+            };
+        }
+
+        // Initial render
+        renderFAQ();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - Guide des tailles complet : gants boxe/MMA, kimono JJB, protège-tibias, vêtements. Tableaux par discipline, marque, morphologie.">
+    <title>Guide des Tailles | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .size-guide-page { padding: var(--space-3xl) 0 var(--space-4xl); }
+        .guide-hero {
+            text-align: center;
+            padding: var(--space-4xl) 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232, 62, 62, 0.1) 0%, transparent 70%),
+                var(--ufc-black);
+            margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--container-padding)) var(--space-4xl);
+            padding-left: var(--container-padding);
+            padding-right: var(--container-padding);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+        .guide-nav {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin-bottom: var(--space-2xl);
+            position: sticky;
+            top: 100px;
+            z-index: 10;
+        }
+        .guide-nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            justify-content: center;
+            list-style: none;
+        }
+        .guide-nav-link {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--ufc-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+        body.lang-fr .guide-nav-link { font-family: var(--font-latin); }
+        .guide-nav-link:hover,
+        .guide-nav-link.active {
+            background: var(--ufc-red);
+            border-color: var(--ufc-red);
+            color: var(--ufc-white);
+        }
+        .guide-section {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-xl);
+        }
+        .guide-section h2 {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--ufc-white);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--ufc-red);
+        }
+        body.lang-fr .guide-section h2 { font-family: var(--font-latin); }
+        .guide-section h3 {
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--ufc-gold);
+            margin: var(--space-xl) 0 var(--space-md);
+        }
+        body.lang-fr .guide-section h3 { font-family: var(--font-latin); }
+        .guide-section p { color: var(--ufc-gray); line-height: 1.8; margin-bottom: var(--space-md); }
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-lg) 0;
+            overflow-x: auto;
+            display: block;
+        }
+        .size-table table {
+            min-width: 100%;
+            border-collapse: collapse;
+        }
+        .size-table th,
+        .size-table td {
+            padding: var(--space-md);
+            text-align: center;
+            border: 1px solid var(--ufc-gray-border);
+        }
+        .size-table th {
+            background: var(--ufc-black);
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.85rem;
+            position: sticky;
+            top: 0;
+        }
+        body.lang-fr .size-table th { font-family: var(--font-latin); }
+        .size-table td {
+            font-family: var(--font-latin);
+            font-weight: 500;
+            color: var(--ufc-white);
+        }
+        .size-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+        .size-table tr:hover td { background: rgba(232, 62, 62, 0.1); }
+        .size-table td:first-child {
+            text-align: right;
+            font-weight: 600;
+            color: var(--ufc-gold);
+        }
+        .measurement-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+        .measure-card {
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            text-align: center;
+        }
+        .measure-card svg { width: 60px; height: 60px; color: var(--ufc-red); margin-bottom: var(--space-md); }
+        .measure-card h4 { color: var(--ufc-white); margin-bottom: var(--space-xs); }
+        .measure-card p { color: var(--ufc-gray); font-size: 0.85rem; margin: 0; }
+        .brand-note {
+            background: rgba(212, 168, 67, 0.1);
+            border: 1px solid var(--ufc-gold);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+        .brand-note h4 { color: var(--ufc-gold); margin-bottom: var(--space-sm); }
+        .brand-note ul { padding-right: var(--space-xl); }
+        .brand-note li { color: var(--ufc-gray); margin-bottom: var(--space-xs); }
+        .disclaimer {
+            background: rgba(232, 62, 62, 0.1);
+            border: 1px solid var(--ufc-red);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+        .disclaimer h4 { color: var(--ufc-red); margin-bottom: var(--space-sm); }
+        .disclaimer p { color: var(--ufc-gray); margin: 0; font-size: 0.9rem; }
+        @media (max-width: 768px) {
+            .guide-nav { position: static; }
+            .guide-nav-list { overflow-x: auto; padding-bottom: var(--space-sm); }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar"><span class="announcement-text">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span></div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue"><span class="lang-current">AR</span><span class="lang-divider">/</span><span class="lang-other">FR</span></button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="cartCount" style="display: none;">0</span></a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a>
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown"><button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">DISCIPLINES ▼</button><ul class="dropdown-menu" role="menu"><li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li><li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li><li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li><li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li><li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li></ul></li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+                <div class="nav-search"><form class="search-form" role="search" action="search.html"><label for="searchInput" class="sr-only">Rechercher des produits</label><input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off"><button type="submit" class="search-btn" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button></form></div>
+            </div>
+        </nav>
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></div>
+    </header>
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile"><div class="mobile-nav-header"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span></a><button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button></div><nav class="mobile-nav-menu"><ul><li><a href="index.html">Accueil</a></li><li class="mobile-dropdown"><button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button><ul class="mobile-dropdown-menu"><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></li><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promos</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></nav><div class="mobile-nav-footer"><button class="lang-toggle" id="mobileLangToggle">AR / FR</button></div></aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <section class="guide-hero" aria-labelledby="guide-title">
+        <div class="container"><div class="contact-hero-content"><div class="hero-badge"><span class="badge-text">GUIDE DES TAILLES</span></div><h1 id="guide-title" class="section-title" style="font-size: clamp(2rem, 5vw, 3rem);"><span class="title-line" data-text="TROUVEZ VOTRE">TROUVEZ VOTRE</span><span class="title-line title-accent" data-text="TAILLE PARFAITE">TAILLE PARFAITE</span></h1><p style="color: var(--ufc-white-muted); max-width: 600px; margin: var(--space-lg) auto 0;">Mesurez-vous, comparez, commandez en confiance. Échange gratuit si erreur de taille.</p></div></div>
+    </section>
+
+    <main class="size-guide-page" role="main">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="guide-nav" aria-label="Navigation guide des tailles">
+                <ul class="guide-nav-list" role="tablist">
+                    <li role="presentation"><button class="guide-nav-link active" data-tab="gloves" role="tab" aria-selected="true">Gants</button></li>
+                    <li role="presentation"><button class="guide-nav-link" data-tab="shinguards" role="tab" aria-selected="false">Protège-tibias</button></li>
+                    <li role="presentation"><button class="guide-nav-link" data-tab="kimono" role="tab" aria-selected="false">Kimono JJB</button></li>
+                    <li role="presentation"><button class="guide-nav-link" data-tab="apparel" role="tab" aria-selected="false">Vêtements</button></li>
+                    <li role="presentation"><button class="guide-nav-link" data-tab="measure" role="tab" aria-selected="false">Comment mesurer</button></li>
+                </ul>
+            </nav>
+
+            <!-- GANTS -->
+            <section class="guide-section" id="tab-gloves" role="tabpanel" aria-labelledby="gloves-title">
+                <h2 id="gloves-title">GANTS DE BOXE, MMA, MUAY THAI & KICKBOXING</h2>
+                <p>Le poids des gants (oz) détermine le rembourrage et l'usage. Choisissez selon votre discipline, poids corporel et type d'entraînement.</p>
+
+                <h3>Boxe Anglaise / Kickboxing (gants fermés)</h3>
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Poids corps</th>
+                                <th>Sac / Pads</th>
+                                <th>Sparring léger</th>
+                                <th>Sparring intensif</th>
+                                <th>Compétition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>< 55 kg</td><td>8-10 oz</td><td>12 oz</td><td>14 oz</td><td>10 oz</td></tr>
+                            <tr><td>55-65 kg</td><td>10 oz</td><td>12-14 oz</td><td>14-16 oz</td><td>10-12 oz</td></tr>
+                            <tr><td>65-75 kg</td><td>10-12 oz</td><td>14 oz</td><td>16 oz</td><td>12 oz</td></tr>
+                            <tr><td>75-85 kg</td><td>12 oz</td><td>14-16 oz</td><td>16 oz</td><td>12 oz</td></tr>
+                            <tr><td>85-95 kg</td><td>12-14 oz</td><td>16 oz</td><td>16-18 oz</td><td>12-14 oz</td></tr>
+                            <tr><td>> 95 kg</td><td>14-16 oz</td><td>16-18 oz</td><td>18-20 oz</td><td>14 oz</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>MMA / Grappling (gants ouverts, paume libre)</h3>
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Taille</th>
+                                <th>Tour de main (cm)</th>
+                                <th>Poids recommandé</th>
+                                <th>Usage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S</td><td>17-19 cm</td><td>4-6 oz</td><td>Compétition / Entraînement léger</td></tr>
+                            <tr><td>M</td><td>19-21 cm</td><td>6-7 oz</td><td>Polyvalent (standard)</td></tr>
+                            <tr><td>L</td><td>21-23 cm</td><td>7-8 oz</td><td>Sparring / Grandes mains</td></tr>
+                            <tr><td>XL</td><td>23-25 cm</td><td>8 oz</td><td>Très grandes mains / Sparring intensif</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Muay Thai (paume ouverte pour clinch, pouce attaché)</h3>
+                <p>Mêmes oz que boxe anglaise, mais coupe plus courte pour le clinch. Fairtex, Twins, Top King taillent légèrement petit → prenez 1 taille au-dessus si entre deux.</p>
+
+                <div class="brand-note">
+                    <h4>Spécificités par marque</h4>
+                    <ul>
+                        <li><strong>Cleto Reyes / Winning :</strong> Taillent grand, forme étroite → descendez 1 taille si mains larges</li>
+                        <li><strong>Fairtex / Twins :</strong> Taillent petit, forme large → montez 1 taille</li>
+                        <li><strong>Venum / RDX / Hayabusa :</strong> Taillent standard (fidèle au tableau)</li>
+                        <li><strong>Top King :</strong> Similaire Fairtex, prévoir 1 taille au-dessus</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PROTÈGE-TIBIAS -->
+            <section class="guide-section" id="tab-shinguards" role="tabpanel" aria-labelledby="shinguards-title" hidden>
+                <h2 id="shinguards-title">PROTÈGE-TIBIAS / PIEDS (MUAY THAI, MMA, KICKBOXING)</h2>
+                <p>La taille dépend de votre taille (height) et de la longueur de votre tibia. Mesurez du genou à la cheville.</p>
+
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Taille</th>
+                                <th>Longueur tibia (cm)</th>
+                                <th>Votre taille (cm)</th>
+                                <th>Poids approx.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>XS / Enfant</td><td>25-30</td><td>< 150</td><td>< 45 kg</td></tr>
+                            <tr><td>S</td><td>30-35</td><td>150-165</td><td>45-60 kg</td></tr>
+                            <tr><td>M</td><td>35-40</td><td>165-180</td><td>60-75 kg</td></tr>
+                            <tr><td>L</td><td>40-45</td><td>180-190</td><td>75-90 kg</td></tr>
+                            <tr><td>XL</td><td>45-50</td><td>> 190</td><td>> 90 kg</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Types de protection</h3>
+                <ul style="padding-right: var(--space-xl); color: var(--ufc-gray); line-height: 2;">
+                    <li><strong>Tibia seul :</strong> Compétition Muay Thai (règlement IFMA), plus léger</li>
+                    <li><strong>Tibia-pied intégré :</strong> Entraînement, sparring, protection maximale (recommandé débutants)</li>
+                    <li><strong>Chevillères séparées :</strong> À combiner avec tibia seul pour mobilité cheville</li>
+                </ul>
+
+                <div class="brand-note">
+                    <h4>Marques</h4>
+                    <ul>
+                        <li><strong>Fairtex / Top King :</strong> Coupe anatomique, taillent standard</li>
+                        <li><strong>Twins :</strong> Plus longs, couvrent mieux le pied, taillent légèrement grand</li>
+                        <li><strong>Venum / RDX :</strong> Standard, bon rapport qualité/prix</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- KIMONO JJB -->
+            <section class="guide-section" id="tab-kimono" role="tabpanel" aria-labelledby="kimono-title" hidden>
+                <h2 id="kimono-title">KIMONO JIU-JITSU BRÉSILIEN (GI)</h2>
+                <p>Les tailles JJB suivent le standard <strong>A (Adult) / F (Female) / K (Kids)</strong>. La taille dépend de votre <strong>taille (height)</strong> et <strong>poids</strong>. Les kimonos rétrécissent de 3-5% au premier lavage (coton).</p>
+
+                <h3>Hommes (A0 - A5)</h3>
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Taille</th>
+                                <th>Height (cm)</th>
+                                <th>Poids (kg)</th>
+                                <th>Tour taille (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>A0</td><td>155-165</td><td>55-65</td><td>70-80</td></tr>
+                            <tr><td>A1</td><td>165-175</td><td>65-75</td><td>75-85</td></tr>
+                            <tr><td>A1L (Long)</td><td>175-185</td><td>65-75</td><td>75-85</td></tr>
+                            <tr><td>A2</td><td>175-185</td><td>75-88</td><td>80-90</td></tr>
+                            <tr><td>A2L (Long)</td><td>185-195</td><td>75-88</td><td>80-90</td></tr>
+                            <tr><td>A3</td><td>185-195</td><td>88-100</td><td>90-100</td></tr>
+                            <tr><td>A3L (Long)</td><td>195-205</td><td>88-100</td><td>90-100</td></tr>
+                            <tr><td>A4</td><td>190-200</td><td>100-115</td><td>100-110</td></tr>
+                            <tr><td>A5</td><td>> 200</td><td>> 115</td><td>> 110</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Femmes (F1 - F5)</h3>
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Taille</th>
+                                <th>Height (cm)</th>
+                                <th>Poids (kg)</th>
+                                <th>Tour taille (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>F1</td><td>150-160</td><td>45-55</td><td>60-70</td></tr>
+                            <tr><td>F2</td><td>160-170</td><td>55-65</td><td>70-80</td></tr>
+                            <tr><td>F3</td><td>170-175</td><td>65-75</td><td>75-85</td></tr>
+                            <tr><td>F4</td><td>175-180</td><td>75-85</td><td>85-95</td></tr>
+                            <tr><td>F5</td><td>> 180</td><td>> 85</td><td>> 95</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Enfants (K0 - K4)</h3>
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Taille</th>
+                                <th>Age approx.</th>
+                                <th>Height (cm)</th>
+                                <th>Poids (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>K0 (000)</td><td>3-4 ans</td><td>95-110</td><td>14-18</td></tr>
+                            <tr><td>K1 (00)</td><td>4-6 ans</td><td>110-125</td><td>18-22</td></tr>
+                            <tr><td>K2 (0)</td><td>6-8 ans</td><td>125-140</td><td>22-28</td></tr>
+                            <tr><td>K3 (1)</td><td>8-10 ans</td><td>140-155</td><td>28-35</td></tr>
+                            <tr><td>K4 (2)</td><td>10-12 ans</td><td>155-165</td><td>35-45</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="brand-note">
+                    <h4>Spécificités marques & tissus</h4>
+                    <ul>
+                        <li><strong>Hayabusa :</strong> Coupe "athletic fit" (plus ajustée), prévoir 1 taille au-dessus si morphologie large</li>
+                        <li><strong>Venum :</strong> Standard IBJJF, coton perlé 350-450gsm, rétrécissement ~3%</li>
+                        <li><strong>Ripstop / Ultra-light :</strong> Moins de rétrécissement (~1-2%), mais moins tolérant si entre deux tailles</li>
+                        <li><strong>Ceinture incluse :</strong> Blanche fournie. Ceintures grades (bleu à noir) vendues séparément</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- VÊTEMENTS -->
+            <section class="guide-section" id="tab-apparel" role="tabpanel" aria-labelledby="apparel-title" hidden>
+                <h2 id="apparel-title">VÊTEMENTS : RASHGUARDS, SPATS, SHORTS, T-SHIRTS</h2>
+                <p>Coupe compression (rashguards, spats) = prenez votre taille habituelle. Coupe loose (shorts, t-shirts) = prenez 1 taille au-dessus pour l'aisance.</p>
+
+                <h3>Rashguards & Spats (Compression)</h3>
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Taille</th>
+                                <th>Tour poitrine (cm)</th>
+                                <th>Tour taille (cm)</th>
+                                <th>Tour hanches (cm)</th>
+                                <th>Height (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>XS</td><td>84-90</td><td>70-76</td><td>88-94</td><td>160-170</td></tr>
+                            <tr><td>S</td><td>90-96</td><td>76-82</td><td>94-100</td><td>165-175</td></tr>
+                            <tr><td>M</td><td>96-102</td><td>82-88</td><td>100-106</td><td>170-180</td></tr>
+                            <tr><td>L</td><td>102-108</td><td>88-94</td><td>106-112</td><td>175-185</td></tr>
+                            <tr><td>XL</td><td>108-114</td><td>94-100</td><td>112-118</td><td>180-190</td></tr>
+                            <tr><td>XXL</td><td>114-120</td><td>100-106</td><td>118-124</td><td>185-195</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Shorts MMA / Muay Thai / Kickboxing (Coupe large, fentes latérales)</h3>
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Taille</th>
+                                <th>Tour taille (cm)</th>
+                                <th>Tour hanches (cm)</th>
+                                <th>Correspondance EU</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S</td><td>72-78</td><td>90-96</td><td>46-48</td></tr>
+                            <tr><td>M</td><td>78-84</td><td>96-102</td><td>48-50</td></tr>
+                            <tr><td>L</td><td>84-90</td><td>102-108</td><td>50-52</td></tr>
+                            <tr><td>XL</td><td>90-96</td><td>108-114</td><td>52-54</td></tr>
+                            <tr><td>XXL</td><td>96-102</td><td>114-120</td><td>54-56</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>T-shirts / Hoodies (Coupe regular)</h3>
+                <div class="size-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Taille</th>
+                                <th>Tour poitrine (cm)</th>
+                                <th>Longueur dos (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S</td><td>96-102</td><td>68-70</td></tr>
+                            <tr><td>M</td><td>102-108</td><td>70-72</td></tr>
+                            <tr><td>L</td><td>108-114</td><td>72-74</td></tr>
+                            <tr><td>XL</td><td>114-120</td><td>74-76</td></tr>
+                            <tr><td>XXL</td><td>120-126</td><td>76-78</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- COMMENT MESURER -->
+            <section class="guide-section" id="tab-measure" role="tabpanel" aria-labelledby="measure-title" hidden>
+                <h2 id="measure-title">COMMENT PRENDRE VOS MESURES</h2>
+                <p>Utilisez un mètre ruban souple. Mesurez sur sous-vêtements légers, sans serrer. Demandez de l'aide pour plus de précision.</p>
+
+                <div class="measurement-guide">
+                    <article class="measure-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="M8 12h8"/></svg>
+                        <h4>Tour de poitrine</h4>
+                        <p>Sous les aisselles, au point le plus large, mètre horizontal. Bras détendus le long du corps.</p>
+                    </article>
+                    <article class="measure-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="M8 16h8"/></svg>
+                        <h4>Tour de taille</h4>
+                        <p>Au creux naturel (nombril), au plus fin du buste. Ne rentrez pas le ventre.</p>
+                    </article>
+                    <article class="measure-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="M8 20h8"/></svg>
+                        <h4>Tour de hanches</h4>
+                        <p>Au plus large des fesses, mètre horizontal, pieds joints.</p>
+                    </article>
+                    <article class="measure-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="M12 4v16"/></svg>
+                        <h4>Taille (Height)</h4>
+                        <p>Pieds nus, dos au mur, tête droite. Mesure du sol au sommet du crâne.</p>
+                    </article>
+                    <article class="measure-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg>
+                        <h4>Tour de main (Gants)</h4>
+                        <p>Main dominante, paume ouverte, mètre aux jointures (excluant le pouce). Fermez le poing légèrement.</p>
+                    </article>
+                    <article class="measure-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="M12 18v4"/></svg>
+                        <h4>Longueur tibia</h4>
+                        <p>Assis, genou à 90°. Du bord supérieur rotule (genou) au bord inférieur malléole (cheville).</p>
+                    </article>
+                </div>
+
+                <h3>Conseils selon morphologie</h3>
+                <ul style="padding-right: var(--space-xl); color: var(--ufc-gray); line-height: 2;">
+                    <li><strong>Entre deux tailles :</strong> Prenez la taille au-dessus pour le confort, en dessous pour la compression</li>
+                    <li><strong>Épaules larges / bras musclés :</strong> Montez 1 taille sur rashguards, vestes, kimonos</li>
+                    <li><strong>Taille fine / hanches larges :</strong> Basez-vous sur la mesure la plus grande (hanches pour bas, poitrine pour haut)</li>
+                    <li><strong>Enfant qui grandit :</strong> Prenez 1 taille au-dessus, les kimonos se portent longs au début</li>
+                </ul>
+            </section>
+
+            <!-- DISCLAIMER -->
+            <div class="disclaimer">
+                <h4>⚠ Note importante</h4>
+                <p>Ces tableaux sont des <strong>guides indicatifs</strong> basés sur les standards industriels et retours clients. Les coupes varient selon marques, modèles, collections et pays de fabrication. En cas de doute entre deux tailles, <strong>contactez-nous</strong> (WhatsApp/email) avec vos mesures : on vous conseille personnellement. <strong>Échange taille gratuit</strong> si erreur de notre recommandation (retour à nos frais).</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a><p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p><div class="social-links"><a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/><path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/></svg></a><a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9"/></svg></a></div></div><nav class="footer-nav" aria-label="Liens rapides"><h4>LIENS RAPIDES</h4><ul><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promotions</a></li><li><a href="products.html?cat=new">Nouveautés</a></li><li><a href="products.html?cat=bestsellers">Best-sellers</a></li></ul></nav><nav class="footer-nav" aria-label="Disciplines"><h4>DISCIPLINES</h4><ul><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></nav><nav class="footer-nav" aria-label="Service client"><h4>SERVICE CLIENT</h4><ul><li><a href="contact.html">Contactez-nous</a></li><li><a href="shipping.html">Livraison & Retours</a></li><li><a href="faq.html">FAQ</a></li><li><a href="tracking.html">Suivre ma commande</a></li><li><a href="size-guide.html">Guide des tailles</a></li></ul></nav><div class="footer-contact"><h4>CONTACT</h4><address><p><strong>Combat Arena Maroc</strong></p><p>📍 Hay Riad, Agdal, Rabat</p><p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p><p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p><p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p></address></div></div></div></div><div class="footer-bottom"><div class="container"><div class="footer-bottom-content"><p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p><div class="footer-legal"><a href="terms.html">CGV</a><a href="privacy.html">Confidentialité</a><a href="legal.html">Mentions légales</a></div><div class="payment-methods" aria-label="Moyens de paiement acceptés"><span class="payment-label">Paiements :</span><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon"><span class="payment-cod">💵 Espèces à la livraison</span></div></div></div></div></footer>
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg></button>
+    <script src="script.js"></script>
+    <script>
+    (function() {
+        'use strict';
+        const tabs = document.querySelectorAll('.guide-nav-link');
+        const panels = document.querySelectorAll('.guide-section[role="tabpanel"]');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                tabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                panels.forEach(p => p.hidden = true);
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                document.getElementById('tab-' + target).hidden = false;
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

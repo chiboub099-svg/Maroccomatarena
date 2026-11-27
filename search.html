@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - Recherche produits : gants, kimonos, protèges, vêtements. Filtres par discipline, marque, prix, taille.">
+    <title>Recherche | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="products.css">
+    <style>
+        .search-page { padding: var(--space-3xl) 0 var(--space-4xl); }
+        .search-hero {
+            text-align: center;
+            padding: var(--space-4xl) 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232, 62, 62, 0.1) 0%, transparent 70%),
+                var(--ufc-black);
+            margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--container-padding)) var(--space-4xl);
+            padding-left: var(--container-padding);
+            padding-right: var(--container-padding);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+        .search-header {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+        .search-form-large {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            gap: var(--space-md);
+        }
+        .search-form-large .search-input {
+            flex: 1;
+            padding: 16px 20px;
+            font-size: 1.1rem;
+        }
+        .search-form-large .search-btn {
+            padding: 16px 32px;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .search-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-top: var(--space-lg);
+        }
+        .suggestion-tag {
+            padding: var(--space-xs) var(--space-md);
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            color: var(--ufc-gray);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .suggestion-tag:hover {
+            background: var(--ufc-red);
+            border-color: var(--ufc-red);
+            color: var(--ufc-white);
+        }
+        .search-results-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-lg);
+            padding: var(--space-md);
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+        }
+        .results-info { color: var(--ufc-gray); font-size: 0.9rem; }
+        .results-info strong { color: var(--ufc-white); font-family: var(--font-latin); }
+        .sort-select {
+            padding: 10px 14px;
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-latin);
+            color: var(--ufc-white);
+            cursor: pointer;
+        }
+        .sort-select:focus { outline: none; border-color: var(--ufc-red); }
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-lg);
+        }
+        .search-product-card {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        .search-product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--ufc-red);
+            box-shadow: var(--shadow-lg), var(--shadow-red);
+        }
+        .search-product-image {
+            aspect-ratio: 1;
+            overflow: hidden;
+            position: relative;
+        }
+        .search-product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        .search-product-card:hover .search-product-image img { transform: scale(1.05); }
+        .product-badge { position: absolute; top: var(--space-sm); right: var(--space-sm); padding: 4px 10px; border-radius: var(--radius-sm); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; }
+        .badge-sale { background: var(--ufc-red); color: var(--ufc-white); }
+        .badge-new { background: var(--ufc-gold); color: var(--ufc-black); }
+        .badge-bestseller { background: var(--ufc-gold); color: var(--ufc-black); }
+        .search-product-info { padding: var(--space-md); }
+        .search-product-discipline { font-family: var(--font-latin); font-weight: 600; font-size: 0.65rem; color: var(--ufc-gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-xs); }
+        .search-product-name { font-family: var(--font-arabic); font-weight: 700; font-size: 0.95rem; color: var(--ufc-white); margin-bottom: var(--space-sm); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        body.lang-fr .search-product-name { font-family: var(--font-latin); }
+        .search-product-price { display: flex; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md); }
+        .search-price-current { font-family: var(--font-latin); font-weight: 700; font-size: 1.1rem; color: var(--ufc-red); }
+        .search-price-original { font-family: var(--font-latin); font-weight: 400; font-size: 0.85rem; color: var(--ufc-gray); text-decoration: line-through; }
+        .search-product-rating { display: flex; align-items: center; gap: var(--space-xs); font-size: 0.85rem; color: var(--ufc-gray); margin-bottom: var(--space-md); }
+        .search-product-rating svg { width: 16px; height: 16px; color: var(--ufc-gold); }
+        .search-add-cart { width: 100%; justify-content: center; gap: var(--space-sm); }
+        .empty-search {
+            text-align: center;
+            padding: var(--space-4xl);
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+        }
+        .empty-search svg { width: 80px; height: 80px; color: var(--ufc-gray); margin-bottom: var(--space-lg); opacity: 0.5; }
+        .empty-search h3 { color: var(--ufc-white); margin-bottom: var(--space-md); }
+        .empty-search p { color: var(--ufc-gray); margin-bottom: var(--space-xl); }
+        .recent-searches {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+        .recent-searches h3 { margin-bottom: var(--space-md); color: var(--ufc-white); }
+        .recent-tags { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+        .recent-tag {
+            padding: var(--space-xs) var(--space-md);
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            color: var(--ufc-gray);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: all var(--transition-fast);
+        }
+        .recent-tag:hover { background: var(--ufc-red); border-color: var(--ufc-red); color: var(--ufc-white); }
+        .recent-tag svg { width: 16px; height: 16px; }
+        .popular-searches { margin-top: var(--space-xl); }
+        .popular-searches h4 { margin-bottom: var(--space-md); color: var(--ufc-gold); font-size: 0.9rem; }
+        @media (max-width: 768px) {
+            .search-form-large { flex-direction: column; }
+            .search-form-large .search-btn { width: 100%; }
+            .search-results-toolbar { flex-direction: column; align-items: stretch; }
+            .sort-select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar"><span class="announcement-text">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span></div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue"><span class="lang-current">AR</span><span class="lang-divider">/</span><span class="lang-other">FR</span></button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="cartCount" style="display: none;">0</span></a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a>
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown"><button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">DISCIPLINES ▼</button><ul class="dropdown-menu" role="menu"><li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li><li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li><li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li><li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li><li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li></ul></li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+                <div class="nav-search"><form class="search-form" role="search" action="search.html"><label for="searchInput" class="sr-only">Rechercher des produits</label><input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off"><button type="submit" class="search-btn" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button></form></div>
+            </div>
+        </nav>
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></div>
+    </header>
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile"><div class="mobile-nav-header"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span></a><button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button></div><nav class="mobile-nav-menu"><ul><li><a href="index.html">Accueil</a></li><li class="mobile-dropdown"><button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button><ul class="mobile-dropdown-menu"><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></li><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promos</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></nav><div class="mobile-nav-footer"><button class="lang-toggle" id="mobileLangToggle">AR / FR</button></div></aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <section class="search-hero" aria-labelledby="search-title">
+        <div class="container"><div class="contact-hero-content"><div class="hero-badge"><span class="badge-text">RECHERCHE PRODUITS</span></div><h1 id="search-title" class="section-title" style="font-size: clamp(2rem, 5vw, 3rem);"><span class="title-line" data-text="TROUVEZ">TROUVEZ</span><span class="title-line title-accent" data-text="VOTRE ÉQUIPEMENT">VOTRE ÉQUIPEMENT</span></h1><p style="color: var(--ufc-white-muted); max-width: 600px; margin: var(--space-lg) auto 0;">Recherche instantanée, filtres précis, résultats pertinents.</p></div></div>
+    </section>
+
+    <main class="search-page" role="main">
+        <div class="container">
+            <!-- Search Header -->
+            <header class="search-header" aria-labelledby="search-form-title">
+                <h2 id="search-form-title" class="sr-only">Rechercher un produit</h2>
+                <form class="search-form-large" id="searchForm" role="search" action="search.html">
+                    <label for="searchQuery" class="sr-only">Votre recherche</label>
+                    <input type="search" id="searchQuery" name="q" class="search-input" placeholder="Gants, kimono, protège-tibias, rashguard, short, sac de frappe..." autocomplete="off" aria-label="Rechercher des produits">
+                    <button type="submit" class="btn btn-primary search-btn"><span>RECHERCHER</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+                </form>
+                <div class="search-suggestions" aria-label="Suggestions populaires">
+                    <button type="button" class="suggestion-tag" data-query="gants mma">Gants MMA</button>
+                    <button type="button" class="suggestion-tag" data-query="kimono jjb">Kimono JJB</button>
+                    <button type="button" class="suggestion-tag" data-query="protège-tibias">Protège-tibias</button>
+                    <button type="button" class="suggestion-tag" data-query="rashguard">Rashguard</button>
+                    <button type="button" class="suggestion-tag" data-query="short muay thai">Short Muay Thai</button>
+                    <button type="button" class="suggestion-tag" data-query="sac de frappe">Sac de frappe</button>
+                    <button type="button" class="suggestion-tag" data-query="bandages">Bandages</button>
+                    <button type="button" class="suggestion-tag" data-query="protège-dents">Protège-dents</button>
+                </div>
+            </header>
+
+            <!-- Recent Searches -->
+            <section class="recent-searches" id="recentSearchesSection" hidden aria-labelledby="recent-title">
+                <h3 id="recent-title">VOS RECHERCHES RÉCENTES</h3>
+                <div class="recent-tags" id="recentTags"></div>
+                <div class="popular-searches">
+                    <h4>RECHERCHES POPULAIRES</h4>
+                    <div class="recent-tags" id="popularTags"></div>
+                </div>
+            </section>
+
+            <!-- Results Toolbar -->
+            <div class="search-results-toolbar" id="resultsToolbar" hidden>
+                <div class="results-info" id="resultsInfo">
+                    <span id="resultsCount">0</span> produit<span id="resultsPlural">s</span> trouvé<span id="resultsPlural2">s</span> pour <strong id="resultsQuery">""</strong>
+                </div>
+                <select class="sort-select" id="sortSelect" aria-label="Trier par">
+                    <option value="relevance">Pertinence</option>
+                    <option value="newest">Nouveautés</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="rating">Mieux notés</option>
+                    <option value="bestselling">Best-sellers</option>
+                </select>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="search-grid" id="searchGrid" role="list" aria-label="Résultats de recherche"></div>
+
+            <!-- Empty State -->
+            <div class="empty-search" id="emptyState" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <h3>Aucun résultat</h3>
+                <p id="emptyMessage">Essayez avec d'autres mots-clés ou <a href="products.html" style="color: var(--ufc-gold);">parcourez tout le catalogue</a></p>
+                <a href="products.html" class="btn btn-primary"><span>VOIR TOUS LES PRODUITS</span></a>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination" id="pagination" hidden aria-label="Pagination des résultats">
+                <button class="pagination-btn" id="prevPage" aria-label="Page précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+                <div class="pagination-pages" id="paginationPages"></div>
+                <button class="pagination-btn" id="nextPage" aria-label="Page suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a><p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p><div class="social-links"><a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/><path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/></svg></a><a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9"/></svg></a></div></div><nav class="footer-nav" aria-label="Liens rapides"><h4>LIENS RAPIDES</h4><ul><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promotions</a></li><li><a href="products.html?cat=new">Nouveautés</a></li><li><a href="products.html?cat=bestsellers">Best-sellers</a></li></ul></nav><nav class="footer-nav" aria-label="Disciplines"><h4>DISCIPLINES</h4><ul><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></nav><nav class="footer-nav" aria-label="Service client"><h4>SERVICE CLIENT</h4><ul><li><a href="contact.html">Contactez-nous</a></li><li><a href="shipping.html">Livraison & Retours</a></li><li><a href="faq.html">FAQ</a></li><li><a href="tracking.html">Suivre ma commande</a></li><li><a href="size-guide.html">Guide des tailles</a></li></ul></nav><div class="footer-contact"><h4>CONTACT</h4><address><p><strong>Combat Arena Maroc</strong></p><p>📍 Hay Riad, Agdal, Rabat</p><p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p><p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p><p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p></address></div></div></div></div><div class="footer-bottom"><div class="container"><div class="footer-bottom-content"><p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p><div class="footer-legal"><a href="terms.html">CGV</a><a href="privacy.html">Confidentialité</a><a href="legal.html">Mentions légales</a></div><div class="payment-methods" aria-label="Moyens de paiement acceptés"><span class="payment-label">Paiements :</span><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon"><span class="payment-cod">💵 Espèces à la livraison</span></div></div></div></div></footer>
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg></button>
+    <script src="script.js"></script>
+    <script src="products.js"></script>
+    <script>
+    (function() {
+        'use strict';
+
+        const state = {
+            query: '',
+            filteredProducts: [],
+            currentPage: 1,
+            productsPerPage: 12,
+            sortBy: 'relevance',
+            recentSearches: [],
+            popularSearches: [
+                'gants mma', 'kimono jjb', 'protège-tibias', 'rashguard',
+                'short muay thai', 'sac de frappe', 'bandages', 'protège-dents',
+                'gants boxe 16oz', 'fairtex', 'venum', 'hayabusa'
+            ]
+        };
+
+        const elements = {};
+
+        function cacheElements() {
+            elements.searchForm = document.getElementById('searchForm');
+            elements.searchQuery = document.getElementById('searchQuery');
+            elements.suggestionTags = document.querySelectorAll('.suggestion-tag');
+            elements.recentSearchesSection = document.getElementById('recentSearchesSection');
+            elements.recentTags = document.getElementById('recentTags');
+            elements.popularTags = document.getElementById('popularTags');
+            elements.resultsToolbar = document.getElementById('resultsToolbar');
+            elements.resultsCount = document.getElementById('resultsCount');
+            elements.resultsQuery = document.getElementById('resultsQuery');
+            elements.resultsPlural = document.getElementById('resultsPlural');
+            elements.resultsPlural2 = document.getElementById('resultsPlural2');
+            elements.sortSelect = document.getElementById('sortSelect');
+            elements.searchGrid = document.getElementById('searchGrid');
+            elements.emptyState = document.getElementById('emptyState');
+            elements.emptyMessage = document.getElementById('emptyMessage');
+            elements.pagination = document.getElementById('pagination');
+            elements.paginationPages = document.getElementById('paginationPages');
+            elements.prevPage = document.getElementById('prevPage');
+            elements.nextPage = document.getElementById('nextPage');
+        }
+
+        function $(selector, context = document) { return context.querySelector(selector); }
+        function $$(selector, context = document) { return Array.from(context.querySelectorAll(selector)); }
+        function formatNumber(num) { return new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-MA' : 'fr-MA').format(num); }
+        function formatCurrency(amount) { return formatNumber(amount) + ' MAD'; }
+        function getLang() { return document.documentElement.lang || 'ar'; }
+
+        function loadRecentSearches() {
+            try {
+                state.recentSearches = JSON.parse(localStorage.getItem('combatArenaRecentSearches') || '[]');
+            } catch { state.recentSearches = []; }
+            renderRecentSearches();
+            renderPopularSearches();
+        }
+
+        function saveRecentSearch(query) {
+            if (!query.trim()) return;
+            const cleanQuery = query.trim().toLowerCase();
+            state.recentSearches = state.recentSearches.filter(q => q !== cleanQuery);
+            state.recentSearches.unshift(cleanQuery);
+            state.recentSearches = state.recentSearches.slice(0, 8);
+            localStorage.setItem('combatArenaRecentSearches', JSON.stringify(state.recentSearches));
+            renderRecentSearches();
+        }
+
+        function renderRecentSearches() {
+            if (state.recentSearches.length === 0) {
+                elements.recentSearchesSection.hidden = true;
+                return;
+            }
+            elements.recentSearchesSection.hidden = false;
+            elements.recentTags.innerHTML = state.recentSearches.map(q => `
+                <button type="button" class="recent-tag" data-query="${q}">
+                    ${q}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            `).join('');
+            $$('.recent-tag', elements.recentTags).forEach(btn => {
+                btn.addEventListener('click', () => performSearch(btn.dataset.query));
+                btn.querySelector('svg').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeRecentSearch(btn.dataset.query);
+                });
+            });
+        }
+
+        function removeRecentSearch(query) {
+            state.recentSearches = state.recentSearches.filter(q => q !== query);
+            localStorage.setItem('combatArenaRecentSearches', JSON.stringify(state.recentSearches));
+            renderRecentSearches();
+        }
+
+        function renderPopularSearches() {
+            elements.popularTags.innerHTML = state.popularSearches.map(q => `
+                <button type="button" class="recent-tag" data-query="${q}">${q}</button>
+            `).join('');
+            $$('.recent-tag', elements.popularTags).forEach(btn => {
+                btn.addEventListener('click', () => performSearch(btn.dataset.query));
+            });
+        }
+
+        function performSearch(query) {
+            if (!query.trim()) return;
+            state.query = query.trim();
+            elements.searchQuery.value = state.query;
+            saveRecentSearch(state.query);
+
+            // Show loading
+            elements.searchGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:var(--space-3xl);color:var(--ufc-gray);">Recherche en cours...</div>';
+
+            // Simulate API call
+            setTimeout(() => {
+                filterProducts();
+                renderResults();
+                updateToolbar();
+            }, 300);
+        }
+
+        function filterProducts() {
+            // Use products from products.js if available, otherwise fetch
+            const allProducts = window.CombatArenaProducts?.state?.allProducts || [];
+
+            let filtered = [...allProducts];
+
+            if (state.query) {
+                const search = state.query.toLowerCase();
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(search) ||
+                    p.nameFr.toLowerCase().includes(search) ||
+                    p.brand.toLowerCase().includes(search) ||
+                    p.discipline.toLowerCase().includes(search) ||
+                    (p.description && p.description.toLowerCase().includes(search))
+                );
+            }
+
+            // Sort
+            filtered.sort((a, b) => {
+                switch (state.sortBy) {
+                    case 'newest': return b.id - a.id;
+                    case 'price-asc': return a.price - b.price;
+                    case 'price-desc': return b.price - a.price;
+                    case 'rating': return b.rating - a.rating;
+                    case 'bestselling': return b.reviews - a.reviews;
+                    default: return 0; // relevance - keep original order
+                }
+            });
+
+            state.filteredProducts = filtered;
+        }
+
+        function renderResults() {
+            const start = (state.currentPage - 1) * state.productsPerPage;
+            const end = start + state.productsPerPage;
+            const pageProducts = state.filteredProducts.slice(start, end);
+
+            if (state.filteredProducts.length === 0) {
+                elements.searchGrid.innerHTML = '';
+                elements.searchGrid.hidden = true;
+                elements.emptyState.hidden = false;
+                elements.emptyMessage.innerHTML = `Aucun produit trouvé pour <strong>"${state.query}"</strong>. Essayez avec d'autres mots-clés ou <a href="products.html">parcourez tout le catalogue</a>`;
+                elements.pagination.hidden = true;
+                return;
+            }
+
+            elements.searchGrid.hidden = false;
+            elements.emptyState.hidden = true;
+            elements.pagination.hidden = false;
+
+            elements.searchGrid.innerHTML = pageProducts.map(product => `
+                <article class="search-product-card" role="listitem" data-product-id="${product.id}">
+                    <div class="search-product-image">
+                        <img src="${product.image}" alt="${getLang() === 'ar' ? product.name : product.nameFr}" loading="lazy">
+                        ${product.badge ? `<span class="product-badge badge-${product.badge}">${getBadgeText(product.badge)}</span>` : ''}
+                    </div>
+                    <div class="search-product-info">
+                        <span class="search-product-discipline">${getDisciplineLabel(product.discipline)}</span>
+                        <h3 class="search-product-name">${getLang() === 'ar' ? product.name : product.nameFr}</h3>
+                        <div class="search-product-price">
+                            <span class="search-price-current">${formatCurrency(product.price)}</span>
+                            ${product.originalPrice ? `<span class="search-price-original">${formatCurrency(product.originalPrice)}</span>` : ''}
+                        </div>
+                        <div class="search-product-rating">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <span>${product.rating}</span>
+                            <span>(${product.reviews})</span>
+                        </div>
+                        <button class="btn btn-primary search-add-cart" data-product-id="${product.id}">
+                            <span>AJOUTER AU PANIER</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            // Add to cart handlers
+            $$('.search-add-cart', elements.searchGrid).forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    addToCart(parseInt(this.dataset.productId, 10));
+                });
+            });
+
+            // Card click -> product page
+            $$('.search-product-card', elements.searchGrid).forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('button')) return;
+                    window.location.href = `product.html?id=${card.dataset.productId}`;
+                });
+                card.style.cursor = 'pointer';
+            });
+
+            renderPagination();
+        }
+
+        function getBadgeText(badge) {
+            const texts = { sale: 'PROMO', new: 'NOUVEAU', bestseller: 'BEST-SELLER' };
+            return texts[badge] || badge.toUpperCase();
+        }
+
+        function getDisciplineLabel(discipline) {
+            const labels = {
+                mma: { ar: 'MMA / GRAPPLING', fr: 'MMA / GRAPPLING' },
+                boxing: { ar: 'BOXE ANGLAISE', fr: 'BOXE ANGLAISE' },
+                muaythai: { ar: 'MUAY THAI', fr: 'MUAY THAI' },
+                jiujitsu: { ar: 'JIU-JITSU BRÉSILIEN', fr: 'JIU-JITSU BRÉSILIEN' },
+                kickboxing: { ar: 'KICKBOXING', fr: 'KICKBOXING' }
+            };
+            const label = labels[discipline] || labels.mma;
+            return getLang() === 'ar' ? label.ar : label.fr;
+        }
+
+        function addToCart(productId) {
+            // Use global CombatArena API
+            window.CombatArena?.addToCart?.(1);
+            window.CombatArena?.showToast?.('Produit ajouté au panier', 'success');
+        }
+
+        function updateToolbar() {
+            const count = state.filteredProducts.length;
+            elements.resultsCount.textContent = formatNumber(count);
+            elements.resultsQuery.textContent = state.query;
+            elements.resultsPlural.textContent = count > 1 ? 's' : '';
+            elements.resultsPlural2.textContent = count > 1 ? 's' : '';
+            elements.resultsToolbar.hidden = false;
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(state.filteredProducts.length / state.productsPerPage);
+            if (totalPages <= 1) {
+                elements.pagination.hidden = true;
+                return;
+            }
+
+            elements.pagination.hidden = false;
+            elements.prevPage.disabled = state.currentPage === 1;
+            elements.nextPage.disabled = state.currentPage === totalPages;
+
+            let html = '';
+            const maxVisible = 5;
+            let startPage = Math.max(1, state.currentPage - Math.floor(maxVisible / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+
+            if (endPage - startPage + 1 < maxVisible) {
+                startPage = Math.max(1, endPage - maxVisible + 1);
+            }
+
+            if (startPage > 1) {
+                html += `<button class="pagination-page" data-page="1">1</button>`;
+                if (startPage > 2) html += `<span class="pagination-ellipsis">...</span>`;
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button class="pagination-page ${i === state.currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) html += `<span class="pagination-ellipsis">...</span>`;
+                html += `<button class="pagination-page" data-page="${totalPages}">${totalPages}</button>`;
+            }
+
+            elements.paginationPages.innerHTML = html;
+
+            $$('.pagination-page', elements.paginationPages).forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.currentPage = parseInt(btn.dataset.page, 10);
+                    renderResults();
+                    window.scrollTo({ top: elements.resultsToolbar.offsetTop - 100, behavior: 'smooth' });
+                });
+            });
+        }
+
+        function setupEventListeners() {
+            // Search form
+            elements.searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                performSearch(elements.searchQuery.value);
+            });
+
+            // Suggestion tags
+            elements.suggestionTags.forEach(btn => {
+                btn.addEventListener('click', () => performSearch(btn.dataset.query));
+            });
+
+            // Sort
+            elements.sortSelect.addEventListener('change', () => {
+                state.sortBy = elements.sortSelect.value;
+                state.currentPage = 1;
+                filterProducts();
+                renderResults();
+            });
+
+            // Pagination
+            elements.prevPage.addEventListener('click', () => {
+                if (state.currentPage > 1) {
+                    state.currentPage--;
+                    renderResults();
+                    window.scrollTo({ top: elements.resultsToolbar.offsetTop - 100, behavior: 'smooth' });
+                }
+            });
+
+            elements.nextPage.addEventListener('click', () => {
+                const totalPages = Math.ceil(state.filteredProducts.length / state.productsPerPage);
+                if (state.currentPage < totalPages) {
+                    state.currentPage++;
+                    renderResults();
+                    window.scrollTo({ top: elements.resultsToolbar.offsetTop - 100, behavior: 'smooth' });
+                }
+            });
+
+            // Handle URL param on load
+            const urlParams = new URLSearchParams(window.location.search);
+            const q = urlParams.get('q');
+            if (q) {
+                performSearch(q);
+            } else {
+                loadRecentSearches();
+            }
+        }
+
+        function init() {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+                return;
+            }
+            cacheElements();
+            setupEventListeners();
+            console.log('Combat Arena Search Page initialized');
+        }
+
+        init();
+    })();
+    </script>
+</body>
+</html>

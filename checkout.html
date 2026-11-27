@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - Finalisez votre commande. Paiement sécurisé, livraison 48h, paiement à la livraison disponible.">
+    <title>Finaliser la commande | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="canonical" href="https://combatarena.ma/commande/">
+    <link rel="alternate" hreflang="ar" href="https://combatarena.ma/commande/">
+    <link rel="alternate" hreflang="fr" href="https://combatarena.ma/fr/commande/">
+    <link rel="alternate" hreflang="x-default" href="https://combatarena.ma/commande/">
+    <meta property="fb:app_id" content="123456789012345">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@CombatArenaMA">
+    <meta name="twitter:creator" content="@CombatArenaMA">
+    <meta name="robots" content="noindex, nofollow">
+    <script src="seo.js" defer></script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-placeholder"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // Replace with your actual GA4 Measurement ID
+      gtag('config', 'G-placeholder');
+    </script>
+    <style>
+        /* ========================================
+           CHECKOUT PAGE SPECIFIC STYLES
+           ======================================== */
+        .checkout-page {
+            padding: var(--space-3xl) 0 var(--space-4xl);
+            min-height: 70vh;
+        }
+
+        .checkout-header {
+            margin-bottom: var(--space-2xl);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+
+        .checkout-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: var(--space-xs);
+        }
+
+        .checkout-subtitle {
+            color: var(--ufc-gray);
+            font-size: 1rem;
+        }
+
+        /* Progress Steps */
+        .checkout-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-2xl);
+            position: relative;
+        }
+
+        .checkout-progress::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 2px;
+            background: var(--ufc-gray-border);
+            z-index: 0;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .progress-step-circle {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--ufc-black-card);
+            border: 2px solid var(--ufc-gray-border);
+            border-radius: 50%;
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ufc-gray);
+            transition: all var(--transition-base);
+        }
+
+        .progress-step.active .progress-step-circle {
+            background: var(--ufc-red);
+            border-color: var(--ufc-red);
+            color: var(--ufc-white);
+            box-shadow: var(--shadow-red);
+        }
+
+        .progress-step.completed .progress-step-circle {
+            background: var(--ufc-gold);
+            border-color: var(--ufc-gold);
+            color: var(--ufc-black);
+        }
+
+        .progress-step.completed .progress-step-circle::before {
+            content: '✓';
+        }
+
+        .progress-step-label {
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: var(--ufc-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        body.lang-fr .progress-step-label {
+            font-family: var(--font-latin);
+        }
+
+        .progress-step.active .progress-step-label {
+            color: var(--ufc-red);
+        }
+
+        .progress-step.completed .progress-step-label {
+            color: var(--ufc-gold);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: var(--space-2xl);
+            align-items: start;
+        }
+
+        /* Form Sections */
+        .checkout-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+        }
+
+        .form-section {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(232, 62, 62, 0.15);
+            border: 1px solid var(--ufc-red);
+            border-radius: var(--radius-sm);
+            color: var(--ufc-red);
+        }
+
+        .section-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        body.lang-fr .section-title {
+            font-family: var(--font-latin);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--ufc-white-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        body.lang-fr .form-label {
+            font-family: var(--font-latin);
+        }
+
+        .form-input,
+        .form-select {
+            padding: 12px 16px;
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-arabic);
+            font-size: 1rem;
+            color: var(--ufc-white);
+            transition: all var(--transition-fast);
+        }
+
+        body.lang-fr .form-input,
+        body.lang-fr .form-select {
+            font-family: var(--font-latin);
+        }
+
+        .form-input::placeholder {
+            color: var(--ufc-gray-dark);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--ufc-red);
+            box-shadow: 0 0 0 3px var(--ufc-red-glow);
+        }
+
+        .form-input.error,
+        .form-select.error {
+            border-color: var(--ufc-red);
+        }
+
+        .form-error {
+            font-size: 0.75rem;
+            color: var(--ufc-red);
+            min-height: 18px;
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: var(--ufc-gray-dark);
+        }
+
+        /* Radio Groups */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .radio-option:hover {
+            border-color: var(--ufc-red);
+            background: rgba(232, 62, 62, 0.05);
+        }
+
+        .radio-option.selected {
+            border-color: var(--ufc-red);
+            background: rgba(232, 62, 62, 0.1);
+            box-shadow: var(--shadow-red);
+        }
+
+        .radio-option input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--ufc-gray-border);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .radio-option input[type="radio"]:checked {
+            border-color: var(--ufc-red);
+        }
+
+        .radio-option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--ufc-red);
+            border-radius: 50%;
+        }
+
+        .radio-option.selected input[type="radio"] {
+            border-color: var(--ufc-red);
+        }
+
+        .radio-content {
+            flex: 1;
+        }
+
+        .radio-title {
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        body.lang-fr .radio-title {
+            font-family: var(--font-latin);
+        }
+
+        .radio-desc {
+            font-size: 0.8rem;
+            color: var(--ufc-gray);
+            margin-top: 2px;
+        }
+
+        .radio-badge {
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: var(--radius-none);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .radio-badge.free {
+            background: rgba(212, 168, 67, 0.2);
+            color: var(--ufc-gold);
+            border: 1px solid var(--ufc-gold);
+        }
+
+        .radio-badge.popular {
+            background: rgba(232, 62, 62, 0.2);
+            color: var(--ufc-red);
+            border: 1px solid var(--ufc-red);
+        }
+
+        /* Order Summary */
+        .order-summary {
+            position: sticky;
+            top: 100px;
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+
+        .summary-title {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        body.lang-fr .summary-title {
+            font-family: var(--font-latin);
+        }
+
+        .summary-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: var(--space-lg);
+            padding-right: var(--space-sm);
+        }
+
+        .summary-item {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+
+        .summary-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--ufc-black);
+        }
+
+        .summary-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .summary-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .summary-item-name {
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--ufc-white);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        body.lang-fr .summary-item-name {
+            font-family: var(--font-latin);
+        }
+
+        .summary-item-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-xs);
+            font-size: 0.75rem;
+            color: var(--ufc-gray);
+        }
+
+        .summary-item-qty {
+            font-family: var(--font-latin);
+            font-weight: 600;
+            color: var(--ufc-white-muted);
+        }
+
+        .summary-item-price {
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--ufc-red);
+        }
+
+        .summary-totals {
+            border-top: 1px solid var(--ufc-gray-border);
+            padding-top: var(--space-lg);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-sm);
+            font-size: 0.9rem;
+        }
+
+        .total-row-label {
+            color: var(--ufc-white-muted);
+        }
+
+        .total-row-value {
+            font-family: var(--font-latin);
+            font-weight: 600;
+            color: var(--ufc-white);
+        }
+
+        .total-row.free .total-row-value {
+            color: var(--ufc-gold);
+        }
+
+        .total-row.discount .total-row-value {
+            color: var(--ufc-gold);
+        }
+
+        .total-row.grand-total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ufc-red);
+            padding-top: var(--space-md);
+            margin-top: var(--space-md);
+            border-top: 1px solid var(--ufc-gray-border);
+        }
+
+        .total-row.grand-total .total-row-label {
+            color: var(--ufc-white);
+        }
+
+        .place-order-btn {
+            width: 100%;
+            margin-top: var(--space-lg);
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--ufc-gray-border);
+            font-size: 0.75rem;
+            color: var(--ufc-gray);
+        }
+
+        .secure-note svg {
+            width: 16px;
+            height: 16px;
+            color: var(--ufc-gold);
+        }
+
+        /* Payment specific */
+        .payment-methods-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .payment-method:hover {
+            border-color: var(--ufc-red);
+            background: rgba(232, 62, 62, 0.05);
+        }
+
+        .payment-method.selected {
+            border-color: var(--ufc-red);
+            background: rgba(232, 62, 62, 0.1);
+            box-shadow: var(--shadow-red);
+        }
+
+        .payment-method input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .payment-method input[type="radio"]:checked {
+            border-color: var(--ufc-red);
+        }
+
+        .payment-method input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--ufc-red);
+            border-radius: 50%;
+        }
+
+        .payment-method-icon {
+            width: 48px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+        }
+
+        .payment-method-icon svg,
+        .payment-method-icon img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .payment-method-info {
+            flex: 1;
+        }
+
+        .payment-method-name {
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        body.lang-fr .payment-method-name {
+            font-family: var(--font-latin);
+        }
+
+        .payment-method-desc {
+            font-size: 0.75rem;
+            color: var(--ufc-gray);
+            margin-top: 2px;
+        }
+
+        /* Success Modal */
+        .success-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: var(--z-modal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .success-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .success-modal {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-top: 3px solid var(--ufc-gold);
+            border-radius: var(--radius-md);
+            max-width: 500px;
+            width: 100%;
+            padding: var(--space-2xl);
+            text-align: center;
+            transform: scale(0.9) translateY(20px);
+            transition: transform var(--transition-base);
+        }
+
+        .success-modal-overlay.open .success-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 168, 67, 0.15);
+            border: 1px solid var(--ufc-gold);
+            border-radius: 50%;
+            color: var(--ufc-gold);
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .success-title {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: var(--space-md);
+        }
+
+        body.lang-fr .success-title {
+            font-family: var(--font-latin);
+        }
+
+        .success-text {
+            color: var(--ufc-white-muted);
+            margin-bottom: var(--space-lg);
+            line-height: 1.7;
+        }
+
+        .success-order-id {
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            margin-bottom: var(--space-xl);
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--ufc-gold);
+            letter-spacing: 0.1em;
+        }
+
+        .success-details {
+            text-align: right;
+            margin-bottom: var(--space-xl);
+            padding: var(--space-md);
+            background: rgba(232, 62, 62, 0.05);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+        }
+
+        body.lang-fr .success-details {
+            text-align: left;
+        }
+
+        .success-detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-xs);
+            font-size: 0.85rem;
+        }
+
+        .success-detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .success-detail-label {
+            color: var(--ufc-gray);
+        }
+
+        .success-detail-value {
+            font-weight: 600;
+            color: var(--ufc-white);
+        }
+
+        .success-btn {
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-progress {
+                flex-wrap: wrap;
+            }
+
+            .progress-step {
+                max-width: none;
+                flex: 1 0 45%;
+            }
+
+            .checkout-progress::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .progress-step {
+                flex: 1 0 100%;
+            }
+
+            .form-section {
+                padding: var(--space-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar">
+                        <span class="announcement-text" id="announcementText">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue">
+                            <span class="lang-current">AR</span>
+                            <span class="lang-divider">/</span>
+                            <span class="lang-other">FR</span>
+                        </button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier">
+                            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <span class="cart-count" id="cartCount" style="display: none;">0</span>
+                        </a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil">
+                    <span class="logo-icon">⚔</span>
+                    <span class="logo-text">
+                        <span class="logo-main">COMBAT</span>
+                        <span class="logo-sub">ARENA</span>
+                    </span>
+                    <span class="logo-tagline">MAROC</span>
+                </a>
+
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown">
+                            <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">
+                                DISCIPLINES ▼
+                            </button>
+                            <ul class="dropdown-menu" role="menu">
+                                <li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li>
+                                <li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li>
+                                <li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li>
+                                <li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li>
+                                <li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li>
+                            </ul>
+                        </li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-search">
+                    <form class="search-form" role="search" action="search.html">
+                        <label for="searchInput" class="sr-only">Rechercher des produits</label>
+                        <input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off">
+                        <button type="submit" class="search-btn" aria-label="Rechercher">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚔</span>
+                <span class="logo-text">
+                    <span class="logo-main">COMBAT</span>
+                    <span class="logo-sub">ARENA</span>
+                </span>
+            </a>
+            <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button>
+        </div>
+        <nav class="mobile-nav-menu">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                        <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                        <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                        <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                        <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                    </ul>
+                </li>
+                <li><a href="products.html">Tous les produits</a></li>
+                <li><a href="offers.html">Promos</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-nav-footer">
+            <button class="lang-toggle" id="mobileLangToggle">AR / FR</button>
+        </div>
+    </aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- Checkout Page -->
+    <main class="checkout-page" role="main">
+        <div class="container">
+            <header class="checkout-header">
+                <h1 class="checkout-title" id="checkoutTitle">FINALISER LA COMMANDE</h1>
+                <p class="checkout-subtitle" id="checkoutSubtitle">Remplissez vos informations, choisissez le paiement, confirmez. Votre équipement part sous 24h.</p>
+            </header>
+
+            <!-- Progress Steps -->
+            <div class="checkout-progress" role="navigation" aria-label="Étapes de commande">
+                <div class="progress-step completed" data-step="1">
+                    <div class="progress-step-circle">1</div>
+                    <span class="progress-step-label" id="step1Label">PANIER</span>
+                </div>
+                <div class="progress-step active" data-step="2">
+                    <div class="progress-step-circle">2</div>
+                    <span class="progress-step-label" id="step2Label">INFOS & PAIEMENT</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="progress-step-circle">3</div>
+                    <span class="progress-step-label" id="step3Label">CONFIRMATION</span>
+                </div>
+            </div>
+
+            <div class="checkout-grid">
+                <!-- Form Side -->
+                <form class="checkout-form" id="checkoutForm" novalidate>
+                    <!-- Contact Info -->
+                    <section class="form-section" aria-labelledby="contactTitle">
+                        <header class="section-header">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <h2 class="section-title" id="contactTitle">COORDONNÉES</h2>
+                        </header>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email *</label>
+                                <input type="email" class="form-input" id="email" name="email" placeholder="votre@email.ma" required autocomplete="email" aria-describedby="emailError">
+                                <span class="form-error" id="emailError" aria-live="polite"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Téléphone *</label>
+                                <input type="tel" class="form-input" id="phone" name="phone" placeholder="+212 6 XX XX XX XX" required autocomplete="tel" aria-describedby="phoneError">
+                                <span class="form-error" id="phoneError" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="notes">Notes de commande (optionnel)</label>
+                            <textarea class="form-input" id="notes" name="notes" rows="3" placeholder="Instructions de livraison, étage, code porte, créneau horaire préféré..." style="resize: vertical; font-family: inherit;"></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Shipping Address -->
+                    <section class="form-section" aria-labelledby="shippingTitle">
+                        <header class="section-header">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <h2 class="section-title" id="shippingTitle">ADRESSE DE LIVRAISON</h2>
+                        </header>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="firstName">Prénom *</label>
+                                <input type="text" class="form-input" id="firstName" name="firstName" placeholder="Ahmed" required autocomplete="given-name" aria-describedby="firstNameError">
+                                <span class="form-error" id="firstNameError" aria-live="polite"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">Nom *</label>
+                                <input type="text" class="form-input" id="lastName" name="lastName" placeholder="Alami" required autocomplete="family-name" aria-describedby="lastNameError">
+                                <span class="form-error" id="lastNameError" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="address">Adresse complète *</label>
+                            <input type="text" class="form-input" id="address" name="address" placeholder="Numéro, rue, quartier, résidence..." required autocomplete="street-address" aria-describedby="addressError">
+                            <span class="form-error" id="addressError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="city">Ville *</label>
+                                <select class="form-select" id="city" name="city" required autocomplete="address-level2" aria-describedby="cityError">
+                                    <option value="">Sélectionner</option>
+                                    <option value="casablanca">Casablanca</option>
+                                    <option value="rabat">Rabat</option>
+                                    <option value="marrakech">Marrakech</option>
+                                    <option value="tanger">Tanger</option>
+                                    <option value="fes">Fès</option>
+                                    <option value="agadir">Agadir</option>
+                                    <option value="oujda">Oujda</option>
+                                    <option value="kenitra">Kénitra</option>
+                                    <option value="tetouan">Tétouan</option>
+                                    <option value="safi">Safi</option>
+                                    <option value="meknes">Meknès</option>
+                                    <option value="el-jadida">El Jadida</option>
+                                    <option value="other">Autre ville</option>
+                                </select>
+                                <span class="form-error" id="cityError" aria-live="polite"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="postalCode">Code postal</label>
+                                <input type="text" class="form-input" id="postalCode" name="postalCode" placeholder="20000" autocomplete="postal-code" aria-describedby="postalCodeError">
+                                <span class="form-error" id="postalCodeError" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">
+                                <input type="checkbox" id="billingSame" name="billingSame" checked>
+                                <span style="margin-right: var(--space-sm);">Même adresse pour la facturation</span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Shipping Method -->
+                    <section class="form-section" aria-labelledby="deliveryTitle">
+                        <header class="section-header">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 12V7H5v5"/>
+                                    <path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/>
+                                    <line x1="7" y1="17" x2="7" y2="7"/>
+                                    <line x1="17" y1="17" x2="17" y2="7"/>
+                                </svg>
+                            </div>
+                            <h2 class="section-title" id="deliveryTitle">MODE DE LIVRAISON</h2>
+                        </header>
+
+                        <div class="radio-group" id="shippingMethods">
+                            <!-- Populated by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Payment Method -->
+                    <section class="form-section" aria-labelledby="paymentTitle">
+                        <header class="section-header">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2"/>
+                                    <line x1="1" y1="10" x2="23" y2="10"/>
+                                    <line x1="12" y1="4" x2="12" y2="20"/>
+                                </svg>
+                            </div>
+                            <h2 class="section-title" id="paymentTitle">MODE DE PAIEMENT</h2>
+                        </header>
+
+                        <div class="payment-methods-grid" id="paymentMethods">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- Card fields (hidden by default) -->
+                        <div class="form-section" id="cardFields" hidden>
+                            <header class="section-header">
+                                <div class="section-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="1" y="4" width="22" height="16" rx="2"/>
+                                        <line x1="1" y1="10" x2="23" y2="10"/>
+                                    </svg>
+                                </div>
+                                <h2 class="section-title" id="cardTitle">DÉTAILS DE LA CARTE</h2>
+                            </header>
+
+                            <div class="form-group full-width">
+                                <label class="form-label" for="cardNumber">Numéro de carte</label>
+                                <input type="text" class="form-input" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" autocomplete="cc-number" inputmode="numeric" maxlength="19" aria-describedby="cardNumberError">
+                                <span class="form-error" id="cardNumberError" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="cardExpiry">Expiration (MM/AA)</label>
+                                    <input type="text" class="form-input" id="cardExpiry" name="cardExpiry" placeholder="12/28" autocomplete="cc-exp" inputmode="numeric" maxlength="5" aria-describedby="cardExpiryError">
+                                    <span class="form-error" id="cardExpiryError" aria-live="polite"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="cardCVC">CVC</label>
+                                    <input type="text" class="form-input" id="cardCVC" name="cardCVC" placeholder="123" autocomplete="cc-csc" inputmode="numeric" maxlength="4" aria-describedby="cardCVCError">
+                                    <span class="form-error" id="cardCVCError" aria-live="polite"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label" for="cardName">Nom sur la carte</label>
+                                <input type="text" class="form-input" id="cardName" name="cardName" placeholder="AHMED ALAMI" autocomplete="cc-name" aria-describedby="cardNameError">
+                                <span class="form-error" id="cardNameError" aria-live="polite"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Terms & Submit -->
+                    <section class="form-section">
+                        <div class="form-group full-width">
+                            <label class="form-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span style="margin-right: var(--space-sm);">J'accepte les <a href="terms.html" style="color: var(--ufc-gold);">CGV</a> et la <a href="privacy.html" style="color: var(--ufc-gold);">politique de confidentialité</a> *</span>
+                            </label>
+                            <span class="form-error" id="termsError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">
+                                <input type="checkbox" id="newsletter" name="newsletter" checked>
+                                <span style="margin-right: var(--space-sm);">Recevoir les offres exclusives et nouveautés par email</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large place-order-btn" id="placeOrderBtn">
+                            <span id="placeOrderText">PASSER LA COMMANDE</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </section>
+                </form>
+
+                <!-- Order Summary Side -->
+                <aside class="order-summary" aria-labelledby="summaryTitle">
+                    <header class="summary-header">
+                        <h2 class="summary-title" id="summaryTitle">RÉCAPITULATIF</h2>
+                        <a href="cart.html" class="btn btn-outline btn-sm" style="font-size: 0.65rem; padding: 6px 12px;" id="editCartBtn">MODIFIER</a>
+                    </header>
+
+                    <div class="summary-items" id="summaryItems" role="list" aria-label="Articles commandés">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="summary-totals" id="summaryTotals">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-large place-order-btn" id="placeOrderBtnSticky">
+                        <span id="placeOrderTextSticky">PASSER LA COMMANDE</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+
+                    <div class="secure-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span id="secureNoteText">Paiement sécurisé • Livraison 48h • Retours 14j gratuits</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="success-modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <div class="success-modal">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </div>
+            <h2 class="success-title" id="successTitle">COMMANDE CONFIRMÉE</h2>
+            <p class="success-text" id="successText">Merci pour votre confiance, combattant. Votre commande a été enregistrée et sera expédiée sous 24h.</p>
+            <div class="success-order-id" id="successOrderId">CA-2025-XXXXXX</div>
+            <div class="success-details">
+                <div class="success-detail-row">
+                    <span class="success-detail-label" id="detailEmailLabel">Email :</span>
+                    <span class="success-detail-value" id="detailEmail">—</span>
+                </div>
+                <div class="success-detail-row">
+                    <span class="success-detail-label" id="detailPhoneLabel">Téléphone :</span>
+                    <span class="success-detail-value" id="detailPhone">—</span>
+                </div>
+                <div class="success-detail-row">
+                    <span class="success-detail-label" id="detailDeliveryLabel">Livraison :</span>
+                    <span class="success-detail-value" id="detailDelivery">—</span>
+                </div>
+                <div class="success-detail-row">
+                    <span class="success-detail-label" id="detailPaymentLabel">Paiement :</span>
+                    <span class="success-detail-value" id="detailPayment">—</span>
+                </div>
+            </div>
+            <a href="account.html" class="btn btn-primary btn-large success-btn" id="successBtn">
+                <span id="successBtnText">VOIR MES COMMANDES</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="logo">
+                            <span class="logo-icon">⚔</span>
+                            <span class="logo-text">
+                                <span class="logo-main">COMBAT</span>
+                                <span class="logo-sub">ARENA</span>
+                            </span>
+                            <span class="logo-tagline">MAROC</span>
+                        </a>
+                        <p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/>
+                                    <path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                                    <polygon points="10 15 15 12 10 9"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <nav class="footer-nav" aria-label="Liens rapides">
+                        <h4>LIENS RAPIDES</h4>
+                        <ul>
+                            <li><a href="products.html">Tous les produits</a></li>
+                            <li><a href="offers.html">Promotions</a></li>
+                            <li><a href="products.html?cat=new">Nouveautés</a></li>
+                            <li><a href="products.html?cat=bestsellers">Best-sellers</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Disciplines">
+                        <h4>DISCIPLINES</h4>
+                        <ul>
+                            <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                            <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                            <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                            <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                            <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Service client">
+                        <h4>SERVICE CLIENT</h4>
+                        <ul>
+                            <li><a href="contact.html">Contactez-nous</a></li>
+                            <li><a href="shipping.html">Livraison & Retours</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="tracking.html">Suivre ma commande</a></li>
+                            <li><a href="size-guide.html">Guide des tailles</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="footer-contact">
+                        <h4>CONTACT</h4>
+                        <address>
+                            <p><strong>Combat Arena Maroc</strong></p>
+                            <p>📍 Hay Riad, Agdal, Rabat</p>
+                            <p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p>
+                            <p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p>
+                            <p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p>
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p>
+                    <div class="footer-legal">
+                        <a href="terms.html">CGV</a>
+                        <a href="privacy.html">Confidentialité</a>
+                        <a href="legal.html">Mentions légales</a>
+                    </div>
+                    <div class="payment-methods" aria-label="Moyens de paiement acceptés">
+                        <span class="payment-label">Paiements :</span>
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon">
+                        <span class="payment-cod">💵 Espèces à la livraison</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // SEO initialization for checkout page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.CombatArenaSEO) {
+                const breadcrumbs = [
+                    { name: 'Accueil', url: 'https://combatarena.ma/' },
+                    { name: 'Mon panier', url: 'https://combatarena.ma/panier/' },
+                    { name: 'Finaliser la commande', url: 'https://combatarena.ma/commande/' }
+                ];
+                window.CombatArenaSEO.init(breadcrumbs);
+            }
+        });
+    </script>
+    <script>
+        // Checkout page specific functionality
+        (function() {
+            'use strict';
+
+            // Shipping methods
+            const shippingMethods = [
+                {
+                    id: 'express',
+                    title: 'LIVRAISON EXPRESS 48H',
+                    titleFr: 'LIVRAISON EXPRESS 48H',
+                    desc: 'Livraison à domicile sous 48h ouvrées (grandes villes). Suivi SMS temps réel.',
+                    descFr: 'Livraison à domicile sous 48h ouvrées (grandes villes). Suivi SMS temps réel.',
+                    price: 49,
+                    freeThreshold: 500,
+                    badge: 'popular',
+                    badgeText: 'PLUS CHOISI',
+                    badgeTextFr: 'PLUS CHOISI'
+                },
+                {
+                    id: 'standard',
+                    title: 'LIVRAISON STANDARD 3-5J',
+                    titleFr: 'LIVRAISON STANDARD 3-5J',
+                    desc: 'Livraison à domicile sous 3-5 jours ouvrés. Économique pour zones rurales.',
+                    descFr: 'Livraison à domicile sous 3-5 jours ouvrés. Économique pour zones rurales.',
+                    price: 29,
+                    freeThreshold: 500,
+                    badge: null,
+                    badgeText: '',
+                    badgeTextFr: ''
+                },
+                {
+                    id: 'pickup',
+                    title: 'RETRAIT POINT RELAIS',
+                    titleFr: 'RETRAIT POINT RELAIS',
+                    desc: 'Retrait gratuit dans 200+ points relais Amana au Maroc. Prêt sous 48h.',
+                    descFr: 'Retrait gratuit dans 200+ points relais Amana au Maroc. Prêt sous 48h.',
+                    price: 0,
+                    freeThreshold: 0,
+                    badge: 'free',
+                    badgeText: 'GRATUIT',
+                    badgeTextFr: 'GRATUIT'
+                }
+            ];
+
+            // Payment methods
+            const paymentMethods = [
+                {
+                    id: 'cod',
+                    name: 'PAIEMENT À LA LIVRAISON',
+                    nameFr: 'PAIEMENT À LA LIVRAISON',
+                    desc: 'Payez en espèces au livreur. Aucun frais supplémentaire. Disponible partout au Maroc.',
+                    descFr: 'Payez en espèces au livreur. Aucun frais supplémentaire. Disponible partout au Maroc.',
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+                    requiresCard: false,
+                    popular: true
+                },
+                {
+                    id: 'card',
+                    name: 'CARTE BANCAIRE (CMI/VISA/MASTERCARD)',
+                    nameFr: 'CARTE BANCAIRE (CMI/VISA/MASTERCARD)',
+                    desc: 'Paiement 100% sécurisé via CMI (Centre Monétique Interbancaire). 3D Secure activé.',
+                    descFr: 'Paiement 100% sécurisé via CMI (Centre Monétique Interbancaire). 3D Secure activé.',
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
+                    requiresCard: true,
+                    popular: false
+                },
+                {
+                    id: 'paypal',
+                    name: 'PAYPAL',
+                    nameFr: 'PAYPAL',
+                    desc: 'Paiement via votre compte PayPal. Protection acheteur incluse. Redirection sécurisée.',
+                    descFr: 'Paiement via votre compte PayPal. Protection acheteur incluse. Redirection sécurisée.',
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5v5"/><path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/></svg>',
+                    requiresCard: false,
+                    popular: false
+                }
+            ];
+
+            // State
+            let cart = [];
+            let selectedShipping = 'express';
+            let selectedPayment = 'cod';
+            let currentLang = 'ar';
+            let isSubmitting = false;
+
+            // DOM Elements
+            const elements = {
+                checkoutForm: document.getElementById('checkoutForm'),
+                shippingMethods: document.getElementById('shippingMethods'),
+                paymentMethods: document.getElementById('paymentMethods'),
+                cardFields: document.getElementById('cardFields'),
+                summaryItems: document.getElementById('summaryItems'),
+                summaryTotals: document.getElementById('summaryTotals'),
+                placeOrderBtn: document.getElementById('placeOrderBtn'),
+                placeOrderBtnSticky: document.getElementById('placeOrderBtnSticky'),
+                placeOrderText: document.getElementById('placeOrderText'),
+                placeOrderTextSticky: document.getElementById('placeOrderTextSticky'),
+                successModal: document.getElementById('successModal'),
+                successOrderId: document.getElementById('successOrderId'),
+                successText: document.getElementById('successText'),
+                detailEmail: document.getElementById('detailEmail'),
+                detailPhone: document.getElementById('detailPhone'),
+                detailDelivery: document.getElementById('detailDelivery'),
+                detailPayment: document.getElementById('detailPayment')
+            };
+
+            // Translations
+            const translations = {
+                ar: {
+                    'CHECKOUT_TITLE': 'إتمام الطلب',
+                    'CHECKOUT_TITLE_FR': 'FINALISER LA COMMANDE',
+                    'CHECKOUT_SUBTITLE': 'أكمل معلوماتك، اختر الدفع، أكد. معداتك ستشحن خلال 24 ساعة.',
+                    'CHECKOUT_SUBTITLE_FR': 'Remplissez vos informations, choisissez le paiement, confirmez. Votre équipement part sous 24h.',
+                    'STEP1': 'السلة',
+                    'STEP1_FR': 'PANIER',
+                    'STEP2': 'معلومات ودفع',
+                    'STEP2_FR': 'INFOS & PAIEMENT',
+                    'STEP3': 'تأكيد',
+                    'STEP3_FR': 'CONFIRMATION',
+                    'CONTACT_TITLE': 'معلومات الاتصال',
+                    'CONTACT_TITLE_FR': 'COORDONNÉES',
+                    'SHIPPING_TITLE': 'عنوان التوصيل',
+                    'SHIPPING_TITLE_FR': 'ADRESSE DE LIVRAISON',
+                    'DELIVERY_TITLE': 'طريقة التوصيل',
+                    'DELIVERY_TITLE_FR': 'MODE DE LIVRAISON',
+                    'PAYMENT_TITLE': 'طريقة الدفع',
+                    'PAYMENT_TITLE_FR': 'MODE DE PAIEMENT',
+                    'CARD_TITLE': 'تفاصيل البطاقة',
+                    'CARD_TITLE_FR': 'DÉTAILS DE LA CARTE',
+                    'EMAIL_LABEL': 'البريد الإلكتروني',
+                    'EMAIL_LABEL_FR': 'Email',
+                    'PHONE_LABEL': 'الهاتف',
+                    'PHONE_LABEL_FR': 'Téléphone',
+                    'NOTES_LABEL': 'ملاحظات (اختياري)',
+                    'NOTES_LABEL_FR': 'Notes de commande (optionnel)',
+                    'FIRST_NAME': 'الاسم الأول',
+                    'FIRST_NAME_FR': 'Prénom',
+                    'LAST_NAME': 'الاسم العائلي',
+                    'LAST_NAME_FR': 'Nom',
+                    'ADDRESS': 'العنوان الكامل',
+                    'ADDRESS_FR': 'Adresse complète',
+                    'CITY': 'المدينة',
+                    'CITY_FR': 'Ville',
+                    'POSTAL_CODE': 'الرمز البريدي',
+                    'POSTAL_CODE_FR': 'Code postal',
+                    'BILLING_SAME': 'نفس العنوان للفوترة',
+                    'BILLING_SAME_FR': 'Même adresse pour la facturation',
+                    'TERMS_LABEL': 'أوافق على الشروط والأحكام وسياسة الخصوصية',
+                    'TERMS_LABEL_FR': 'J\'accepte les CGV et la politique de confidentialité',
+                    'NEWSLETTER_LABEL': 'استلام العروض الحصرية والجديد بالبريد الإلكتروني',
+                    'NEWSLETTER_LABEL_FR': 'Recevoir les offres exclusives et nouveautés par email',
+                    'PLACE_ORDER': 'إتمام الطلب',
+                    'PLACE_ORDER_FR': 'PASSER LA COMMANDE',
+                    'EDIT_CART': 'تعديل السلة',
+                    'EDIT_CART_FR': 'MODIFIER',
+                    'SECURE_NOTE': 'دفع آمن • توصيل 48h • إرجاع 14ج مجاني',
+                    'SECURE_NOTE_FR': 'Paiement sécurisé • Livraison 48h • Retours 14j gratuits',
+                    'SUCCESS_TITLE': 'تم تأكيد الطلب',
+                    'SUCCESS_TITLE_FR': 'COMMANDE CONFIRMÉE',
+                    'SUCCESS_TEXT': 'شكراً لثقتك، مقاتل. طلبك مسجل وسيشحن خلال 24 ساعة.',
+                    'SUCCESS_TEXT_FR': 'Merci pour votre confiance, combattant. Votre commande a été enregistrée et sera expédiée sous 24h.',
+                    'SUCCESS_BTN': 'عرض طلباتي',
+                    'SUCCESS_BTN_FR': 'VOIR MES COMMANDES',
+                    'DETAIL_EMAIL': 'البريد الإلكتروني',
+                    'DETAIL_EMAIL_FR': 'Email',
+                    'DETAIL_PHONE': 'الهاتف',
+                    'DETAIL_PHONE_FR': 'Téléphone',
+                    'DETAIL_DELIVERY': 'التوصيل',
+                    'DETAIL_DELIVERY_FR': 'Livraison',
+                    'DETAIL_PAYMENT': 'الدفع',
+                    'DETAIL_PAYMENT_FR': 'Paiement',
+                    'MAD': 'MAD',
+                    'FREE': 'مجاني',
+                    'FREE_FR': 'GRATUIT',
+                    'VALIDATION_REQUIRED': 'هذا الحقل مطلوب',
+                    'VALIDATION_REQUIRED_FR': 'Ce champ est requis',
+                    'VALIDATION_EMAIL': 'بريد إلكتروني غير صالح',
+                    'VALIDATION_EMAIL_FR': 'Email invalide',
+                    'VALIDATION_PHONE': 'رقم هاتف غير صالح',
+                    'VALIDATION_PHONE_FR': 'Téléphone invalide',
+                    'VALIDATION_CARD': 'Numéro de carte invalide',
+                    'VALIDATION_CARD_FR': 'Numéro de carte invalide',
+                    'VALIDATION_EXPIRY': 'Date d\'expiration invalide (MM/AA)',
+                    'VALIDATION_EXPIRY_FR': 'Date d\'expiration invalide (MM/AA)',
+                    'VALIDATION_CVC': 'CVC invalide',
+                    'VALIDATION_CVC_FR': 'CVC invalide',
+                    'ORDER_PLACED': 'طلبك قيد المعالجة...',
+                    'ORDER_PLACED_FR': 'Votre commande est en cours de traitement...'
+                },
+                fr: {
+                    'CHECKOUT_TITLE': 'FINALISER LA COMMANDE',
+                    'CHECKOUT_TITLE_FR': 'FINALISER LA COMMANDE',
+                    'CHECKOUT_SUBTITLE': 'Remplissez vos informations, choisissez le paiement, confirmez. Votre équipement part sous 24h.',
+                    'CHECKOUT_SUBTITLE_FR': 'Remplissez vos informations, choisissez le paiement, confirmez. Votre équipement part sous 24h.',
+                    'STEP1': 'PANIER',
+                    'STEP1_FR': 'PANIER',
+                    'STEP2': 'INFOS & PAIEMENT',
+                    'STEP2_FR': 'INFOS & PAIEMENT',
+                    'STEP3': 'CONFIRMATION',
+                    'STEP3_FR': 'CONFIRMATION',
+                    'CONTACT_TITLE': 'COORDONNÉES',
+                    'CONTACT_TITLE_FR': 'COORDONNÉES',
+                    'SHIPPING_TITLE': 'ADRESSE DE LIVRAISON',
+                    'SHIPPING_TITLE_FR': 'ADRESSE DE LIVRAISON',
+                    'DELIVERY_TITLE': 'MODE DE LIVRAISON',
+                    'DELIVERY_TITLE_FR': 'MODE DE LIVRAISON',
+                    'PAYMENT_TITLE': 'MODE DE PAIEMENT',
+                    'PAYMENT_TITLE_FR': 'MODE DE PAIEMENT',
+                    'CARD_TITLE': 'DÉTAILS DE LA CARTE',
+                    'CARD_TITLE_FR': 'DÉTAILS DE LA CARTE',
+                    'EMAIL_LABEL': 'Email',
+                    'EMAIL_LABEL_FR': 'Email',
+                    'PHONE_LABEL': 'Téléphone',
+                    'PHONE_LABEL_FR': 'Téléphone',
+                    'NOTES_LABEL': 'Notes de commande (optionnel)',
+                    'NOTES_LABEL_FR': 'Notes de commande (optionnel)',
+                    'FIRST_NAME': 'Prénom',
+                    'FIRST_NAME_FR': 'Prénom',
+                    'LAST_NAME': 'Nom',
+                    'LAST_NAME_FR': 'Nom',
+                    'ADDRESS': 'Adresse complète',
+                    'ADDRESS_FR': 'Adresse complète',
+                    'CITY': 'Ville',
+                    'CITY_FR': 'Ville',
+                    'POSTAL_CODE': 'Code postal',
+                    'POSTAL_CODE_FR': 'Code postal',
+                    'BILLING_SAME': 'Même adresse pour la facturation',
+                    'BILLING_SAME_FR': 'Même adresse pour la facturation',
+                    'TERMS_LABEL': 'J\'accepte les CGV et la politique de confidentialité',
+                    'TERMS_LABEL_FR': 'J\'accepte les CGV et la politique de confidentialité',
+                    'NEWSLETTER_LABEL': 'Recevoir les offres exclusives et nouveautés par email',
+                    'NEWSLETTER_LABEL_FR': 'Recevoir les offres exclusives et nouveautés par email',
+                    'PLACE_ORDER': 'PASSER LA COMMANDE',
+                    'PLACE_ORDER_FR': 'PASSER LA COMMANDE',
+                    'EDIT_CART': 'MODIFIER',
+                    'EDIT_CART_FR': 'MODIFIER',
+                    'SECURE_NOTE': 'Paiement sécurisé • Livraison 48h • Retours 14j gratuits',
+                    'SECURE_NOTE_FR': 'Paiement sécurisé • Livraison 48h • Retours 14j gratuits',
+                    'SUCCESS_TITLE': 'COMMANDE CONFIRMÉE',
+                    'SUCCESS_TITLE_FR': 'COMMANDE CONFIRMÉE',
+                    'SUCCESS_TEXT': 'Merci pour votre confiance, combattant. Votre commande a été enregistrée et sera expédiée sous 24h.',
+                    'SUCCESS_TEXT_FR': 'Merci pour votre confiance, combattant. Votre commande a été enregistrée et sera expédiée sous 24h.',
+                    'SUCCESS_BTN': 'VOIR MES COMMANDES',
+                    'SUCCESS_BTN_FR': 'VOIR MES COMMANDES',
+                    'DETAIL_EMAIL': 'Email',
+                    'DETAIL_EMAIL_FR': 'Email',
+                    'DETAIL_PHONE': 'Téléphone',
+                    'DETAIL_PHONE_FR': 'Téléphone',
+                    'DETAIL_DELIVERY': 'Livraison',
+                    'DETAIL_DELIVERY_FR': 'Livraison',
+                    'DETAIL_PAYMENT': 'Paiement',
+                    'DETAIL_PAYMENT_FR': 'Paiement',
+                    'MAD': 'MAD',
+                    'FREE': 'GRATUIT',
+                    'FREE_FR': 'GRATUIT',
+                    'VALIDATION_REQUIRED': 'Ce champ est requis',
+                    'VALIDATION_REQUIRED_FR': 'Ce champ est requis',
+                    'VALIDATION_EMAIL': 'Email invalide',
+                    'VALIDATION_EMAIL_FR': 'Email invalide',
+                    'VALIDATION_PHONE': 'Téléphone invalide',
+                    'VALIDATION_PHONE_FR': 'Téléphone invalide',
+                    'VALIDATION_CARD': 'Numéro de carte invalide',
+                    'VALIDATION_CARD_FR': 'Numéro de carte invalide',
+                    'VALIDATION_EXPIRY': 'Date d\'expiration invalide (MM/AA)',
+                    'VALIDATION_EXPIRY_FR': 'Date d\'expiration invalide (MM/AA)',
+                    'VALIDATION_CVC': 'CVC invalide',
+                    'VALIDATION_CVC_FR': 'CVC invalide',
+                    'ORDER_PLACED': 'Votre commande est en cours de traitement...',
+                    'ORDER_PLACED_FR': 'Votre commande est en cours de traitement...'
+                }
+            };
+
+            function t(key) {
+                return translations[currentLang]?.[key] || translations.fr[key] || key;
+            }
+
+            function formatPrice(amount) {
+                if (amount === 0) return t('FREE');
+                return new Intl.NumberFormat(currentLang === 'ar' ? 'ar-MA' : 'fr-MA').format(amount) + ' ' + t('MAD');
+            }
+
+            // Get product data
+            function getProductData(id) {
+                const products = {
+                    1: { id: 1, name: 'Gants MMA Pro Fight', nameFr: 'Gants MMA Pro Fight', discipline: 'MMA', price: 899, originalPrice: 1199, image: 'https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=400&h=400&fit=crop' },
+                    2: { id: 2, name: 'Protège-tibias Muay Thai Elite', nameFr: 'Protège-tibias Muay Thai Elite', discipline: 'MUAY THAI', price: 649, originalPrice: null, image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=400&fit=crop' },
+                    3: { id: 3, name: 'Gants Boxe 16oz Competition', nameFr: 'Gants Boxe 16oz Competition', discipline: 'BOXE', price: 799, originalPrice: 999, image: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&h=400&fit=crop' },
+                    4: { id: 4, name: 'Kimono JJB Compétition', nameFr: 'Kimono JJB Compétition', discipline: 'JIU-JITSU', price: 1299, originalPrice: null, image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=400&fit=crop' },
+                    5: { id: 5, name: 'Sac de Frappe 120cm', nameFr: 'Sac de Frappe 120cm', discipline: 'ENTRAÎNEMENT', price: 1499, originalPrice: 1899, image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400&h=400&fit=crop' },
+                    6: { id: 6, name: 'Bandages Boxe 4.5m Lot de 2', nameFr: 'Bandages Boxe 4.5m Lot de 2', discipline: 'BOXE', price: 149, originalPrice: 199, image: 'https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=400&h=400&fit=crop' },
+                    7: { id: 7, name: 'Protège-dents Gel Fit', nameFr: 'Protège-dents Gel Fit', discipline: 'TOUTES', price: 199, originalPrice: null, image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=400&fit=crop' },
+                    8: { id: 8, name: 'Short MMA Fight Short', nameFr: 'Short MMA Fight Short', discipline: 'MMA', price: 349, originalPrice: 449, image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400&h=400&fit=crop' }
+                };
+                return products[id] || null;
+            }
+
+            // Load cart from localStorage
+            function loadCart() {
+                const saved = localStorage.getItem('combatArenaCart');
+                if (saved) {
+                    try {
+                        cart = JSON.parse(saved);
+                    } catch {
+                        cart = [];
+                    }
+                }
+                if (!cart.length) {
+                    const count = parseInt(localStorage.getItem('combatArenaCartCount') || '0', 10);
+                    if (count > 0) {
+                        cart = [
+                            { id: 1, quantity: Math.min(count, 2) },
+                            { id: 2, quantity: Math.max(1, count - 2) }
+                        ].filter(item => item.quantity > 0);
+                    }
+                }
+            }
+
+            // Calculate totals
+            function calculateTotals() {
+                let subtotal = 0;
+                cart.forEach(item => {
+                    const product = getProductData(item.id);
+                    if (product) {
+                        subtotal += product.price * item.quantity;
+                    }
+                });
+
+                const shippingMethod = shippingMethods.find(m => m.id === selectedShipping);
+                let shipping = shippingMethod ? shippingMethod.price : 0;
+                if (shippingMethod && subtotal >= shippingMethod.freeThreshold) {
+                    shipping = 0;
+                }
+
+                return { subtotal, shipping, total: subtotal + shipping };
+            }
+
+            // Render shipping methods
+            function renderShippingMethods() {
+                elements.shippingMethods.innerHTML = shippingMethods.map(method => {
+                    const isSelected = method.id === selectedShipping;
+                    const price = (subtotal >= method.freeThreshold) ? 0 : method.price;
+                    return `
+                        <label class="radio-option ${isSelected ? 'selected' : ''}" data-method="${method.id}">
+                            <input type="radio" name="shipping" value="${method.id}" ${isSelected ? 'checked' : ''}>
+                            <div class="radio-content">
+                                <div class="radio-title">${currentLang === 'ar' ? method.title : method.titleFr}</div>
+                                <div class="radio-desc">${currentLang === 'ar' ? method.desc : method.descFr}</div>
+                            </div>
+                            ${method.badge ? `<span class="radio-badge ${method.badge}">${currentLang === 'ar' ? method.badgeText : method.badgeTextFr}</span>` : ''}
+                            <span style="font-family: var(--font-latin); font-weight: 700; font-size: 1rem; color: var(--ufc-red);">${formatPrice(price)}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                // Attach listeners
+                elements.shippingMethods.querySelectorAll('.radio-option').forEach(option => {
+                    option.addEventListener('click', () => {
+                        selectedShipping = option.dataset.method;
+                        renderShippingMethods();
+                        renderSummary();
+                    });
+                });
+            }
+
+            // Render payment methods
+            function renderPaymentMethods() {
+                elements.paymentMethods.innerHTML = paymentMethods.map(method => {
+                    const isSelected = method.id === selectedPayment;
+                    return `
+                        <label class="payment-method ${isSelected ? 'selected' : ''}" data-method="${method.id}">
+                            <input type="radio" name="payment" value="${method.id}" ${isSelected ? 'checked' : ''}>
+                            <div class="payment-method-icon">${method.icon}</div>
+                            <div class="payment-method-info">
+                                <div class="payment-method-name">${currentLang === 'ar' ? method.name : method.nameFr}</div>
+                                <div class="payment-method-desc">${currentLang === 'ar' ? method.desc : method.descFr}</div>
+                            </div>
+                            ${method.popular ? '<span class="radio-badge popular" style="font-size: 0.65rem;">' + (currentLang === 'ar' ? 'الأكثر استخداماً' : 'LE PLUS UTILISÉ') + '</span>' : ''}
+                        </label>
+                    `;
+                }).join('');
+
+                // Attach listeners
+                elements.paymentMethods.querySelectorAll('.payment-method').forEach(option => {
+                    option.addEventListener('click', () => {
+                        selectedPayment = option.dataset.method;
+                        renderPaymentMethods();
+                        toggleCardFields();
+                    });
+                });
+            }
+
+            function toggleCardFields() {
+                const showCard = selectedPayment === 'card';
+                elements.cardFields.hidden = !showCard;
+                // Make card fields required only when visible
+                const cardInputs = elements.cardFields.querySelectorAll('input');
+                cardInputs.forEach(input => {
+                    input.required = showCard;
+                });
+            }
+
+            // Render order summary
+            function renderSummary() {
+                const { subtotal, shipping, total } = calculateTotals();
+
+                // Items
+                elements.summaryItems.innerHTML = cart.map(item => {
+                    const product = getProductData(item.id);
+                    if (!product) return '';
+
+                    const itemTotal = product.price * item.quantity;
+
+                    return `
+                        <div class="summary-item" role="listitem">
+                            <div class="summary-item-image">
+                                <img src="${product.image}" alt="${currentLang === 'ar' ? product.name : product.nameFr}" loading="lazy">
+                            </div>
+                            <div class="summary-item-details">
+                                <div class="summary-item-name">${currentLang === 'ar' ? product.name : product.nameFr}</div>
+                                <div class="summary-item-meta">
+                                    <span class="summary-item-qty">Qté: ${item.quantity}</span>
+                                    <span class="summary-item-price">${formatPrice(itemTotal)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Totals
+                const shippingMethod = shippingMethods.find(m => m.id === selectedShipping);
+                const isFreeShipping = shipping === 0;
+
+                elements.summaryTotals.innerHTML = `
+                    <div class="total-row">
+                        <span class="total-row-label" id="summarySubtotalLabel">Sous-total</span>
+                        <span class="total-row-value">${formatPrice(subtotal)}</span>
+                    </div>
+                    <div class="total-row ${isFreeShipping ? 'free' : ''}">
+                        <span class="total-row-label" id="summaryShippingLabel">Livraison (${currentLang === 'ar' ? shippingMethod?.title : shippingMethod?.titleFr})</span>
+                        <span class="total-row-value">${formatPrice(shipping)}</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span class="total-row-label" id="summaryTotalLabel">TOTAL</span>
+                        <span class="total-row-value">${formatPrice(total)}</span>
+                    </div>
+                `;
+            }
+
+            // Validation
+            function validateForm() {
+                let isValid = true;
+                const form = elements.checkoutForm;
+                const requiredFields = form.querySelectorAll('[required]');
+
+                requiredFields.forEach(field => {
+                    const errorEl = document.getElementById(field.id + 'Error');
+                    if (!field.value.trim()) {
+                        field.classList.add('error');
+                        if (errorEl) errorEl.textContent = t('VALIDATION_REQUIRED');
+                        isValid = false;
+                    } else {
+                        field.classList.remove('error');
+                        if (errorEl) errorEl.textContent = '';
+                        // Specific validations
+                        if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+                            field.classList.add('error');
+                            if (errorEl) errorEl.textContent = t('VALIDATION_EMAIL');
+                            isValid = false;
+                        }
+                        if (field.type === 'tel' && !/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(field.value.replace(/\s/g, ''))) {
+                            field.classList.add('error');
+                            if (errorEl) errorEl.textContent = t('VALIDATION_PHONE');
+                            isValid = false;
+                        }
+                    }
+                });
+
+                // Card validation if needed
+                if (selectedPayment === 'card') {
+                    const cardNumber = document.getElementById('cardNumber');
+                    const cardExpiry = document.getElementById('cardExpiry');
+                    const cardCVC = document.getElementById('cardCVC');
+                    const cardName = document.getElementById('cardName');
+
+                    if (cardNumber && !/^\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}$/.test(cardNumber.value.replace(/\s/g, ''))) {
+                        cardNumber.classList.add('error');
+                        document.getElementById('cardNumberError').textContent = t('VALIDATION_CARD');
+                        isValid = false;
+                    }
+                    if (cardExpiry && !/^(0[1-9]|1[0-2])\/?([0-9]{2})$/.test(cardExpiry.value)) {
+                        cardExpiry.classList.add('error');
+                        document.getElementById('cardExpiryError').textContent = t('VALIDATION_EXPIRY');
+                        isValid = false;
+                    }
+                    if (cardCVC && !/^\d{3,4}$/.test(cardCVC.value)) {
+                        cardCVC.classList.add('error');
+                        document.getElementById('cardCVCError').textContent = t('VALIDATION_CVC');
+                        isValid = false;
+                    }
+                    if (cardName && !cardName.value.trim()) {
+                        cardName.classList.add('error');
+                        document.getElementById('cardNameError').textContent = t('VALIDATION_REQUIRED');
+                        isValid = false;
+                    }
+                }
+
+                return isValid;
+            }
+
+            // Clear errors on input
+            function initInputValidation() {
+                document.querySelectorAll('.form-input, .form-select').forEach(input => {
+                    input.addEventListener('input', () => {
+                        input.classList.remove('error');
+                        const errorEl = document.getElementById(input.id + 'Error');
+                        if (errorEl) errorEl.textContent = '';
+                    });
+                });
+
+                // Card number formatting
+                const cardNumber = document.getElementById('cardNumber');
+                if (cardNumber) {
+                    cardNumber.addEventListener('input', (e) => {
+                        let value = e.target.value.replace(/\D/g, '');
+                        value = value.replace(/(\d{4})/g, '$1 ').trim();
+                        e.target.value = value.substring(0, 19);
+                    });
+                }
+
+                // Expiry formatting
+                const cardExpiry = document.getElementById('cardExpiry');
+                if (cardExpiry) {
+                    cardExpiry.addEventListener('input', (e) => {
+                        let value = e.target.value.replace(/\D/g, '');
+                        if (value.length >= 2) {
+                            value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                        }
+                        e.target.value = value.substring(0, 5);
+                    });
+                }
+            }
+
+            // Form submit
+            function handleSubmit(e) {
+                e.preventDefault();
+                if (isSubmitting) return;
+
+                if (!validateForm()) {
+                    // Scroll to first error
+                    const firstError = document.querySelector('.error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstError.focus();
+                    }
+                    return;
+                }
+
+                isSubmitting = true;
+                elements.placeOrderBtn.disabled = true;
+                elements.placeOrderBtnSticky.disabled = true;
+                elements.placeOrderText.textContent = t('ORDER_PLACED');
+                elements.placeOrderTextSticky.textContent = t('ORDER_PLACED');
+
+                // Simulate API call
+                setTimeout(() => {
+                    completeOrder();
+                }, 1500);
+            }
+
+            function completeOrder() {
+                const { subtotal, shipping, total } = calculateTotals();
+                const orderId = 'CA-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+                // Get form data
+                const formData = new FormData(elements.checkoutForm);
+                const email = formData.get('email');
+                const phone = formData.get('phone');
+                const shippingMethod = shippingMethods.find(m => m.id === selectedShipping);
+                const paymentMethod = paymentMethods.find(m => m.id === selectedPayment);
+
+                // Update success modal
+                elements.successOrderId.textContent = orderId;
+                elements.detailEmail.textContent = email;
+                elements.detailPhone.textContent = phone;
+                elements.detailDelivery.textContent = currentLang === 'ar' ? shippingMethod?.title : shippingMethod?.titleFr;
+                elements.detailPayment.textContent = currentLang === 'ar' ? paymentMethod?.name : paymentMethod?.nameFr;
+
+                // Clear cart
+                localStorage.removeItem('combatArenaCart');
+                localStorage.setItem('combatArenaCartCount', '0');
+                if (window.CombatArena && window.CombatArena.setCartCount) {
+                    window.CombatArena.setCartCount(0);
+                }
+
+                // Show success modal
+                elements.successModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+
+                isSubmitting = false;
+                elements.placeOrderBtn.disabled = false;
+                elements.placeOrderBtnSticky.disabled = false;
+                elements.placeOrderText.textContent = t('PLACE_ORDER');
+                elements.placeOrderTextSticky.textContent = t('PLACE_ORDER');
+            }
+
+            // Sync language
+            function syncLanguage() {
+                currentLang = document.documentElement.lang === 'ar' ? 'ar' : 'fr';
+
+                // Update static text
+                document.getElementById('checkoutTitle').textContent = t('CHECKOUT_TITLE');
+                document.getElementById('checkoutSubtitle').textContent = t('CHECKOUT_SUBTITLE');
+                document.getElementById('step1Label').textContent = t('STEP1');
+                document.getElementById('step2Label').textContent = t('STEP2');
+                document.getElementById('step3Label').textContent = t('STEP3');
+                document.getElementById('contactTitle').textContent = t('CONTACT_TITLE');
+                document.getElementById('shippingTitle').textContent = t('SHIPPING_TITLE');
+                document.getElementById('deliveryTitle').textContent = t('DELIVERY_TITLE');
+                document.getElementById('paymentTitle').textContent = t('PAYMENT_TITLE');
+                document.getElementById('cardTitle').textContent = t('CARD_TITLE');
+                document.getElementById('editCartBtn').textContent = t('EDIT_CART');
+                document.getElementById('secureNoteText').textContent = t('SECURE_NOTE');
+                document.getElementById('successTitle').textContent = t('SUCCESS_TITLE');
+                document.getElementById('successText').textContent = t('SUCCESS_TEXT');
+                document.getElementById('successBtnText').textContent = t('SUCCESS_BTN');
+                document.getElementById('detailEmailLabel').textContent = t('DETAIL_EMAIL');
+                document.getElementById('detailPhoneLabel').textContent = t('DETAIL_PHONE');
+                document.getElementById('detailDeliveryLabel').textContent = t('DETAIL_DELIVERY');
+                document.getElementById('detailPaymentLabel').textContent = t('DETAIL_PAYMENT');
+
+                // Update placeholders and labels
+                const labels = {
+                    'email': 'EMAIL_LABEL',
+                    'phone': 'PHONE_LABEL',
+                    'notes': 'NOTES_LABEL',
+                    'firstName': 'FIRST_NAME',
+                    'lastName': 'LAST_NAME',
+                    'address': 'ADDRESS',
+                    'city': 'CITY',
+                    'postalCode': 'POSTAL_CODE'
+                };
+                Object.entries(labels).forEach(([id, key]) => {
+                    const label = document.querySelector(`label[for="${id}"]`);
+                    if (label) {
+                        const required = label.querySelector('input[required]') ? ' *' : '';
+                        label.innerHTML = t(key) + required + (label.querySelector('a') ? label.querySelector('a').outerHTML : '');
+                    }
+                    const input = document.getElementById(id);
+                    if (input && input.placeholder) {
+                        input.placeholder = input.placeholder; // Keep existing placeholder
+                    }
+                });
+
+                // Update checkbox labels
+                const billingLabel = document.querySelector('label[for="billingSame"]');
+                if (billingLabel) billingLabel.innerHTML = '<input type="checkbox" id="billingSame" name="billingSame" checked><span style="margin-right: var(--space-sm);">' + t('BILLING_SAME') + '</span>';
+
+                const termsLabel = document.querySelector('label[for="terms"]');
+                if (termsLabel) termsLabel.innerHTML = '<input type="checkbox" id="terms" name="terms" required><span style="margin-right: var(--space-sm);">' + t('TERMS_LABEL') + '</span>';
+
+                const newsletterLabel = document.querySelector('label[for="newsletter"]');
+                if (newsletterLabel) newsletterLabel.innerHTML = '<input type="checkbox" id="newsletter" name="newsletter" checked><span style="margin-right: var(--space-sm);">' + t('NEWSLETTER_LABEL') + '</span>';
+
+                // Re-render dynamic content
+                renderShippingMethods();
+                renderPaymentMethods();
+                renderSummary();
+            }
+
+            // Listen for language changes
+            const langObserver = new MutationObserver(() => {
+                const newLang = document.documentElement.lang === 'ar' ? 'ar' : 'fr';
+                if (newLang !== currentLang) {
+                    syncLanguage();
+                }
+            });
+            langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+            // Init
+            function init() {
+                loadCart();
+
+                if (!cart.length) {
+                    // Redirect to cart if empty
+                    window.location.href = 'cart.html';
+                    return;
+                }
+
+                renderShippingMethods();
+                renderPaymentMethods();
+                renderSummary();
+                initInputValidation();
+                syncLanguage();
+
+                elements.checkoutForm.addEventListener('submit', handleSubmit);
+                elements.placeOrderBtnSticky.addEventListener('click', () => {
+                    elements.checkoutForm.dispatchEvent(new Event('submit'));
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

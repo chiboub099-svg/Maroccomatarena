@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - Suivi de commande en temps réel. Entrez votre numéro de commande et email pour suivre votre colis.">
+    <title>Suivre ma Commande | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tracking-page { padding: var(--space-3xl) 0 var(--space-4xl); }
+        .tracking-hero {
+            text-align: center;
+            padding: var(--space-4xl) 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232, 62, 62, 0.1) 0%, transparent 70%),
+                var(--ufc-black);
+            margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--container-padding)) var(--space-4xl);
+            padding-left: var(--container-padding);
+            padding-right: var(--container-padding);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+        .tracking-form-section { max-width: 500px; margin: 0 auto var(--space-4xl); }
+        .tracking-form-card {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-2xl);
+        }
+        .form-group { margin-bottom: var(--space-lg); }
+        .form-label {
+            display: block;
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-sm);
+        }
+        body.lang-fr .form-label { font-family: var(--font-latin); }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-latin);
+            font-size: 1rem;
+            color: var(--ufc-white);
+            transition: all var(--transition-fast);
+        }
+        .form-input:focus { outline: none; border-color: var(--ufc-red); box-shadow: 0 0 0 3px var(--ufc-red-glow); }
+        .form-input::placeholder { color: var(--ufc-gray-dark); }
+        .btn-track { width: 100%; padding: 16px; font-size: 1rem; }
+        .tracking-result { display: none; }
+        .tracking-result.visible { display: block; animation: fadeIn 0.3s ease; }
+        .order-header {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+        .order-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg); }
+        .meta-item { display: flex; flex-direction: column; gap: var(--space-xs); }
+        .meta-label { font-size: 0.75rem; color: var(--ufc-gray); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-latin); }
+        .meta-value { font-family: var(--font-arabic); font-weight: 600; color: var(--ufc-white); font-size: 1rem; }
+        body.lang-fr .meta-value { font-family: var(--font-latin); }
+        .timeline { display: flex; flex-direction: column; gap: 0; }
+        .timeline-item {
+            display: flex;
+            gap: var(--space-lg);
+            padding: var(--space-lg) 0;
+            position: relative;
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+            transition: all var(--transition-fast);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--ufc-gray-border);
+            z-index: 0;
+        }
+        .timeline-item:last-child::before { display: none; }
+        .timeline-item.current { border-color: var(--ufc-red); box-shadow: 0 0 0 1px var(--ufc-red); }
+        .timeline-item.current::before { background: var(--ufc-red); }
+        .timeline-icon {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--ufc-black);
+            border: 2px solid var(--ufc-gray-border);
+            color: var(--ufc-gray);
+            z-index: 1;
+            position: relative;
+        }
+        .timeline-item.completed .timeline-icon {
+            background: var(--ufc-green);
+            border-color: var(--ufc-green);
+            color: var(--ufc-white);
+        }
+        .timeline-item.current .timeline-icon {
+            background: var(--ufc-red);
+            border-color: var(--ufc-red);
+            color: var(--ufc-white);
+            box-shadow: 0 0 0 4px rgba(232, 62, 62, 0.2);
+        }
+        .timeline-icon svg { width: 24px; height: 24px; }
+        .timeline-content { flex: 1; padding-top: var(--space-xs); }
+        .timeline-title { font-family: var(--font-arabic); font-weight: 600; color: var(--ufc-white); margin-bottom: var(--space-xs); }
+        body.lang-fr .timeline-title { font-family: var(--font-latin); }
+        .timeline-desc { color: var(--ufc-gray); font-size: 0.9rem; line-height: 1.6; }
+        .timeline-time { font-family: var(--font-latin); font-size: 0.8rem; color: var(--ufc-gray-dark); white-space: nowrap; }
+        .timeline-item.current .timeline-title { color: var(--ufc-red); }
+        .carrier-info {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            margin-top: var(--space-xl);
+        }
+        .carrier-header { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+        .carrier-logo { width: 60px; height: 60px; background: var(--ufc-black); border: 1px solid var(--ufc-gray-border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--ufc-white); font-family: var(--font-latin); }
+        .carrier-details h3 { color: var(--ufc-white); margin-bottom: var(--space-xs); }
+        .carrier-details p { color: var(--ufc-gray); font-size: 0.9rem; }
+        .carrier-actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+        .tracking-not-found {
+            text-align: center;
+            padding: var(--space-4xl);
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+        }
+        .tracking-not-found svg { width: 64px; height: 64px; color: var(--ufc-gray); margin-bottom: var(--space-lg); }
+        .tracking-not-found h3 { color: var(--ufc-white); margin-bottom: var(--space-md); }
+        .tracking-not-found p { color: var(--ufc-gray); margin-bottom: var(--space-xl); }
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-2xl);
+        }
+        .help-card {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            text-align: center;
+        }
+        .help-icon { width: 60px; height: 60px; margin: 0 auto var(--space-md); background: rgba(232, 62, 62, 0.1); border: 1px solid var(--ufc-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ufc-red); }
+        .help-icon svg { width: 28px; height: 28px; }
+        .help-card h3 { color: var(--ufc-white); margin-bottom: var(--space-sm); }
+        .help-card p { color: var(--ufc-gray); font-size: 0.9rem; margin-bottom: var(--space-md); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) {
+            .timeline-item { flex-direction: column; gap: var(--space-md); padding-left: 60px; }
+            .timeline-item::before { left: 28px; top: 56px; bottom: 0; }
+            .timeline-icon { position: absolute; left: 0; top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar"><span class="announcement-text">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span></div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue"><span class="lang-current">AR</span><span class="lang-divider">/</span><span class="lang-other">FR</span></button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="cartCount" style="display: none;">0</span></a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a>
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown"><button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">DISCIPLINES ▼</button><ul class="dropdown-menu" role="menu"><li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li><li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li><li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li><li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li><li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li></ul></li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+                <div class="nav-search"><form class="search-form" role="search" action="search.html"><label for="searchInput" class="sr-only">Rechercher des produits</label><input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off"><button type="submit" class="search-btn" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button></form></div>
+            </div>
+        </nav>
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></div>
+    </header>
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile"><div class="mobile-nav-header"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span></a><button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button></div><nav class="mobile-nav-menu"><ul><li><a href="index.html">Accueil</a></li><li class="mobile-dropdown"><button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button><ul class="mobile-dropdown-menu"><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></li><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promos</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></nav><div class="mobile-nav-footer"><button class="lang-toggle" id="mobileLangToggle">AR / FR</button></div></aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <section class="tracking-hero" aria-labelledby="tracking-title">
+        <div class="container"><div class="contact-hero-content"><div class="hero-badge"><span class="badge-text">SUIVI DE COMMANDE</span></div><h1 id="tracking-title" class="section-title" style="font-size: clamp(2rem, 5vw, 3rem);"><span class="title-line" data-text="OÙ EST">OÙ EST</span><span class="title-line title-accent" data-text="MON COLIS ?">MON COLIS ?</span></h1><p style="color: var(--ufc-white-muted); max-width: 600px; margin: var(--space-lg) auto 0;">Suivi temps réel avec Amana, La Poste, Chronopost. Notifications SMS/Email automatiques.</p></div></div>
+    </section>
+
+    <main class="tracking-page" role="main">
+        <div class="container">
+            <!-- Tracking Form -->
+            <section class="tracking-form-section" aria-labelledby="form-title">
+                <div class="tracking-form-card">
+                    <h2 id="form-title" style="margin-bottom: var(--space-xl); text-align: center;">RECHERCHER VOTRE COMMANDE</h2>
+                    <form id="trackingForm" novalidate>
+                        <div class="form-group">
+                            <label for="orderNumber">Numéro de commande</label>
+                            <input type="text" id="orderNumber" class="form-input" required placeholder="CA-2025-XXXXXX" autocomplete="off" style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label for="trackingEmail">Email utilisé pour la commande</label>
+                            <input type="email" id="trackingEmail" class="form-input" required placeholder="votre@email.ma" autocomplete="email">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large btn-track"><span>SUIVRE</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12V7H5v5"/><path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><line x1="7" y1="17" x2="7" y2="7"/><line x1="17" y1="17" x2="17" y2="7"/></svg></button>
+                    </form>
+                    <p style="text-align: center; margin-top: var(--space-lg); color: var(--ufc-gray); font-size: 0.85rem;">Pas de compte ? La commande invité fonctionne aussi.</p>
+                </div>
+            </section>
+
+            <!-- Tracking Result (hidden by default) -->
+            <section class="tracking-result" id="trackingResult" aria-live="polite" hidden>
+                <!-- Order Header -->
+                <div class="order-header" id="orderHeader">
+                    <div class="order-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">N° Commande</span>
+                            <span class="meta-value" id="resultOrderNumber">CA-2025-001234</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Statut</span>
+                            <span class="meta-value" id="resultOrderStatus"><span class="status-badge status-shipped">Expédiée</span></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Date</span>
+                            <span class="meta-value" id="resultOrderDate">15 Novembre 2025</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Total</span>
+                            <span class="meta-value" id="resultOrderTotal">1 498 MAD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="timeline" id="trackingTimeline" role="list" aria-label="Historique de livraison">
+                    <!-- Items injected by JS -->
+                </div>
+
+                <!-- Carrier Info -->
+                <div class="carrier-info" id="carrierInfo" hidden>
+                    <div class="carrier-header">
+                        <div class="carrier-logo" id="carrierLogo">AMANA</div>
+                        <div class="carrier-details">
+                            <h3 id="carrierName">Amana (La Poste Maroc)</h3>
+                            <p>N° suivi : <strong id="trackingNumber">MA123456789MA</strong></p>
+                        </div>
+                    </div>
+                    <div class="carrier-actions">
+                        <a id="carrierTrackingLink" href="#" target="_blank" rel="noopener" class="btn btn-primary"><span>SUIVI SUR SITE TRANSPORTEUR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                        <button class="btn btn-secondary" id="copyTrackingBtn"><span>COPIER N° SUIVI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Not Found State -->
+            <section class="tracking-not-found" id="trackingNotFound" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <h3>Commande introuvable</h3>
+                <p>Aucune commande ne correspond à ce numéro et cet email. Vérifiez vos saisies ou contactez-nous.</p>
+                <button class="btn btn-primary" id="retryTrackingBtn"><span>RÉESSAYER</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+            </section>
+
+            <!-- Help Cards -->
+            <section aria-labelledby="help-title" style="margin-top: var(--space-4xl);">
+                <header class="section-header" style="text-align: center;">
+                    <h2 id="help-title" class="section-title">BESOIN D'AIDE ?</h2>
+                    <p class="section-subtitle">Questions fréquentes sur la livraison</p>
+                </header>
+                <div class="help-grid">
+                    <article class="help-card">
+                        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.94 12.94 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.94 12.94 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                        <h3>Contacter le transporteur</h3>
+                        <p>Amana : 0800 00 00 00 | Chronopost : 05 22 00 00 00</p>
+                        <a href="tel:+212800000000" class="btn btn-outline" style="margin-top: var(--space-sm);">APPELER AMANA</a>
+                    </article>
+                    <article class="help-card">
+                        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                        <h3>Modifier l'adresse</h3>
+                        <p>Possible avant expédition. Contactez-nous immédiatement.</p>
+                        <a href="contact.html" class="btn btn-outline" style="margin-top: var(--space-sm);">CONTACTER SUPPORT</a>
+                    </article>
+                    <article class="help-card">
+                        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5v5"/><path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><line x1="7" y1="17" x2="7" y2="7"/><line x1="17" y1="17" x2="17" y2="7"/></svg></div>
+                        <h3>Colis en instance</h3>
+                        <p>Retrait au bureau de poste sous 15 jours. Pièce d'identité requise.</p>
+                        <a href="shipping.html" class="btn btn-outline" style="margin-top: var(--space-sm);">VOIR PROCÉDURE</a>
+                    </article>
+                    <article class="help-card">
+                        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                        <h3>Livré mais non reçu</h3>
+                        <p>Vérifiez auprès des voisins / gardien. Déclarez sous 48h.</p>
+                        <a href="contact.html?subject=shipping" class="btn btn-outline" style="margin-top: var(--space-sm);">SIGNALER</a>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a><p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p><div class="social-links"><a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/><path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/></svg></a><a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9"/></svg></a></div></div><nav class="footer-nav" aria-label="Liens rapides"><h4>LIENS RAPIDES</h4><ul><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promotions</a></li><li><a href="products.html?cat=new">Nouveautés</a></li><li><a href="products.html?cat=bestsellers">Best-sellers</a></li></ul></nav><nav class="footer-nav" aria-label="Disciplines"><h4>DISCIPLINES</h4><ul><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></nav><nav class="footer-nav" aria-label="Service client"><h4>SERVICE CLIENT</h4><ul><li><a href="contact.html">Contactez-nous</a></li><li><a href="shipping.html">Livraison & Retours</a></li><li><a href="faq.html">FAQ</a></li><li><a href="tracking.html">Suivre ma commande</a></li><li><a href="size-guide.html">Guide des tailles</a></li></ul></nav><div class="footer-contact"><h4>CONTACT</h4><address><p><strong>Combat Arena Maroc</strong></p><p>📍 Hay Riad, Agdal, Rabat</p><p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p><p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p><p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p></address></div></div></div></div><div class="footer-bottom"><div class="container"><div class="footer-bottom-content"><p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p><div class="footer-legal"><a href="terms.html">CGV</a><a href="privacy.html">Confidentialité</a><a href="legal.html">Mentions légales</a></div><div class="payment-methods" aria-label="Moyens de paiement acceptés"><span class="payment-label">Paiements :</span><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon"><span class="payment-cod">💵 Espèces à la livraison</span></div></div></div></div></footer>
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg></button>
+    <script src="script.js"></script>
+    <script>
+    (function() {
+        'use strict';
+        const translations = {
+            ar: {
+                'ORDER_NUMBER': 'N° Commande', 'STATUS': 'Statut', 'DATE': 'Date', 'TOTAL': 'Total',
+                'TRACKING_NUMBER': 'N° Suivi', 'CARRIER_TRACKING': 'Suivi sur site transporteur', 'COPY_TRACKING': 'Copier N° suivi',
+                'NOT_FOUND': 'Commande introuvable', 'VERIFY': 'Vérifiez vos saisies ou contactez-nous', 'RETRY': 'Réessayer',
+                'STATUS_PENDING': 'En attente', 'STATUS_CONFIRMED': 'Confirmée', 'STATUS_PREPARING': 'En préparation',
+                'STATUS_SHIPPED': 'Expédiée', 'STATUS_IN_TRANSIT': 'En transit', 'STATUS_OUT_FOR_DELIVERY': 'En cours de livraison',
+                'STATUS_DELIVERED': 'Livrée', 'STATUS_CANCELLED': 'Annulée', 'STATUS_RETURNED': 'Retournée',
+                'CARRIER_AMANA': 'Amana (La Poste Maroc)', 'CARRIER_CHRONOPOST': 'Chronopost Maroc', 'CARRIER_DHL': 'DHL Express',
+                'STEP_ORDER_PLACED': { title: 'Commande passée', desc: 'Votre commande a été reçue et confirmée par email.' },
+                'STEP_PAYMENT_CONFIRMED': { title: 'Paiement confirmé', desc: 'Votre paiement a été validé avec succès.' },
+                'STEP_PREPARING': { title: 'En préparation', desc: 'Votre commande est en cours de préparation dans notre entrepôt.' },
+                'STEP_SHIPPED': { title: 'Expédiée', desc: 'Votre colis a été remis au transporteur. N° de suivi attribué.' },
+                'STEP_IN_TRANSIT': { title: 'En transit', desc: 'Votre colis acheminé vers votre ville. Suivi disponible chez le transporteur.' },
+                'STEP_OUT_FOR_DELIVERY': { title: 'En cours de livraison', desc: 'Le livreur a votre colis. Livraison prévue aujourd\'hui.' },
+                'STEP_DELIVERED': { title: 'Livrée', desc: 'Votre colis a été livré avec succès. Merci de votre confiance !' },
+            },
+            fr: {
+                'ORDER_NUMBER': 'N° Commande', 'STATUS': 'Statut', 'DATE': 'Date', 'TOTAL': 'Total',
+                'TRACKING_NUMBER': 'N° Suivi', 'CARRIER_TRACKING': 'Suivi sur site transporteur', 'COPY_TRACKING': 'Copier N° suivi',
+                'NOT_FOUND': 'Commande introuvable', 'VERIFY': 'Vérifiez vos saisies ou contactez-nous', 'RETRY': 'Réessayer',
+                'STATUS_PENDING': 'En attente', 'STATUS_CONFIRMED': 'Confirmée', 'STATUS_PREPARING': 'En préparation',
+                'STATUS_SHIPPED': 'Expédiée', 'STATUS_IN_TRANSIT': 'En transit', 'STATUS_OUT_FOR_DELIVERY': 'En cours de livraison',
+                'STATUS_DELIVERED': 'Livrée', 'STATUS_CANCELLED': 'Annulée', 'STATUS_RETURNED': 'Retournée',
+                'CARRIER_AMANA': 'Amana (La Poste Maroc)', 'CARRIER_CHRONOPOST': 'Chronopost Maroc', 'CARRIER_DHL': 'DHL Express',
+                'STEP_ORDER_PLACED': { title: 'Commande passée', desc: 'Votre commande a été reçue et confirmée par email.' },
+                'STEP_PAYMENT_CONFIRMED': { title: 'Paiement confirmé', desc: 'Votre paiement a été validé avec succès.' },
+                'STEP_PREPARING': { title: 'En préparation', desc: 'Votre commande est en cours de préparation dans notre entrepôt.' },
+                'STEP_SHIPPED': { title: 'Expédiée', desc: 'Votre colis a été remis au transporteur. N° de suivi attribué.' },
+                'STEP_IN_TRANSIT': { title: 'En transit', desc: 'Votre colis acheminé vers votre ville. Suivi disponible chez le transporteur.' },
+                'STEP_OUT_FOR_DELIVERY': { title: 'En cours de livraison', desc: 'Le livreur a votre colis. Livraison prévue aujourd\'hui.' },
+                'STEP_DELIVERED': { title: 'Livrée', desc: 'Votre colis a été livré avec succès. Merci de votre confiance !' },
+            }
+        };
+        function t(key) {
+            const lang = document.documentElement.lang === 'ar' ? 'ar' : 'fr';
+            return translations[lang]?.[key] || translations.fr[key] || key;
+        }
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const lang = document.documentElement.lang === 'ar' ? 'ar-MA' : 'fr-MA';
+            return date.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        const mockOrders = {
+            'CA-2025-001234': {
+                email: 'client@test.ma',
+                status: 'shipped',
+                date: '2025-11-15',
+                total: 1498,
+                carrier: 'amana',
+                trackingNumber: 'MA123456789MA',
+                timeline: [
+                    { step: 'order_placed', date: '2025-11-15T10:30:00', completed: true },
+                    { step: 'payment_confirmed', date: '2025-11-15T10:31:00', completed: true },
+                    { step: 'preparing', date: '2025-11-15T14:00:00', completed: true },
+                    { step: 'shipped', date: '2025-11-16T09:00:00', completed: true },
+                    { step: 'in_transit', date: '2025-11-16T14:30:00', completed: true, current: true },
+                    { step: 'out_for_delivery', date: '2025-11-17T08:00:00', completed: false },
+                    { step: 'delivered', date: null, completed: false }
+                ]
+            },
+            'CA-2025-001235': {
+                email: 'client2@test.ma',
+                status: 'delivered',
+                date: '2025-11-10',
+                total: 2349,
+                carrier: 'chronopost',
+                trackingNumber: 'CP123456789MA',
+                timeline: [
+                    { step: 'order_placed', date: '2025-11-10T14:00:00', completed: true },
+                    { step: 'payment_confirmed', date: '2025-11-10T14:01:00', completed: true },
+                    { step: 'preparing', date: '2025-11-10T16:00:00', completed: true },
+                    { step: 'shipped', date: '2025-11-11T08:00:00', completed: true },
+                    { step: 'in_transit', date: '2025-11-11T12:00:00', completed: true },
+                    { step: 'out_for_delivery', date: '2025-11-12T07:30:00', completed: true },
+                    { step: 'delivered', date: '2025-11-12T14:45:00', completed: true, current: true }
+                ]
+            }
+        };
+
+        const stepOrder = ['order_placed', 'payment_confirmed', 'preparing', 'shipped', 'in_transit', 'out_for_delivery', 'delivered'];
+        const stepIcons = {
+            order_placed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+            payment_confirmed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+            preparing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5v5"/><path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><line x1="7" y1="17" x2="7" y2="7"/><line x1="17" y1="17" x2="17" y2="7"/></svg>',
+            shipped: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>',
+            in_transit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/></svg>',
+            out_for_delivery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            delivered: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+        };
+
+        const carrierUrls = {
+            amana: 'https://www.amanapost.ma/suivi',
+            chronopost: 'https://www.chronopost.ma/suivi',
+            dhl: 'https://www.dhl.com/ma-en/home/tracking.html'
+        };
+
+        const form = document.getElementById('trackingForm');
+        const resultSection = document.getElementById('trackingResult');
+        const notFoundSection = document.getElementById('trackingNotFound');
+        const retryBtn = document.getElementById('retryTrackingBtn');
+        const copyBtn = document.getElementById('copyTrackingBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const orderNumber = document.getElementById('orderNumber').value.trim().toUpperCase();
+            const email = document.getElementById('trackingEmail').value.trim().toLowerCase();
+
+            // Hide previous results
+            resultSection.hidden = true;
+            resultSection.classList.remove('visible');
+            notFoundSection.hidden = true;
+
+            // Simulate API call
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.querySelector('span').textContent;
+            submitBtn.disabled = true;
+            submitBtn.querySelector('span').textContent = 'RECHERCHE...';
+
+            setTimeout(() => {
+                const order = mockOrders[orderNumber];
+                if (order && order.email === email) {
+                    renderTrackingResult(order, orderNumber);
+                    resultSection.hidden = false;
+                    resultSection.offsetHeight;
+                    resultSection.classList.add('visible');
+                } else {
+                    notFoundSection.hidden = false;
+                }
+                submitBtn.disabled = false;
+                submitBtn.querySelector('span').textContent = originalText;
+            }, 800);
+        });
+
+        retryBtn.addEventListener('click', () => {
+            notFoundSection.hidden = true;
+            document.getElementById('orderNumber').focus();
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const trackingNumber = document.getElementById('trackingNumber').textContent;
+            navigator.clipboard.writeText(trackingNumber).then(() => {
+                window.CombatArena?.showToast?.('N° de suivi copié !', 'success');
+            });
+        });
+
+        function renderTrackingResult(order, orderNumber) {
+            // Order header
+            document.getElementById('resultOrderNumber').textContent = orderNumber;
+            document.getElementById('resultOrderStatus').innerHTML = `<span class="status-badge status-${order.status}">${t('STATUS_' + order.status.toUpperCase())}</span>`;
+            document.getElementById('resultOrderDate').textContent = formatDate(order.date);
+            document.getElementById('resultOrderTotal').textContent = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-MA' : 'fr-MA').format(order.total) + ' MAD';
+
+            // Timeline
+            const timelineEl = document.getElementById('trackingTimeline');
+            timelineEl.innerHTML = order.timeline.map((item, index) => {
+                const stepKey = item.step.toUpperCase();
+                const stepLabel = t('STEP_' + stepKey);
+                const isCurrent = item.current === true;
+                const isCompleted = item.completed === true;
+                let className = 'timeline-item';
+                if (isCurrent) className += ' current';
+                else if (isCompleted) className += ' completed';
+                return `
+                    <article class="${className}" role="listitem" data-step="${item.step}">
+                        <div class="timeline-icon">${stepIcons[item.step]}</div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">${stepLabel.title}</h4>
+                            <p class="timeline-desc">${stepLabel.desc}</p>
+                            ${item.date ? `<span class="timeline-time">${formatDateTime(item.date)}</span>` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Carrier info
+            const carrierInfo = document.getElementById('carrierInfo');
+            const carrierNames = { amana: t('CARRIER_AMANA'), chronopost: t('CARRIER_CHRONOPOST'), dhl: t('CARRIER_DHL') };
+            document.getElementById('carrierLogo').textContent = order.carrier.toUpperCase().substring(0, 5);
+            document.getElementById('carrierName').textContent = carrierNames[order.carrier] || order.carrier;
+            document.getElementById('trackingNumber').textContent = order.trackingNumber;
+            document.getElementById('carrierTrackingLink').href = carrierUrls[order.carrier] + '?tracking=' + order.trackingNumber;
+            carrierInfo.hidden = false;
+        }
+
+        function formatDateTime(dateStr) {
+            const date = new Date(dateStr);
+            const lang = document.documentElement.lang === 'ar' ? 'ar-MA' : 'fr-MA';
+            return date.toLocaleDateString(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Language change handler
+        const originalSetLang = window.setLangAttribute;
+        if (originalSetLang) {
+            window.setLangAttribute = function(lang) {
+                originalSetLang(lang);
+                // Re-render if result visible
+                if (!resultSection.hidden) {
+                    const orderNumber = document.getElementById('orderNumber').value.trim().toUpperCase();
+                    const email = document.getElementById('trackingEmail').value.trim().toLowerCase();
+                    const order = mockOrders[orderNumber];
+                    if (order && order.email === email) {
+                        renderTrackingResult(order, orderNumber);
+                    }
+                }
+            };
+        }
+    })();
+    </script>
+</body>
+</html>

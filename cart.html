@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - Votre panier d'équipements de combat. Livraison 48h, paiement à la livraison, retours gratuits.">
+    <title>Mon Panier | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="canonical" href="https://combatarena.ma/panier/">
+    <link rel="alternate" hreflang="ar" href="https://combatarena.ma/panier/">
+    <link rel="alternate" hreflang="fr" href="https://combatarena.ma/fr/panier/">
+    <link rel="alternate" hreflang="x-default" href="https://combatarena.ma/panier/">
+    <meta property="fb:app_id" content="123456789012345">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@CombatArenaMA">
+    <meta name="twitter:creator" content="@CombatArenaMA">
+    <meta name="robots" content="noindex, nofollow">
+    <script src="seo.js" defer></script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-placeholder"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // Replace with your actual GA4 Measurement ID
+      gtag('config', 'G-placeholder');
+    </script>
+    <style>
+        /* ========================================
+           CART PAGE SPECIFIC STYLES
+           ======================================== */
+        .cart-page {
+            padding: var(--space-3xl) 0 var(--space-4xl);
+            min-height: 70vh;
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-2xl);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+
+        .cart-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .cart-count-badge {
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--ufc-gold);
+            background: rgba(212, 168, 67, 0.15);
+            border: 1px solid var(--ufc-gold);
+            padding: 6px 12px;
+            border-radius: var(--radius-none);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: var(--space-2xl);
+            align-items: start;
+        }
+
+        /* Cart Items */
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: var(--space-lg);
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            transition: all var(--transition-base);
+            align-items: center;
+        }
+
+        .cart-item:hover {
+            border-color: var(--ufc-red);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cart-item-image-wrapper {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--ufc-black);
+            flex-shrink: 0;
+        }
+
+        .cart-item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .cart-item:hover .cart-item-image {
+            transform: scale(1.05);
+        }
+
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            min-width: 0;
+        }
+
+        .cart-item-discipline {
+            font-family: var(--font-latin);
+            font-weight: 600;
+            font-size: 0.65rem;
+            color: var(--ufc-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .cart-item-name {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        body.lang-fr .cart-item-name {
+            font-family: var(--font-latin);
+        }
+
+        .cart-item-variant {
+            font-size: 0.8rem;
+            color: var(--ufc-gray);
+        }
+
+        .cart-item-price {
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ufc-red);
+            white-space: nowrap;
+        }
+
+        .cart-item-original-price {
+            font-family: var(--font-latin);
+            font-weight: 400;
+            font-size: 0.8rem;
+            color: var(--ufc-gray);
+            text-decoration: line-through;
+            margin-right: var(--space-sm);
+        }
+
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            align-items: flex-end;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-xs) var(--space-sm);
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            color: var(--ufc-white);
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: var(--radius-none);
+            transition: all var(--transition-fast);
+        }
+
+        .qty-btn:hover {
+            color: var(--ufc-red);
+            background: rgba(232, 62, 62, 0.1);
+        }
+
+        .qty-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: var(--ufc-white);
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 1rem;
+            outline: none;
+            -moz-appearance: textfield;
+        }
+
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .cart-item-remove {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-sm);
+            background: transparent;
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            color: var(--ufc-gray);
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        body.lang-fr .cart-item-remove {
+            font-family: var(--font-latin);
+        }
+
+        .cart-item-remove:hover {
+            border-color: var(--ufc-red);
+            color: var(--ufc-red);
+            background: rgba(232, 62, 62, 0.1);
+        }
+
+        .cart-item-remove svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            position: sticky;
+            top: 100px;
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+        }
+
+        .summary-title {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+
+        body.lang-fr .summary-title {
+            font-family: var(--font-latin);
+        }
+
+        .summary-rows {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .summary-row-label {
+            color: var(--ufc-white-muted);
+        }
+
+        .summary-row-value {
+            font-family: var(--font-latin);
+            font-weight: 600;
+            color: var(--ufc-white);
+        }
+
+        .summary-row.total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ufc-red);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--ufc-gray-border);
+            margin-top: var(--space-md);
+        }
+
+        .summary-row.total .summary-row-label {
+            color: var(--ufc-white);
+        }
+
+        .summary-row.free {
+            color: var(--ufc-gold);
+        }
+
+        .summary-row.free .summary-row-value {
+            color: var(--ufc-gold);
+        }
+
+        .free-shipping-progress {
+            margin-top: var(--space-lg);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--ufc-gray-border);
+        }
+
+        .free-shipping-text {
+            font-size: 0.85rem;
+            color: var(--ufc-gray);
+            margin-bottom: var(--space-sm);
+            text-align: center;
+        }
+
+        .free-shipping-text strong {
+            color: var(--ufc-gold);
+            font-family: var(--font-latin);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-none);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--ufc-red), var(--ufc-gold));
+            border-radius: var(--radius-none);
+            transition: width var(--transition-slow);
+            width: 0%;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: var(--space-lg);
+        }
+
+        .secure-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-top: var(--space-lg);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--ufc-gray-border);
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: 0.7rem;
+            color: var(--ufc-gray);
+            font-family: var(--font-latin);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .secure-badge svg {
+            width: 16px;
+            height: 16px;
+            color: var(--ufc-gold);
+        }
+
+        /* Promo Code */
+        .promo-section {
+            margin-bottom: var(--space-lg);
+        }
+
+        .promo-form {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .promo-input {
+            flex: 1;
+            padding: 12px 16px;
+            background: var(--ufc-black);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-arabic);
+            font-size: 0.9rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all var(--transition-fast);
+        }
+
+        body.lang-fr .promo-input {
+            font-family: var(--font-latin);
+        }
+
+        .promo-input::placeholder {
+            color: var(--ufc-gray-dark);
+        }
+
+        .promo-input:focus {
+            outline: none;
+            border-color: var(--ufc-red);
+            box-shadow: 0 0 0 3px var(--ufc-red-glow);
+        }
+
+        .promo-btn {
+            padding: 12px 20px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .promo-message {
+            margin-top: var(--space-sm);
+            font-size: 0.8rem;
+            min-height: 20px;
+            text-align: center;
+        }
+
+        .promo-message.success {
+            color: var(--ufc-gold);
+        }
+
+        .promo-message.error {
+            color: var(--ufc-red);
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: var(--space-4xl) var(--space-xl);
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+        }
+
+        .empty-cart-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto var(--space-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(232, 62, 62, 0.1);
+            border: 1px solid var(--ufc-red);
+            border-radius: 50%;
+            color: var(--ufc-red);
+        }
+
+        .empty-cart-icon svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .empty-cart-title {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--ufc-white);
+            margin-bottom: var(--space-md);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        body.lang-fr .empty-cart-title {
+            font-family: var(--font-latin);
+        }
+
+        .empty-cart-text {
+            color: var(--ufc-gray);
+            margin-bottom: var(--space-xl);
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cross-sell */
+        .cross-sell {
+            margin-top: var(--space-3xl);
+        }
+
+        .cross-sell-title {
+            font-family: var(--font-arabic);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--ufc-white);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+
+        body.lang-fr .cross-sell-title {
+            font-family: var(--font-latin);
+        }
+
+        .cross-sell-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .cross-sell-card {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .cross-sell-card:hover {
+            border-color: var(--ufc-red);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md), var(--shadow-red);
+        }
+
+        .cross-sell-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .cross-sell-info {
+            padding: var(--space-md);
+        }
+
+        .cross-sell-name {
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--ufc-white);
+            margin-bottom: var(--space-xs);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        body.lang-fr .cross-sell-name {
+            font-family: var(--font-latin);
+        }
+
+        .cross-sell-price {
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ufc-red);
+        }
+
+        .cross-sell-add {
+            width: 100%;
+            padding: var(--space-sm);
+            background: transparent;
+            border: none;
+            border-top: 1px solid var(--ufc-gray-border);
+            color: var(--ufc-gold);
+            font-family: var(--font-arabic);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        body.lang-fr .cross-sell-add {
+            font-family: var(--font-latin);
+        }
+
+        .cross-sell-add:hover {
+            background: rgba(212, 168, 67, 0.1);
+            color: var(--ufc-gold-bright);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                grid-template-rows: auto auto;
+                gap: var(--space-md);
+            }
+
+            .cart-item-image-wrapper {
+                width: 80px;
+                height: 80px;
+                grid-row: 1 / 3;
+            }
+
+            .cart-item-actions {
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+                grid-column: 2;
+            }
+
+            .cart-item-remove {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .promo-form {
+                flex-direction: column;
+            }
+
+            .promo-btn {
+                width: 100%;
+            }
+
+            .cross-sell-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar">
+                        <span class="announcement-text" id="announcementText">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue">
+                            <span class="lang-current">AR</span>
+                            <span class="lang-divider">/</span>
+                            <span class="lang-other">FR</span>
+                        </button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier">
+                            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <span class="cart-count" id="cartCount" style="display: none;">0</span>
+                        </a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil">
+                    <span class="logo-icon">⚔</span>
+                    <span class="logo-text">
+                        <span class="logo-main">COMBAT</span>
+                        <span class="logo-sub">ARENA</span>
+                    </span>
+                    <span class="logo-tagline">MAROC</span>
+                </a>
+
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown">
+                            <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">
+                                DISCIPLINES ▼
+                            </button>
+                            <ul class="dropdown-menu" role="menu">
+                                <li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li>
+                                <li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li>
+                                <li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li>
+                                <li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li>
+                                <li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li>
+                            </ul>
+                        </li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-search">
+                    <form class="search-form" role="search" action="search.html">
+                        <label for="searchInput" class="sr-only">Rechercher des produits</label>
+                        <input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off">
+                        <button type="submit" class="search-btn" aria-label="Rechercher">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚔</span>
+                <span class="logo-text">
+                    <span class="logo-main">COMBAT</span>
+                    <span class="logo-sub">ARENA</span>
+                </span>
+            </a>
+            <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button>
+        </div>
+        <nav class="mobile-nav-menu">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                        <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                        <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                        <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                        <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                    </ul>
+                </li>
+                <li><a href="products.html">Tous les produits</a></li>
+                <li><a href="offers.html">Promos</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-nav-footer">
+            <button class="lang-toggle" id="mobileLangToggle">AR / FR</button>
+        </div>
+    </aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- Cart Page -->
+    <main class="cart-page" role="main">
+        <div class="container">
+            <header class="cart-header">
+                <h1 class="cart-title" id="cartTitle">MON PANIER</h1>
+                <span class="cart-count-badge" id="cartCountBadge">0 articles</span>
+            </header>
+
+            <div class="cart-grid" id="cartGrid">
+                <!-- Cart Items -->
+                <section class="cart-items" id="cartItems" aria-label="Articles du panier">
+                    <!-- Populated by JS -->
+                </section>
+
+                <!-- Cart Summary -->
+                <aside class="cart-summary" aria-label="Récapitulatif de commande">
+                    <h2 class="summary-title" id="summaryTitle">RÉCAPITULATIF</h2>
+
+                    <div class="promo-section">
+                        <form class="promo-form" id="promoForm">
+                            <input type="text" class="promo-input" id="promoInput" placeholder="CODE PROMO" aria-label="Code promotionnel" autocomplete="off">
+                            <button type="submit" class="btn btn-outline promo-btn" id="promoBtn">APPLIQUER</button>
+                        </form>
+                        <div class="promo-message" id="promoMessage" aria-live="polite"></div>
+                    </div>
+
+                    <div class="summary-rows">
+                        <div class="summary-row">
+                            <span class="summary-row-label" id="subtotalLabel">Sous-total</span>
+                            <span class="summary-row-value" id="subtotalValue">0 MAD</span>
+                        </div>
+                        <div class="summary-row" id="shippingRow">
+                            <span class="summary-row-label" id="shippingLabel">Livraison</span>
+                            <span class="summary-row-value" id="shippingValue">—</span>
+                        </div>
+                        <div class="summary-row" id="discountRow" style="display: none;">
+                            <span class="summary-row-label" id="discountLabel">Réduction</span>
+                            <span class="summary-row-value" id="discountValue">0 MAD</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span class="summary-row-label" id="totalLabel">TOTAL</span>
+                            <span class="summary-row-value" id="totalValue">0 MAD</span>
+                        </div>
+                    </div>
+
+                    <div class="free-shipping-progress" id="freeShippingProgress">
+                        <p class="free-shipping-text" id="freeShippingText">Ajoutez <strong>500 MAD</strong> pour la livraison gratuite</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <a href="checkout.html" class="btn btn-primary btn-large checkout-btn" id="checkoutBtn">
+                        <span id="checkoutBtnText">PASSER LA COMMANDE</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+
+                    <div class="secure-badges">
+                        <span class="secure-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Paiement sécurisé
+                        </span>
+                        <span class="secure-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12V7H5v5"/>
+                                <path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/>
+                                <line x1="7" y1="17" x2="7" y2="7"/>
+                                <line x1="17" y1="17" x2="17" y2="7"/>
+                            </svg>
+                            Livraison 48h
+                        </span>
+                        <span class="secure-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Retours 14j gratuits
+                        </span>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Empty Cart State (hidden by default) -->
+            <div class="empty-cart" id="emptyCart" hidden>
+                <div class="empty-cart-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                </div>
+                <h2 class="empty-cart-title" id="emptyTitle">VOTRE PANIER EST VIDE</h2>
+                <p class="empty-cart-text" id="emptyText">Aucun équipement sélectionné. L'octogone attend votre arsenal.</p>
+                <a href="products.html" class="btn btn-primary btn-large">
+                    <span id="emptyBtn">VOIR LA COLLECTION</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Cross-sell -->
+            <section class="cross-sell" aria-labelledby="crossSellTitle">
+                <h2 class="cross-sell-title" id="crossSellTitle">COMPLÉTEZ VOTRE ÉQUIPEMENT</h2>
+                <div class="cross-sell-grid" id="crossSellGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="logo">
+                            <span class="logo-icon">⚔</span>
+                            <span class="logo-text">
+                                <span class="logo-main">COMBAT</span>
+                                <span class="logo-sub">ARENA</span>
+                            </span>
+                            <span class="logo-tagline">MAROC</span>
+                        </a>
+                        <p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/>
+                                    <path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                                    <polygon points="10 15 15 12 10 9"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <nav class="footer-nav" aria-label="Liens rapides">
+                        <h4>LIENS RAPIDES</h4>
+                        <ul>
+                            <li><a href="products.html">Tous les produits</a></li>
+                            <li><a href="offers.html">Promotions</a></li>
+                            <li><a href="products.html?cat=new">Nouveautés</a></li>
+                            <li><a href="products.html?cat=bestsellers">Best-sellers</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Disciplines">
+                        <h4>DISCIPLINES</h4>
+                        <ul>
+                            <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                            <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                            <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                            <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                            <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Service client">
+                        <h4>SERVICE CLIENT</h4>
+                        <ul>
+                            <li><a href="contact.html">Contactez-nous</a></li>
+                            <li><a href="shipping.html">Livraison & Retours</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="tracking.html">Suivre ma commande</a></li>
+                            <li><a href="size-guide.html">Guide des tailles</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="footer-contact">
+                        <h4>CONTACT</h4>
+                        <address>
+                            <p><strong>Combat Arena Maroc</strong></p>
+                            <p>📍 Hay Riad, Agdal, Rabat</p>
+                            <p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p>
+                            <p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p>
+                            <p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p>
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p>
+                    <div class="footer-legal">
+                        <a href="terms.html">CGV</a>
+                        <a href="privacy.html">Confidentialité</a>
+                        <a href="legal.html">Mentions légales</a>
+                    </div>
+                    <div class="payment-methods" aria-label="Moyens de paiement acceptés">
+                        <span class="payment-label">Paiements :</span>
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon">
+                        <span class="payment-cod">💵 Espèces à la livraison</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // SEO initialization for cart page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.CombatArenaSEO) {
+                const breadcrumbs = [
+                    { name: 'Accueil', url: 'https://combatarena.ma/' },
+                    { name: 'Mon panier', url: 'https://combatarena.ma/panier/' }
+                ];
+                window.CombatArenaSEO.init(breadcrumbs);
+            }
+        });
+    </script>
+    <script>
+        // Cart page specific functionality
+        (function() {
+            'use strict';
+
+            // Cross-sell products (subset of featured + some extras)
+            const crossSellProducts = [
+                {
+                    id: 101,
+                    name: 'Bandages Boxe 4.5m Lot de 2',
+                    nameFr: 'Bandages Boxe 4.5m Lot de 2',
+                    discipline: 'BOXE',
+                    price: 149,
+                    image: 'https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=300&h=300&fit=crop'
+                },
+                {
+                    id: 102,
+                    name: 'Protège-dents Gel Fit',
+                    nameFr: 'Protège-dents Gel Fit',
+                    discipline: 'TOUTES',
+                    price: 199,
+                    image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=300&h=300&fit=crop'
+                },
+                {
+                    id: 103,
+                    name: 'Short MMA Fight Short',
+                    nameFr: 'Short MMA Fight Short',
+                    discipline: 'MMA',
+                    price: 349,
+                    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=300&h=300&fit=crop'
+                },
+                {
+                    id: 104,
+                    name: 'Serviette Microfibre Combat',
+                    nameFr: 'Serviette Microfibre Combat',
+                    discipline: 'ENTRAÎNEMENT',
+                    price: 129,
+                    image: 'https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=300&h=300&fit=crop'
+                }
+            ];
+
+            // Promo codes
+            const promoCodes = {
+                'WELCOME10': { type: 'percent', value: 10, minAmount: 0, description: '10% de réduction' },
+                'FIGHTER20': { type: 'percent', value: 15, minAmount: 1000, description: '15% dès 1000 MAD' },
+                'FREESHIP': { type: 'shipping', value: 0, minAmount: 0, description: 'Livraison offerte' },
+                'COMBAT50': { type: 'fixed', value: 50, minAmount: 500, description: '50 MAD offerts dès 500 MAD' }
+            };
+
+            // State
+            let cart = [];
+            let appliedPromo = null;
+            let currentLang = 'ar';
+            const FREE_SHIPPING_THRESHOLD = 500;
+            const SHIPPING_COST = 49; // Zone 2 default
+
+            // DOM Elements
+            const elements = {
+                cartItems: document.getElementById('cartItems'),
+                cartGrid: document.getElementById('cartGrid'),
+                emptyCart: document.getElementById('emptyCart'),
+                cartTitle: document.getElementById('cartTitle'),
+                cartCountBadge: document.getElementById('cartCountBadge'),
+                subtotalValue: document.getElementById('subtotalValue'),
+                shippingRow: document.getElementById('shippingRow'),
+                shippingValue: document.getElementById('shippingValue'),
+                discountRow: document.getElementById('discountRow'),
+                discountValue: document.getElementById('discountValue'),
+                totalValue: document.getElementById('totalValue'),
+                freeShippingProgress: document.getElementById('freeShippingProgress'),
+                freeShippingText: document.getElementById('freeShippingText'),
+                progressFill: document.getElementById('progressFill'),
+                checkoutBtn: document.getElementById('checkoutBtn'),
+                checkoutBtnText: document.getElementById('checkoutBtnText'),
+                promoForm: document.getElementById('promoForm'),
+                promoInput: document.getElementById('promoInput'),
+                promoBtn: document.getElementById('promoBtn'),
+                promoMessage: document.getElementById('promoMessage'),
+                crossSellGrid: document.getElementById('crossSellGrid')
+            };
+
+            // Translations
+            const translations = {
+                ar: {
+                    'CART_TITLE': 'مُحْتَويات السَّلَّة',
+                    'CART_TITLE_FR': 'MON PANIER',
+                    'ITEMS_COUNT': 'articles',
+                    'ITEMS_COUNT_FR': 'articles',
+                    'SUBTOTAL': 'المجموع الفرعي',
+                    'SUBTOTAL_FR': 'Sous-total',
+                    'SHIPPING': 'الشحن',
+                    'SHIPPING_FR': 'Livraison',
+                    'DISCOUNT': 'الخصم',
+                    'DISCOUNT_FR': 'Réduction',
+                    'TOTAL': 'الإجمالي',
+                    'TOTAL_FR': 'TOTAL',
+                    'FREE_SHIPPING_PROGRESS': 'أضف <strong>500 MAD</strong> للشحن المجاني',
+                    'FREE_SHIPPING_PROGRESS_FR': 'Ajoutez <strong>500 MAD</strong> pour la livraison gratuite',
+                    'FREE_SHIPPING_REACHED': '🎉 <strong>Livraison gratuite débloquée !</strong>',
+                    'FREE_SHIPPING_REACHED_FR': '🎉 <strong>Livraison gratuite débloquée !</strong>',
+                    'CHECKOUT': 'إتمام الطلب',
+                    'CHECKOUT_FR': 'PASSER LA COMMANDE',
+                    'EMPTY_TITLE': 'سَلَّتِكَ فَارِغَة',
+                    'EMPTY_TITLE_FR': 'VOTRE PANIER EST VIDE',
+                    'EMPTY_TEXT': 'لم يتم اختيار أي معدات. الحلبة تنتظر ترسانتك.',
+                    'EMPTY_TEXT_FR': 'Aucun équipement sélectionné. L\'octogone attend votre arsenal.',
+                    'EMPTY_BTN': 'تصفح المجموعة',
+                    'EMPTY_BTN_FR': 'VOIR LA COLLECTION',
+                    'CROSS_SELL': 'أكمل معداتك',
+                    'CROSS_SELL_FR': 'COMPLÉTEZ VOTRE ÉQUIPEMENT',
+                    'ADD_TO_CART': 'أضف للسلة',
+                    'ADD_TO_CART_FR': 'AJOUTER AU PANIER',
+                    'PROMO_PLACEHOLDER': 'كود الخصم',
+                    'PROMO_PLACEHOLDER_FR': 'CODE PROMO',
+                    'PROMO_APPLY': 'تطبيق',
+                    'PROMO_APPLY_FR': 'APPLIQUER',
+                    'PROMO_SUCCESS': '✓ Code appliqué : {desc}',
+                    'PROMO_SUCCESS_FR': '✓ Code appliqué : {desc}',
+                    'PROMO_INVALID': '✗ Code invalide ou expiré',
+                    'PROMO_INVALID_FR': '✗ Code invalide ou expiré',
+                    'PROMO_MIN_AMOUNT': '✗ Minimum {amount} MAD requis',
+                    'PROMO_MIN_AMOUNT_FR': '✗ Minimum {amount} MAD requis',
+                    'PROMO_ALREADY': '✗ Code déjà utilisé',
+                    'PROMO_ALREADY_FR': '✗ Code déjà utilisé',
+                    'REMOVE': 'حذف',
+                    'REMOVE_FR': 'SUPPRIMER',
+                    'QUANTITY': 'الكمية',
+                    'QUANTITY_FR': 'Quantité',
+                    'CASH_ON_DELIVERY': 'دفع عند الاستلام',
+                    'CASH_ON_DELIVERY_FR': 'Paiement à la livraison',
+                    'FREE': 'مجاني',
+                    'FREE_FR': 'GRATUIT',
+                    'MAD': 'MAD'
+                },
+                fr: {
+                    'CART_TITLE': 'MON PANIER',
+                    'CART_TITLE_FR': 'MON PANIER',
+                    'ITEMS_COUNT': 'articles',
+                    'ITEMS_COUNT_FR': 'articles',
+                    'SUBTOTAL': 'Sous-total',
+                    'SUBTOTAL_FR': 'Sous-total',
+                    'SHIPPING': 'Livraison',
+                    'SHIPPING_FR': 'Livraison',
+                    'DISCOUNT': 'Réduction',
+                    'DISCOUNT_FR': 'Réduction',
+                    'TOTAL': 'TOTAL',
+                    'TOTAL_FR': 'TOTAL',
+                    'FREE_SHIPPING_PROGRESS': 'Ajoutez <strong>500 MAD</strong> pour la livraison gratuite',
+                    'FREE_SHIPPING_PROGRESS_FR': 'Ajoutez <strong>500 MAD</strong> pour la livraison gratuite',
+                    'FREE_SHIPPING_REACHED': '🎉 <strong>Livraison gratuite débloquée !</strong>',
+                    'FREE_SHIPPING_REACHED_FR': '🎉 <strong>Livraison gratuite débloquée !</strong>',
+                    'CHECKOUT': 'PASSER LA COMMANDE',
+                    'CHECKOUT_FR': 'PASSER LA COMMANDE',
+                    'EMPTY_TITLE': 'VOTRE PANIER EST VIDE',
+                    'EMPTY_TITLE_FR': 'VOTRE PANIER EST VIDE',
+                    'EMPTY_TEXT': 'Aucun équipement sélectionné. L\'octogone attend votre arsenal.',
+                    'EMPTY_TEXT_FR': 'Aucun équipement sélectionné. L\'octogone attend votre arsenal.',
+                    'EMPTY_BTN': 'VOIR LA COLLECTION',
+                    'EMPTY_BTN_FR': 'VOIR LA COLLECTION',
+                    'CROSS_SELL': 'COMPLÉTEZ VOTRE ÉQUIPEMENT',
+                    'CROSS_SELL_FR': 'COMPLÉTEZ VOTRE ÉQUIPEMENT',
+                    'ADD_TO_CART': 'AJOUTER AU PANIER',
+                    'ADD_TO_CART_FR': 'AJOUTER AU PANIER',
+                    'PROMO_PLACEHOLDER': 'CODE PROMO',
+                    'PROMO_PLACEHOLDER_FR': 'CODE PROMO',
+                    'PROMO_APPLY': 'APPLIQUER',
+                    'PROMO_APPLY_FR': 'APPLIQUER',
+                    'PROMO_SUCCESS': '✓ Code appliqué : {desc}',
+                    'PROMO_SUCCESS_FR': '✓ Code appliqué : {desc}',
+                    'PROMO_INVALID': '✗ Code invalide ou expiré',
+                    'PROMO_INVALID_FR': '✗ Code invalide ou expiré',
+                    'PROMO_MIN_AMOUNT': '✗ Minimum {amount} MAD requis',
+                    'PROMO_MIN_AMOUNT_FR': '✗ Minimum {amount} MAD requis',
+                    'PROMO_ALREADY': '✗ Code déjà utilisé',
+                    'PROMO_ALREADY_FR': '✗ Code déjà utilisé',
+                    'REMOVE': 'SUPPRIMER',
+                    'REMOVE_FR': 'SUPPRIMER',
+                    'QUANTITY': 'Quantité',
+                    'QUANTITY_FR': 'Quantité',
+                    'CASH_ON_DELIVERY': 'Paiement à la livraison',
+                    'CASH_ON_DELIVERY_FR': 'Paiement à la livraison',
+                    'FREE': 'GRATUIT',
+                    'FREE_FR': 'GRATUIT',
+                    'MAD': 'MAD'
+                }
+            };
+
+            function t(key) {
+                return translations[currentLang]?.[key] || translations.fr[key] || key;
+            }
+
+            function formatPrice(amount) {
+                return new Intl.NumberFormat(currentLang === 'ar' ? 'ar-MA' : 'fr-MA').format(amount) + ' ' + t('MAD');
+            }
+
+            // Load cart from localStorage
+            function loadCart() {
+                const saved = localStorage.getItem('combatArenaCart');
+                if (saved) {
+                    try {
+                        cart = JSON.parse(saved);
+                    } catch {
+                        cart = [];
+                    }
+                }
+                // Also check for simple count (from script.js)
+                if (!cart.length) {
+                    const count = parseInt(localStorage.getItem('combatArenaCartCount') || '0', 10);
+                    if (count > 0) {
+                        // Create dummy items for demo
+                        cart = [
+                            { id: 1, quantity: Math.min(count, 2) },
+                            { id: 2, quantity: Math.max(1, count - 2) }
+                        ].filter(item => item.quantity > 0);
+                    }
+                }
+            }
+
+            // Save cart
+            function saveCart() {
+                localStorage.setItem('combatArenaCart', JSON.stringify(cart));
+                const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+                localStorage.setItem('combatArenaCartCount', totalCount.toString());
+                // Notify main script
+                if (window.CombatArena && window.CombatArena.setCartCount) {
+                    window.CombatArena.setCartCount(totalCount);
+                }
+            }
+
+            // Get product data (from featuredProductsData in script.js)
+            function getProductData(id) {
+                const products = {
+                    1: { id: 1, name: 'Gants MMA Pro Fight', nameFr: 'Gants MMA Pro Fight', discipline: 'MMA', price: 899, originalPrice: 1199, image: 'https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=400&h=400&fit=crop' },
+                    2: { id: 2, name: 'Protège-tibias Muay Thai Elite', nameFr: 'Protège-tibias Muay Thai Elite', discipline: 'MUAY THAI', price: 649, originalPrice: null, image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=400&fit=crop' },
+                    3: { id: 3, name: 'Gants Boxe 16oz Competition', nameFr: 'Gants Boxe 16oz Competition', discipline: 'BOXE', price: 799, originalPrice: 999, image: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&h=400&fit=crop' },
+                    4: { id: 4, name: 'Kimono JJB Compétition', nameFr: 'Kimono JJB Compétition', discipline: 'JIU-JITSU', price: 1299, originalPrice: null, image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=400&fit=crop' },
+                    5: { id: 5, name: 'Sac de Frappe 120cm', nameFr: 'Sac de Frappe 120cm', discipline: 'ENTRAÎNEMENT', price: 1499, originalPrice: 1899, image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400&h=400&fit=crop' },
+                    6: { id: 6, name: 'Bandages Boxe 4.5m Lot de 2', nameFr: 'Bandages Boxe 4.5m Lot de 2', discipline: 'BOXE', price: 149, originalPrice: 199, image: 'https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=400&h=400&fit=crop' },
+                    7: { id: 7, name: 'Protège-dents Gel Fit', nameFr: 'Protège-dents Gel Fit', discipline: 'TOUTES', price: 199, originalPrice: null, image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=400&fit=crop' },
+                    8: { id: 8, name: 'Short MMA Fight Short', nameFr: 'Short MMA Fight Short', discipline: 'MMA', price: 349, originalPrice: 449, image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400&h=400&fit=crop' }
+                };
+                return products[id] || null;
+            }
+
+            // Calculate totals
+            function calculateTotals() {
+                let subtotal = 0;
+                cart.forEach(item => {
+                    const product = getProductData(item.id);
+                    if (product) {
+                        subtotal += product.price * item.quantity;
+                    }
+                });
+
+                // Shipping
+                let shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+
+                // Discount
+                let discount = 0;
+                if (appliedPromo) {
+                    const promo = promoCodes[appliedPromo.code];
+                    if (promo.type === 'percent') {
+                        discount = Math.round(subtotal * promo.value / 100);
+                    } else if (promo.type === 'fixed') {
+                        discount = promo.value;
+                    } else if (promo.type === 'shipping') {
+                        shipping = 0;
+                    }
+                }
+
+                const total = subtotal + shipping - discount;
+
+                return { subtotal, shipping, discount, total };
+            }
+
+            // Render cart items
+            function renderCart() {
+                if (!cart.length) {
+                    elements.cartItems.innerHTML = '';
+                    elements.cartGrid.style.display = 'none';
+                    elements.emptyCart.hidden = false;
+                    updateEmptyStateText();
+                    return;
+                }
+
+                elements.cartGrid.style.display = 'grid';
+                elements.emptyCart.hidden = true;
+
+                elements.cartItems.innerHTML = cart.map(item => {
+                    const product = getProductData(item.id);
+                    if (!product) return '';
+
+                    const itemTotal = product.price * item.quantity;
+                    const hasDiscount = product.originalPrice && product.originalPrice > product.price;
+
+                    return `
+                        <article class="cart-item" data-item-id="${item.id}">
+                            <div class="cart-item-image-wrapper">
+                                <img src="${product.image}" alt="${currentLang === 'ar' ? product.name : product.nameFr}" class="cart-item-image" loading="lazy">
+                            </div>
+                            <div class="cart-item-details">
+                                <span class="cart-item-discipline">${product.discipline}</span>
+                                <h3 class="cart-item-name">${currentLang === 'ar' ? product.name : product.nameFr}</h3>
+                                ${item.variant ? `<span class="cart-item-variant">${item.variant}</span>` : ''}
+                                <div style="display: flex; align-items: baseline; gap: var(--space-sm); margin-top: var(--space-xs);">
+                                    <span class="cart-item-price">${formatPrice(itemTotal)}</span>
+                                    ${hasDiscount ? `<span class="cart-item-original-price">${formatPrice(product.originalPrice * item.quantity)}</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-selector" role="group" aria-label="${t('QUANTITY')}">
+                                    <button class="qty-btn qty-minus" data-id="${item.id}" aria-label="Diminuer" ${item.quantity <= 1 ? 'disabled' : ''}>−</button>
+                                    <input type="number" class="qty-input" value="${item.quantity}" min="1" max="99" data-id="${item.id}" aria-label="${t('QUANTITY')}" readonly>
+                                    <button class="qty-btn qty-plus" data-id="${item.id}" aria-label="Augmenter">+</button>
+                                </div>
+                                <button class="cart-item-remove" data-id="${item.id}" aria-label="${t('REMOVE')} ${currentLang === 'ar' ? product.name : product.nameFr}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"/>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                    <span>${t('REMOVE')}</span>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                attachCartItemListeners();
+                updateSummary();
+                updateCrossSell();
+                updateCartCountBadge();
+            }
+
+            function attachCartItemListeners() {
+                // Quantity minus
+                elements.cartItems.querySelectorAll('.qty-minus').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.dataset.id, 10);
+                        updateQuantity(id, -1);
+                    });
+                });
+
+                // Quantity plus
+                elements.cartItems.querySelectorAll('.qty-plus').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.dataset.id, 10);
+                        updateQuantity(id, 1);
+                    });
+                });
+
+                // Quantity input direct change
+                elements.cartItems.querySelectorAll('.qty-input').forEach(input => {
+                    input.addEventListener('change', () => {
+                        const id = parseInt(input.dataset.id, 10);
+                        const value = parseInt(input.value, 10);
+                        if (value >= 1 && value <= 99) {
+                            setQuantity(id, value);
+                        } else {
+                            input.value = cart.find(i => i.id === id)?.quantity || 1;
+                        }
+                    });
+                });
+
+                // Remove item
+                elements.cartItems.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.dataset.id, 10);
+                        removeItem(id);
+                    });
+                });
+            }
+
+            function updateQuantity(id, delta) {
+                const item = cart.find(i => i.id === id);
+                if (!item) return;
+
+                const newQty = Math.max(1, Math.min(99, item.quantity + delta));
+                if (newQty !== item.quantity) {
+                    item.quantity = newQty;
+                    saveCart();
+                    renderCart();
+                    showToast(`${currentLang === 'ar' ? 'تم تحديث الكمية' : 'Quantité mise à jour'}`, 'success');
+                }
+            }
+
+            function setQuantity(id, qty) {
+                const item = cart.find(i => i.id === id);
+                if (!item) return;
+
+                item.quantity = Math.max(1, Math.min(99, qty));
+                saveCart();
+                renderCart();
+            }
+
+            function removeItem(id) {
+                cart = cart.filter(i => i.id !== id);
+                saveCart();
+                renderCart();
+                showToast(`${currentLang === 'ar' ? 'تم الحذف من السلة' : 'Article retiré du panier'}`, 'success');
+            }
+
+            // Update summary
+            function updateSummary() {
+                const { subtotal, shipping, discount, total } = calculateTotals();
+
+                elements.subtotalValue.textContent = formatPrice(subtotal);
+                elements.shippingValue.textContent = shipping === 0 ? t('FREE') : formatPrice(shipping);
+                elements.shippingRow.classList.toggle('free', shipping === 0);
+
+                if (discount > 0) {
+                    elements.discountRow.style.display = 'flex';
+                    elements.discountValue.textContent = '-' + formatPrice(discount);
+                } else {
+                    elements.discountRow.style.display = 'none';
+                }
+
+                elements.totalValue.textContent = formatPrice(total);
+
+                // Free shipping progress
+                const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+                elements.progressFill.style.width = progress + '%';
+
+                if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                    elements.freeShippingText.innerHTML = t('FREE_SHIPPING_REACHED');
+                    elements.freeShippingProgress.style.borderColor = 'var(--ufc-gold)';
+                } else {
+                    const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+                    elements.freeShippingText.innerHTML = t('FREE_SHIPPING_PROGRESS').replace('500', formatPrice(remaining).replace(' MAD', ''));
+                    elements.freeShippingProgress.style.borderColor = '';
+                }
+
+                // Update checkout button
+                elements.checkoutBtnText.textContent = t('CHECKOUT');
+            }
+
+            function updateCartCountBadge() {
+                const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+                elements.cartCountBadge.textContent = `${count} ${t('ITEMS_COUNT')}`;
+            }
+
+            function updateEmptyStateText() {
+                elements.emptyTitle.textContent = t('EMPTY_TITLE');
+                elements.emptyText.textContent = t('EMPTY_TEXT');
+                elements.emptyCart.querySelector('.btn span').textContent = t('EMPTY_BTN');
+            }
+
+            // Promo code handling
+            function initPromoForm() {
+                elements.promoForm.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const code = elements.promoInput.value.trim().toUpperCase();
+                    if (!code) return;
+
+                    applyPromo(code);
+                });
+            }
+
+            function applyPromo(code) {
+                const promo = promoCodes[code];
+
+                if (!promo) {
+                    showPromoMessage(t('PROMO_INVALID'), 'error');
+                    return;
+                }
+
+                const { subtotal } = calculateTotals();
+
+                if (subtotal < promo.minAmount) {
+                    showPromoMessage(t('PROMO_MIN_AMOUNT').replace('{amount}', promo.minAmount), 'error');
+                    return;
+                }
+
+                if (appliedPromo && appliedPromo.code === code) {
+                    showPromoMessage(t('PROMO_ALREADY'), 'error');
+                    return;
+                }
+
+                appliedPromo = { code, ...promo };
+                elements.promoInput.value = code;
+                elements.promoInput.disabled = true;
+                elements.promoBtn.disabled = true;
+                elements.promoBtn.textContent = t('PROMO_APPLY') + ' ✓';
+
+                showPromoMessage(t('PROMO_SUCCESS').replace('{desc}', promo.description), 'success');
+                updateSummary();
+            }
+
+            function showPromoMessage(message, type) {
+                elements.promoMessage.textContent = message;
+                elements.promoMessage.className = 'promo-message ' + type;
+                setTimeout(() => {
+                    elements.promoMessage.textContent = '';
+                    elements.promoMessage.className = 'promo-message';
+                }, 5000);
+            }
+
+            // Cross-sell
+            function updateCrossSell() {
+                // Filter out products already in cart
+                const cartIds = new Set(cart.map(i => i.id));
+                const available = crossSellProducts.filter(p => !cartIds.has(p.id)).slice(0, 4);
+
+                elements.crossSellGrid.innerHTML = available.map(product => `
+                    <article class="cross-sell-card" data-id="${product.id}">
+                        <img src="${product.image}" alt="${currentLang === 'ar' ? product.name : product.nameFr}" class="cross-sell-image" loading="lazy">
+                        <div class="cross-sell-info">
+                            <h4 class="cross-sell-name">${currentLang === 'ar' ? product.name : product.nameFr}</h4>
+                            <div class="cross-sell-price">${formatPrice(product.price)}</div>
+                            <button class="cross-sell-add" data-id="${product.id}">${t('ADD_TO_CART')}</button>
+                        </div>
+                    </article>
+                `).join('');
+
+                // Add to cart from cross-sell
+                elements.crossSellGrid.querySelectorAll('.cross-sell-add').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.dataset.id, 10);
+                        addToCart(id);
+                    });
+                });
+            }
+
+            function addToCart(id) {
+                const existing = cart.find(i => i.id === id);
+                if (existing) {
+                    existing.quantity = Math.min(99, existing.quantity + 1);
+                } else {
+                    cart.push({ id, quantity: 1 });
+                }
+                saveCart();
+                renderCart();
+                showToast(`${currentLang === 'ar' ? 'تم إضافة المنتج' : 'Produit ajouté au panier'}`, 'success');
+            }
+
+            // Language handling
+            function syncLanguage() {
+                currentLang = document.documentElement.lang === 'ar' ? 'ar' : 'fr';
+                renderCart();
+                updateCrossSell();
+                updateEmptyStateText();
+                // Update promo placeholder
+                elements.promoInput.placeholder = t('PROMO_PLACEHOLDER');
+                elements.promoBtn.textContent = appliedPromo ? t('PROMO_APPLY') + ' ✓' : t('PROMO_APPLY');
+            }
+
+            // Listen for language changes
+            const langObserver = new MutationObserver(() => {
+                const newLang = document.documentElement.lang === 'ar' ? 'ar' : 'fr';
+                if (newLang !== currentLang) {
+                    syncLanguage();
+                }
+            });
+            langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+            // Toast (reuse from main script)
+            function showToast(message, type = 'info') {
+                if (window.CombatArena && window.CombatArena.showToast) {
+                    window.CombatArena.showToast(message, type);
+                } else {
+                    console.log(`[${type}] ${message}`);
+                }
+            }
+
+            // Init
+            function init() {
+                loadCart();
+                renderCart();
+                initPromoForm();
+                syncLanguage();
+
+                // Expose for other pages
+                window.CartPage = {
+                    addToCart,
+                    getCart: () => cart,
+                    getTotals: calculateTotals
+                };
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

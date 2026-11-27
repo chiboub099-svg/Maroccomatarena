@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - Mon Compte. Gérez vos commandes, adresses et préférences.">
+    <title>Mon Compte | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="account.css">
+    <link rel="canonical" href="https://combatarena.ma/compte/">
+    <link rel="alternate" hreflang="ar" href="https://combatarena.ma/compte/">
+    <link rel="alternate" hreflang="fr" href="https://combatarena.ma/fr/compte/">
+    <link rel="alternate" hreflang="x-default" href="https://combatarena.ma/compte/">
+    <meta property="fb:app_id" content="123456789012345">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@CombatArenaMA">
+    <meta name="twitter:creator" content="@CombatArenaMA">
+    <meta name="robots" content="noindex, nofollow">
+    <script src="seo.js" defer></script>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar">
+                        <span class="announcement-text">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue">
+                            <span class="lang-current">AR</span>
+                            <span class="lang-divider">/</span>
+                            <span class="lang-other">FR</span>
+                        </button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier">
+                            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                        <a href="account.html" class="account-link active" aria-label="Mon compte">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil">
+                    <span class="logo-icon">⚔</span>
+                    <span class="logo-text">
+                        <span class="logo-main">COMBAT</span>
+                        <span class="logo-sub">ARENA</span>
+                    </span>
+                    <span class="logo-tagline">MAROC</span>
+                </a>
+
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown">
+                            <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">
+                                DISCIPLINES ▼
+                            </button>
+                            <ul class="dropdown-menu" role="menu">
+                                <li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li>
+                                <li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li>
+                                <li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li>
+                                <li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li>
+                                <li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li>
+                            </ul>
+                        </li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-search">
+                    <form class="search-form" role="search" action="search.html">
+                        <label for="searchInput" class="sr-only">Rechercher des produits</label>
+                        <input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off">
+                        <button type="submit" class="search-btn" aria-label="Rechercher">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚔</span>
+                <span class="logo-text">
+                    <span class="logo-main">COMBAT</span>
+                    <span class="logo-sub">ARENA</span>
+                </span>
+            </a>
+            <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button>
+        </div>
+        <nav class="mobile-nav-menu">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                        <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                        <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                        <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                        <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                    </ul>
+                </li>
+                <li><a href="products.html">Tous les produits</a></li>
+                <li><a href="offers.html">Promos</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-nav-footer">
+            <button class="lang-toggle" id="mobileLangToggle">AR / FR</button>
+        </div>
+    </aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- Account Hero -->
+    <section class="account-hero" aria-labelledby="account-hero-title">
+        <div class="account-hero-bg">
+            <div class="account-hero-gradient"></div>
+        </div>
+        <div class="container">
+            <div class="account-hero-content">
+                <div class="account-badge">
+                    <span class="badge-text">ESPACE COMBATTANT</span>
+                </div>
+                <h1 id="account-hero-title" class="account-hero-title">
+                    <span class="title-line" data-text="MON">MON</span>
+                    <span class="title-line title-accent" data-text="COMPTE">COMPTE</span>
+                </h1>
+                <p class="account-hero-subtitle">Gérez votre profil, vos commandes et vos préférences en un seul endroit</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Main -->
+    <main class="account-main" role="main">
+        <div class="container">
+            <div class="account-grid">
+
+                <!-- Mobile Sidebar Toggle -->
+                <button class="mobile-sidebar-toggle" id="mobileSidebarToggle" aria-label="Ouvrir le menu du compte" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+
+                <!-- Sidebar Navigation -->
+                <aside class="account-sidebar" aria-label="Navigation du compte">
+                    <div class="account-profile-card">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="profile-info">
+                            <h2 class="profile-name" id="profileName">Ahmed Al-Fassi</h2>
+                            <p class="profile-email" id="profileEmail">ahmed.fassi@email.ma</p>
+                            <span class="profile-tier" id="profileTier">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <span>GOLD</span>
+                            </span>
+                        </div>
+                        <button class="btn btn-sm btn-outline edit-profile-btn" id="editProfileBtn" aria-label="Modifier le profil">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                            Modifier
+                        </button>
+                    </div>
+
+                    <nav class="account-nav" aria-label="Sections du compte">
+                        <ul class="account-nav-list">
+                            <li>
+                                <a href="#overview" class="account-nav-link active" data-tab="overview">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                    </svg>
+                                    <span>Tableau de bord</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#orders" class="account-nav-link" data-tab="orders">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                        <line x1="3" y1="6" x2="21" y2="6"/>
+                                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                                    </svg>
+                                    <span>Mes commandes</span>
+                                    <span class="nav-badge" id="ordersBadge">3</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#addresses" class="account-nav-link" data-tab="addresses">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <span>Adresses</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#wishlist" class="account-nav-link" data-tab="wishlist">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span>Liste d'envies</span>
+                                    <span class="nav-badge" id="wishlistBadge">7</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#security" class="account-nav-link" data-tab="security">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                    <span>Sécurité</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#notifications" class="account-nav-link" data-tab="notifications">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                    </svg>
+                                    <span>Notifications</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <div class="account-logout">
+                        <button class="btn btn-secondary btn-block" id="logoutBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16 17 21 12 16 7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                            Déconnexion
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="account-content" role="tabpanel">
+
+                    <!-- Overview Tab -->
+                    <section class="account-tab-panel active" id="overview" role="tabpanel" aria-labelledby="overview-tab">
+                        <header class="tab-header">
+                            <h2 class="tab-title">Tableau de bord</h2>
+                            <p class="tab-subtitle">Vue d'ensemble de votre activité</p>
+                        </header>
+
+                        <div class="stats-grid">
+                            <article class="stat-card">
+                                <div class="stat-icon" style="--stat-color: var(--ufc-red);">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                        <line x1="3" y1="6" x2="21" y2="6"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value" id="totalOrders">12</span>
+                                    <span class="stat-label">Commandes totales</span>
+                                </div>
+                            </article>
+
+                            <article class="stat-card">
+                                <div class="stat-icon" style="--stat-color: var(--ufc-gold);">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value" id="totalSpent">18,450</span>
+                                    <span class="stat-label">Total dépensé (MAD)</span>
+                                </div>
+                            </article>
+
+                            <article class="stat-card">
+                                <div class="stat-icon" style="--stat-color: #10b981;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value" id="wishlistCount">7</span>
+                                    <span class="stat-label">Articles en favori</span>
+                                </div>
+                            </article>
+
+                            <article class="stat-card">
+                                <div class="stat-icon" style="--stat-color: #3b82f6;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value" id="addressesCount">3</span>
+                                    <span class="stat-label">Adresses enregistrées</span>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <!-- Recent Orders -->
+                            <section class="dashboard-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Commandes récentes</h3>
+                                    <a href="#orders" class="btn btn-sm btn-outline">Voir tout</a>
+                                </div>
+                                <div class="card-content">
+                                    <div class="recent-orders" id="recentOrdersList">
+                                        <!-- Loaded via JS -->
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Quick Actions -->
+                            <section class="dashboard-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Actions rapides</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="quick-actions">
+                                        <a href="products.html" class="quick-action">
+                                            <div class="quick-action-icon" style="--action-color: var(--ufc-red);">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                                </svg>
+                                            </div>
+                                            <span>Acheter</span>
+                                        </a>
+                                        <a href="#orders" class="quick-action" data-tab="orders">
+                                            <div class="quick-action-icon" style="--action-color: var(--ufc-gold);">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                                    <circle cx="12" cy="10" r="3"/>
+                                                </svg>
+                                            </div>
+                                            <span>Suivre commande</span>
+                                        </a>
+                                        <a href="#addresses" class="quick-action" data-tab="addresses">
+                                            <div class="quick-action-icon" style="--action-color: #10b981;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                                    <circle cx="12" cy="10" r="3"/>
+                                                </svg>
+                                            </div>
+                                            <span>Ajouter adresse</span>
+                                        </a>
+                                        <a href="#wishlist" class="quick-action" data-tab="wishlist">
+                                            <div class="quick-action-icon" style="--action-color: #ec4899;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                                </svg>
+                                            </div>
+                                            <span>Favoris</span>
+                                        </a>
+                                        <a href="#security" class="quick-action" data-tab="security">
+                                            <div class="quick-action-icon" style="--action-color: #3b82f6;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                                </svg>
+                                            </div>
+                                            <span>Sécurité</span>
+                                        </a>
+                                        <a href="contact.html" class="quick-action">
+                                            <div class="quick-action-icon" style="--action-color: #8b5cf6;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                                </svg>
+                                            </div>
+                                            <span>Support</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Loyalty Program -->
+                            <section class="dashboard-card loyalty-card">
+                                <div class="loyalty-header">
+                                    <div class="loyalty-badge">GOLD</div>
+                                    <div class="loyalty-progress">
+                                        <div class="loyalty-progress-bar">
+                                            <div class="loyalty-progress-fill" style="width: 75%;"></div>
+                                        </div>
+                                        <span class="loyalty-progress-text">2,550 MAD pour atteindre PLATINUM</span>
+                                    </div>
+                                </div>
+                                <div class="loyalty-benefits">
+                                    <h4>Avantages GOLD</h4>
+                                    <ul>
+                                        <li>✓ Livraison gratuite sans minimum</li>
+                                        <li>✓ Accès anticipé aux nouveautés</li>
+                                        <li>✓ -10% sur toute la boutique</li>
+                                        <li>✓ Support prioritaire</li>
+                                        <li>✓ Cadeau d'anniversaire</li>
+                                    </ul>
+                                    <a href="loyalty.html" class="btn btn-sm btn-outline">Voir le programme</a>
+                                </div>
+                            </section>
+                        </div>
+                    </section>
+
+                    <!-- Orders Tab -->
+                    <section class="account-tab-panel" id="orders" role="tabpanel" aria-labelledby="orders-tab">
+                        <header class="tab-header">
+                            <h2 class="tab-title">Mes commandes</h2>
+                            <p class="tab-subtitle">Historique et suivi de vos achats</p>
+                        </header>
+
+                        <div class="orders-toolbar">
+                            <div class="orders-filter">
+                                <label for="orderStatusFilter" class="sr-only">Filtrer par statut</label>
+                                <select id="orderStatusFilter" class="filter-select">
+                                    <option value="all">Tous les statuts</option>
+                                    <option value="pending">En attente</option>
+                                    <option value="confirmed">Confirmée</option>
+                                    <option value="shipped">Expédiée</option>
+                                    <option value="delivered">Livrée</option>
+                                    <option value="cancelled">Annulée</option>
+                                    <option value="returned">Retournée</option>
+                                </select>
+                            </div>
+                            <div class="orders-sort">
+                                <label for="orderSort" class="sr-only">Trier par</label>
+                                <select id="orderSort" class="filter-select">
+                                    <option value="date-desc">Plus récentes</option>
+                                    <option value="date-asc">Plus anciennes</option>
+                                    <option value="amount-desc">Montant décroissant</option>
+                                    <option value="amount-asc">Montant croissant</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="orders-list" id="ordersList">
+                            <!-- Loaded via JS -->
+                        </div>
+
+                        <div class="orders-pagination" id="ordersPagination">
+                            <!-- Loaded via JS -->
+                        </div>
+                    </section>
+
+                    <!-- Addresses Tab -->
+                    <section class="account-tab-panel" id="addresses" role="tabpanel" aria-labelledby="addresses-tab">
+                        <header class="tab-header">
+                            <div>
+                                <h2 class="tab-title">Mes adresses</h2>
+                                <p class="tab-subtitle">Gérez vos adresses de livraison et facturation</p>
+                            </div>
+                            <button class="btn btn-primary" id="addAddressBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Ajouter une adresse
+                            </button>
+                        </header>
+
+                        <div class="addresses-grid" id="addressesGrid">
+                            <!-- Loaded via JS -->
+                        </div>
+                    </section>
+
+                    <!-- Wishlist Tab -->
+                    <section class="account-tab-panel" id="wishlist" role="tabpanel" aria-labelledby="wishlist-tab">
+                        <header class="tab-header">
+                            <h2 class="tab-title">Ma liste d'envies</h2>
+                            <p class="tab-subtitle">Produits sauvegardés pour plus tard</p>
+                        </header>
+
+                        <div class="wishlist-toolbar">
+                            <div class="wishlist-sort">
+                                <label for="wishlistSort" class="sr-only">Trier par</label>
+                                <select id="wishlistSort" class="filter-select">
+                                    <option value="date-desc">Ajoutés récemment</option>
+                                    <option value="price-asc">Prix croissant</option>
+                                    <option value="price-desc">Prix décroissant</option>
+                                    <option value="name-asc">Nom A-Z</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-outline btn-sm" id="clearWishlistBtn">Tout supprimer</button>
+                        </div>
+
+                        <div class="wishlist-grid" id="wishlistGrid">
+                            <!-- Loaded via JS -->
+                        </div>
+
+                        <div class="wishlist-empty" id="wishlistEmpty" hidden>
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                                <h3>Votre liste d'envies est vide</h3>
+                                <p>Ajoutez des produits en cliquant sur l'icône cœur</p>
+                                <a href="products.html" class="btn btn-primary">Découvrir les produits</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Security Tab -->
+                    <section class="account-tab-panel" id="security" role="tabpanel" aria-labelledby="security-tab">
+                        <header class="tab-header">
+                            <h2 class="tab-title">Sécurité du compte</h2>
+                            <p class="tab-subtitle">Gérez votre mot de passe et vos préférences de sécurité</p>
+                        </header>
+
+                        <div class="security-grid">
+                            <!-- Password Section -->
+                            <section class="security-card">
+                                <div class="security-card-header">
+                                    <div class="security-icon" style="--security-color: var(--ufc-red);">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                            <circle cx="12" cy="10" r="3"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Mot de passe</h3>
+                                        <p class="security-desc">Dernière modification : 15 janvier 2025</p>
+                                    </div>
+                                </div>
+                                <form class="security-form" id="passwordForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="currentPassword">Mot de passe actuel</label>
+                                            <div class="password-input-wrapper">
+                                                <input type="password" id="currentPassword" name="currentPassword" autocomplete="current-password" required>
+                                                <button type="button" class="password-toggle" aria-label="Afficher/masquer">
+                                                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                                        <circle cx="12" cy="12" r="3"/>
+                                                    </svg>
+                                                    <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" hidden>
+                                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                                        <line x1="1" y1="1" x2="23" y2="23"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="newPassword">Nouveau mot de passe</label>
+                                            <div class="password-input-wrapper">
+                                                <input type="password" id="newPassword" name="newPassword" autocomplete="new-password" required minlength="8">
+                                                <button type="button" class="password-toggle" aria-label="Afficher/masquer">
+                                                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                                        <circle cx="12" cy="12" r="3"/>
+                                                    </svg>
+                                                    <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" hidden>
+                                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                                        <line x1="1" y1="1" x2="23" y2="23"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="password-strength" id="passwordStrength">
+                                                <div class="strength-bar">
+                                                    <div class="strength-fill" id="strengthFill"></div>
+                                                </div>
+                                                <span class="strength-text" id="strengthText">Force du mot de passe</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="confirmPassword">Confirmer le mot de passe</label>
+                                            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+                                            <span class="form-error" id="confirmError"></span>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                                </form>
+                            </section>
+
+                            <!-- 2FA Section -->
+                            <section class="security-card">
+                                <div class="security-card-header">
+                                    <div class="security-icon" style="--security-color: var(--ufc-gold);">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="6" width="20" height="12" rx="2"/>
+                                            <path d="M6 10h12M12 18v-8"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Authentification à deux facteurs (2FA)</h3>
+                                        <p class="security-desc">Ajoutez une couche de sécurité supplémentaire</p>
+                                    </div>
+                                </div>
+                                <div class="security-form">
+                                    <div class="2fa-status" id="2faStatus">
+                                        <span class="status-indicator inactive"></span>
+                                        <span>Désactivé</span>
+                                    </div>
+                                    <p class="security-desc">Activez la 2FA pour sécuriser votre compte avec un code envoyé par SMS ou application d'authentification.</p>
+                                    <button class="btn btn-secondary" id="enable2faBtn">Activer la 2FA</button>
+                                </div>
+                            </section>
+
+                            <!-- Sessions Section -->
+                            <section class="security-card">
+                                <div class="security-card-header">
+                                    <div class="security-icon" style="--security-color: #3b82f6;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                            <path d="M8 21h8M12 17v4"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Sessions actives</h3>
+                                        <p class="security-desc">Gérez vos connexions actuelles</p>
+                                    </div>
+                                </div>
+                                <div class="sessions-list" id="sessionsList">
+                                    <!-- Loaded via JS -->
+                                </div>
+                                <button class="btn btn-outline btn-sm" id="revokeAllSessions">Révoquer toutes les autres sessions</button>
+                            </section>
+
+                            <!-- Email Preferences -->
+                            <section class="security-card">
+                                <div class="security-card-header">
+                                    <div class="security-icon" style="--security-color: #8b5cf6;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                            <polyline points="22,6 12,13 2,6"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Préférences email</h3>
+                                        <p class="security-desc">Choisissez ce que vous recevez</p>
+                                    </div>
+                                </div>
+                                <div class="email-prefs" id="emailPrefs">
+                                    <!-- Loaded via JS -->
+                                </div>
+                            </section>
+                        </div>
+                    </section>
+
+                    <!-- Notifications Tab -->
+                    <section class="account-tab-panel" id="notifications" role="tabpanel" aria-labelledby="notifications-tab">
+                        <header class="tab-header">
+                            <div>
+                                <h2 class="tab-title">Notifications</h2>
+                                <p class="tab-subtitle">Historique de vos alertes et messages</p>
+                            </div>
+                            <button class="btn btn-outline btn-sm" id="markAllReadBtn">Tout marquer comme lu</button>
+                        </header>
+
+                        <div class="notifications-filters">
+                            <button class="filter-chip active" data-filter="all">Toutes</button>
+                            <button class="filter-chip" data-filter="unread">Non lues</button>
+                            <button class="filter-chip" data-filter="orders">Commandes</button>
+                            <button class="filter-chip" data-filter="promos">Promotions</button>
+                            <button class="filter-chip" data-filter="system">Système</button>
+                        </div>
+
+                        <div class="notifications-list" id="notificationsList">
+                            <!-- Loaded via JS -->
+                        </div>
+
+                        <div class="notifications-pagination" id="notificationsPagination">
+                            <!-- Loaded via JS -->
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle" hidden>
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title" id="editProfileModalTitle">Modifier le profil</h2>
+                <button class="modal-close" id="closeEditProfileModal" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editFirstName">Prénom</label>
+                            <input type="text" id="editFirstName" name="firstName" required autocomplete="given-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="editLastName">Nom</label>
+                            <input type="text" id="editLastName" name="lastName" required autocomplete="family-name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" name="email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Téléphone</label>
+                        <input type="tel" id="editPhone" name="phone" autocomplete="tel" placeholder="+212 6 XX XX XX XX">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editBirthDate">Date de naissance</label>
+                            <input type="date" id="editBirthDate" name="birthDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="editGender">Genre</label>
+                            <select id="editGender" name="gender">
+                                <option value="">Non spécifié</option>
+                                <option value="male">Homme</option>
+                                <option value="female">Femme</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="editNewsletter" name="newsletter">
+                            <span class="checkmark"></span>
+                            Recevoir la newsletter et offres exclusives
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="editSms" name="sms">
+                            <span class="checkmark"></span>
+                            Recevoir les notifications par SMS
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn" id="cancelEditProfile">Annuler</button>
+                <button class="btn btn-primary" id="saveEditProfile">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Address Modal -->
+    <div class="modal-overlay" id="addressModal" role="dialog" aria-modal="true" aria-labelledby="addressModalTitle" hidden>
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title" id="addressModalTitle">Ajouter une adresse</h2>
+                <button class="modal-close" id="closeAddressModal" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addressForm" novalidate>
+                    <input type="hidden" id="addressId" name="id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addressType">Type</label>
+                            <select id="addressType" name="type" required>
+                                <option value="shipping">Livraison</option>
+                                <option value="billing">Facturation</option>
+                                <option value="both">Les deux</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="addressLabel">Étiquette</label>
+                            <input type="text" id="addressLabel" name="label" placeholder="ex: Domicile, Bureau" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addressFirstName">Prénom</label>
+                            <input type="text" id="addressFirstName" name="firstName" required autocomplete="given-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="addressLastName">Nom</label>
+                            <input type="text" id="addressLastName" name="lastName" required autocomplete="family-name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addressCompany">Entreprise (optionnel)</label>
+                        <input type="text" id="addressCompany" name="company" autocomplete="organization">
+                    </div>
+                    <div class="form-group">
+                        <label for="addressLine1">Adresse *</label>
+                        <input type="text" id="addressLine1" name="line1" required autocomplete="street-address" placeholder="Numéro, rue, quartier">
+                    </div>
+                    <div class="form-group">
+                        <label for="addressLine2">Complément (optionnel)</label>
+                        <input type="text" id="addressLine2" name="line2" autocomplete="address-line2" placeholder="Étage, appartement, bâtiment">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addressCity">Ville *</label>
+                            <input type="text" id="addressCity" name="city" required autocomplete="address-level2" placeholder="Casablanca, Rabat...">
+                        </div>
+                        <div class="form-group">
+                            <label for="addressRegion">Région *</label>
+                            <select id="addressRegion" name="region" required autocomplete="address-level1">
+                                <option value="">Sélectionner</option>
+                                <option value="casa-settat">Casablanca-Settat</option>
+                                <option value="rabat-sale-kenitra">Rabat-Salé-Kénitra</option>
+                                <option value="marrakech-safi">Marrakech-Safi</option>
+                                <option value="tanger-tetouan-alhoceima">Tanger-Tétouan-Al Hoceïma</option>
+                                <option value="fes-meknes">Fès-Meknès</option>
+                                <option value="souss-massa">Souss-Massa</option>
+                                <option value="oriental">Oriental</option>
+                                <option value="beni-mellal-khenifra">Béni Mellal-Khénifra</option>
+                                <option value="draa-tafilalet">Drâa-Tafilalet</option>
+                                <option value="guelmim-oued-noun">Guelmim-Oued Noun</option>
+                                <option value="laayoune-sakia">Laâyoune-Sakia El Hamra</option>
+                                <option value="dakhla-oued-eddahab">Dakhla-Oued Ed-Dahab</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addressPostalCode">Code postal *</label>
+                            <input type="text" id="addressPostalCode" name="postalCode" required autocomplete="postal-code" placeholder="20000" maxlength="5" pattern="\d{5}">
+                        </div>
+                        <div class="form-group">
+                            <label for="addressPhone">Téléphone *</label>
+                            <input type="tel" id="addressPhone" name="phone" required autocomplete="tel" placeholder="+212 6 XX XX XX XX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addressDefault" name="isDefault">
+                            <span class="checkmark"></span>
+                            Définir comme adresse par défaut
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn" id="cancelAddress">Annuler</button>
+                <button class="btn btn-primary" id="saveAddress">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal-overlay" id="orderDetailModal" role="dialog" aria-modal="true" aria-labelledby="orderDetailModalTitle" hidden>
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <h2 class="modal-title" id="orderDetailModalTitle">Détails de la commande <span id="orderDetailNumber"></span></h2>
+                <button class="modal-close" id="closeOrderDetailModal" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="orderDetailBody">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Enable 2FA Modal -->
+    <div class="modal-overlay" id="enable2faModal" role="dialog" aria-modal="true" aria-labelledby="enable2faModalTitle" hidden>
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="enable2faModalTitle">Activer l'authentification à deux facteurs</h2>
+                <button class="modal-close" id="closeEnable2faModal" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="2fa-setup">
+                    <div class="2fa-method-tabs">
+                        <button class="2fa-method-tab active" data-method="app">Application d'authentification</button>
+                        <button class="2fa-method-tab" data-method="sms">SMS</button>
+                    </div>
+                    <div class="2fa-method-content active" id="2faAppContent">
+                        <p>Scannez ce QR code avec votre application d'authentification (Google Authenticator, Authy, Microsoft Authenticator)</p>
+                        <div class="2fa-qr" id="2faQrCode">
+                            <svg viewBox="0 0 200 200" width="200" height="200">
+                                <rect width="200" height="200" fill="white"/>
+                                <text x="100" y="100" text-anchor="middle" font-family="monospace" font-size="12" fill="#333">QR Code 2FA</text>
+                            </svg>
+                        </div>
+                        <div class="2fa-manual-key">
+                            <label>Clé manuelle :</label>
+                            <code id="2faManualKey">JBSWY3DPEHPK3PXP</code>
+                            <button class="btn btn-sm btn-outline" id="copy2faKey">Copier</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="2faVerifyCode">Code de vérification (6 chiffres)</label>
+                            <input type="text" id="2faVerifyCode" name="code" maxlength="6" pattern="\d{6}" inputmode="numeric" autocomplete="one-time-code" required placeholder="000000">
+                        </div>
+                    </div>
+                    <div class="2fa-method-content" id="2faSmsContent">
+                        <p>Recevez un code par SMS à chaque connexion</p>
+                        <div class="form-group">
+                            <label for="2faPhoneNumber">Numéro de téléphone</label>
+                            <input type="tel" id="2faPhoneNumber" name="phone" autocomplete="tel" placeholder="+212 6 XX XX XX XX" required>
+                        </div>
+                        <button class="btn btn-secondary" id="send2faSms">Envoyer le code</button>
+                        <div class="form-group" id="2faSmsVerifyGroup" hidden>
+                            <label for="2faSmsCode">Code reçu par SMS</label>
+                            <input type="text" id="2faSmsCode" name="code" maxlength="6" pattern="\d{6}" inputmode="numeric" autocomplete="one-time-code" required placeholder="000000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn" id="cancelEnable2fa">Annuler</button>
+                <button class="btn btn-primary" id="confirmEnable2fa">Activer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Address Confirmation Modal -->
+    <div class="modal-overlay" id="deleteAddressModal" role="dialog" aria-modal="true" aria-labelledby="deleteAddressModalTitle" hidden>
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="deleteAddressModalTitle">Supprimer l'adresse</h2>
+                <button class="modal-close" id="closeDeleteAddressModal" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer cette adresse ? Cette action est irréversible.</p>
+                <p id="deleteAddressPreview" class="address-preview"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn" id="cancelDeleteAddress">Annuler</button>
+                <button class="btn btn-primary" style="background: var(--ufc-red);" id="confirmDeleteAddress">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="logo">
+                            <span class="logo-icon">⚔</span>
+                            <span class="logo-text">
+                                <span class="logo-main">COMBAT</span>
+                                <span class="logo-sub">ARENA</span>
+                            </span>
+                            <span class="logo-tagline">MAROC</span>
+                        </a>
+                        <p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/>
+                                    <path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                                    <polygon points="10 15 15 12 10 9"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <nav class="footer-nav" aria-label="Liens rapides">
+                        <h4>LIENS RAPIDES</h4>
+                        <ul>
+                            <li><a href="products.html">Tous les produits</a></li>
+                            <li><a href="offers.html">Promotions</a></li>
+                            <li><a href="products.html?cat=new">Nouveautés</a></li>
+                            <li><a href="products.html?cat=bestsellers">Best-sellers</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Disciplines">
+                        <h4>DISCIPLINES</h4>
+                        <ul>
+                            <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                            <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                            <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                            <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                            <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Service client">
+                        <h4>SERVICE CLIENT</h4>
+                        <ul>
+                            <li><a href="contact.html">Contactez-nous</a></li>
+                            <li><a href="shipping.html">Livraison & Retours</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="tracking.html">Suivre ma commande</a></li>
+                            <li><a href="size-guide.html">Guide des tailles</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="footer-contact">
+                        <h4>CONTACT</h4>
+                        <address>
+                            <p><strong>Combat Arena Maroc</strong></p>
+                            <p>📍 Hay Riad, Agdal, Rabat</p>
+                            <p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p>
+                            <p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p>
+                            <p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p>
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p>
+                    <div class="footer-legal">
+                        <a href="terms.html">CGV</a>
+                        <a href="privacy.html">Confidentialité</a>
+                        <a href="legal.html">Mentions légales</a>
+                    </div>
+                    <div class="payment-methods" aria-label="Moyens de paiement acceptés">
+                        <span class="payment-label">Paiements :</span>
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon">
+                        <span class="payment-cod">💵 Espèces à la livraison</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script src="account.js"></script>
+    <script>
+        // SEO initialization for account page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.CombatArenaSEO) {
+                const breadcrumbs = [
+                    { name: 'Accueil', url: 'https://combatarena.ma/' },
+                    { name: 'Mon compte', url: 'https://combatarena.ma/compte/' }
+                ];
+                window.CombatArenaSEO.init(breadcrumbs);
+            }
+        });
+    </script>
+</body>
+</html>

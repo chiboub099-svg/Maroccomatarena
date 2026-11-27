@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - Votre spécialiste équipements MMA, Boxe, Muay Thai, JJB, Kickboxing. 40+ marques premium, livraison 48h Maroc, paiement à la livraison.">
+    <title>À Propos | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="canonical" href="https://combatarena.ma/a-propos/">
+    <link rel="alternate" hreflang="ar" href="https://combatarena.ma/a-propos/">
+    <link rel="alternate" hreflang="fr" href="https://combatarena.ma/fr/a-propos/">
+    <link rel="alternate" hreflang="x-default" href="https://combatarena.ma/a-propos/">
+    <meta property="fb:app_id" content="123456789012345">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@CombatArenaMA">
+    <meta name="twitter:creator" content="@CombatArenaMA">
+    <script src="seo.js" defer></script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-placeholder"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // Replace with your actual GA4 Measurement ID
+      gtag('config', 'G-placeholder');
+    </script>
+    <style>
+        /* ========================================
+           ABOUT PAGE SPECIFIC STYLES
+           ======================================== */
+        .about-page {
+            padding: var(--space-3xl) 0 var(--space-4xl);
+        }
+
+        .about-hero {
+            text-align: center;
+            padding: var(--space-4xl) 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232, 62, 62, 0.1) 0%, transparent 70%),
+                var(--ufc-black);
+            margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--container-padding)) var(--space-4xl);
+            padding-left: var(--container-padding);
+            padding-right: var(--container-padding);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+
+        .about-hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: var(--space-lg);
+        }
+
+        .about-hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--ufc-white-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-section {
+            margin-bottom: var(--space-4xl);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .about-card {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            transition: all var(--transition-base);
+            text-align: center;
+        }
+
+        .about-card:hover {
+            border-color: var(--ufc-red);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg), var(--shadow-red);
+        }
+
+        .about-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(232, 62, 62, 0.1);
+            border: 1px solid var(--ufc-red);
+            border-radius: 50%;
+            color: var(--ufc-red);
+        }
+
+        .about-icon svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .about-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-md);
+            color: var(--ufc-white);
+        }
+
+        .about-card p {
+            color: var(--ufc-gray);
+            line-height: 1.7;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            background: var(--ufc-black-elevated);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-3xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ufc-red), var(--ufc-gold));
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            margin-bottom: var(--space-lg);
+        }
+
+        .mission-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--ufc-white-muted);
+            margin-bottom: var(--space-lg);
+        }
+
+        .mission-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xl);
+            margin-top: var(--space-xl);
+        }
+
+        .mission-stat {
+            text-align: center;
+        }
+
+        .mission-stat-number {
+            display: block;
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--ufc-red);
+            line-height: 1;
+        }
+
+        .mission-stat-label {
+            font-size: 0.85rem;
+            color: var(--ufc-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: var(--space-xs);
+        }
+
+        .mission-image {
+            position: relative;
+            aspect-ratio: 4/3;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .mission-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mission-badge {
+            position: absolute;
+            bottom: var(--space-lg);
+            left: var(--space-lg);
+            background: var(--ufc-red);
+            color: var(--ufc-white);
+            padding: var(--space-sm) var(--space-md);
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: var(--radius-none);
+            box-shadow: var(--shadow-red);
+        }
+
+        /* Brands Section */
+        .brands-section {
+            margin-top: var(--space-4xl);
+        }
+
+        .brands-header {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .brands-marquee {
+            overflow: hidden;
+            mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+        }
+
+        .brands-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .brand-logo {
+            flex: 0 0 auto;
+            width: 140px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 var(--space-lg);
+            filter: grayscale(1) opacity(0.5);
+            transition: all var(--transition-base);
+        }
+
+        .brand-logo:hover {
+            filter: grayscale(0) opacity(1);
+        }
+
+        .brand-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .team-card {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .team-card:hover {
+            border-color: var(--ufc-gold);
+            transform: translateY(-4px);
+        }
+
+        .team-image {
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: var(--space-lg);
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ufc-white);
+            margin-bottom: var(--space-xs);
+        }
+
+        .team-role {
+            font-size: 0.85rem;
+            color: var(--ufc-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-md);
+        }
+
+        .team-bio {
+            font-size: 0.9rem;
+            color: var(--ufc-gray);
+            line-height: 1.6;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-right: var(--space-xl);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 20px;
+            width: 2px;
+            background: var(--ufc-gray-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--space-2xl);
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -11px;
+            top: 4px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--ufc-red);
+            border: 3px solid var(--ufc-black);
+            box-shadow: 0 0 0 2px var(--ufc-red);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            margin-right: var(--space-lg);
+            padding-right: var(--space-md);
+        }
+
+        .timeline-year {
+            font-family: var(--font-latin);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--ufc-red);
+            margin-bottom: var(--space-xs);
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ufc-white);
+            margin-bottom: var(--space-xs);
+        }
+
+        .timeline-desc {
+            color: var(--ufc-gray);
+            line-height: 1.6;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .cert-item:hover {
+            border-color: var(--ufc-gold);
+        }
+
+        .cert-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 168, 67, 0.1);
+            border: 1px solid var(--ufc-gold);
+            border-radius: var(--radius-sm);
+            color: var(--ufc-gold);
+            flex-shrink: 0;
+        }
+
+        .cert-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .cert-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cert-title {
+            font-weight: 600;
+            color: var(--ufc-white);
+            font-size: 0.9rem;
+        }
+
+        .cert-desc {
+            font-size: 0.75rem;
+            color: var(--ufc-gray);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--ufc-black-elevated), var(--ufc-black));
+            border: 1px solid var(--ufc-gray-border);
+            border-top: 3px solid var(--ufc-red);
+            border-radius: var(--radius-md);
+            padding: var(--space-3xl);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(232, 62, 62, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 168, 67, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-text {
+            color: var(--ufc-white-muted);
+            margin-bottom: var(--space-xl);
+            font-size: 1.1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mission-content {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-image {
+                order: -1;
+            }
+
+            .timeline {
+                padding-right: var(--space-lg);
+            }
+
+            .timeline::before {
+                right: 12px;
+            }
+
+            .timeline-dot {
+                right: -8px;
+                width: 16px;
+                height: 16px;
+            }
+
+            .brand-logo {
+                width: 100px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar">
+                        <span class="announcement-text">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue">
+                            <span class="lang-current">AR</span>
+                            <span class="lang-divider">/</span>
+                            <span class="lang-other">FR</span>
+                        </button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier">
+                            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <span class="cart-count" id="cartCount" style="display: none;">0</span>
+                        </a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil">
+                    <span class="logo-icon">⚔</span>
+                    <span class="logo-text">
+                        <span class="logo-main">COMBAT</span>
+                        <span class="logo-sub">ARENA</span>
+                    </span>
+                    <span class="logo-tagline">MAROC</span>
+                </a>
+
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown">
+                            <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">
+                                DISCIPLINES ▼
+                            </button>
+                            <ul class="dropdown-menu" role="menu">
+                                <li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li>
+                                <li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li>
+                                <li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li>
+                                <li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li>
+                                <li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li>
+                            </ul>
+                        </li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link active" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-search">
+                    <form class="search-form" role="search" action="search.html">
+                        <label for="searchInput" class="sr-only">Rechercher des produits</label>
+                        <input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off">
+                        <button type="submit" class="search-btn" aria-label="Rechercher">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚔</span>
+                <span class="logo-text">
+                    <span class="logo-main">COMBAT</span>
+                    <span class="logo-sub">ARENA</span>
+                </span>
+            </a>
+            <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button>
+        </div>
+        <nav class="mobile-nav-menu">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                        <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                        <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                        <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                        <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                    </ul>
+                </li>
+                <li><a href="products.html">Tous les produits</a></li>
+                <li><a href="offers.html">Promos</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-nav-footer">
+            <button class="lang-toggle" id="mobileLangToggle">AR / FR</button>
+        </div>
+    </aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- About Hero -->
+    <section class="about-hero" aria-labelledby="about-hero-title">
+        <div class="container">
+            <div class="about-hero-content">
+                <div class="hero-badge">
+                    <span class="badge-text">NOTRE HISTOIRE</span>
+                </div>
+                <h1 id="about-hero-title" class="about-hero-title">
+                    <span class="title-line" data-text="COMBAT">COMBAT</span>
+                    <span class="title-line title-accent" data-text="ARENA MAROC">ARENA MAROC</span>
+                </h1>
+                <p class="about-hero-subtitle">La référence marocaine des équipements de sports de combat. Né de la passion, bâti pour les guerriers.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="about-page" role="main">
+        <div class="container">
+
+            <!-- Mission & Vision -->
+            <section class="about-section mission-section" aria-labelledby="mission-title">
+                <div class="mission-content">
+                    <div class="mission-text">
+                        <h2 id="mission-title" class="section-title">NOTRE MISSION</h2>
+                        <p>Équiper chaque combattant marocain — du débutant au champion — avec du matériel professionnel authentique, au juste prix, livré partout au Maroc en 48h.</p>
+                        <p>Nous ne sommes pas un simple revendeur. Nous sélectionnons, testons et validons chaque référence auprès de coachs et athlètes locaux. Pas de contrefaçon, pas de compromis.</p>
+
+                        <div class="mission-stats">
+                            <div class="mission-stat">
+                                <span class="mission-stat-number" data-count="500">0</span>
+                                <span class="mission-stat-label">Références</span>
+                            </div>
+                            <div class="mission-stat">
+                                <span class="mission-stat-number" data-count="40">0</span>
+                                <span class="mission-stat-label">Marques officielles</span>
+                            </div>
+                            <div class="mission-stat">
+                                <span class="mission-stat-number" data-count="50">0</span>
+                                <span class="mission-stat-label">Villes desservies</span>
+                            </div>
+                            <div class="mission-stat">
+                                <span class="mission-stat-number" data-count="48">0</span>
+                                <span class="mission-stat-label">Heures livraison</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mission-image">
+                        <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=600&fit=crop" alt="Combat Arena Maroc - Entrepôt et showroom Rabat Agdal" loading="eager">
+                        <span class="mission-badge">Showroom Rabat Agdal</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Valeurs -->
+            <section class="about-section" aria-labelledby="values-title">
+                <header class="section-header">
+                    <h2 id="values-title" class="section-title">NOS VALEURS</h2>
+                    <p class="section-subtitle">Ce qui guide chaque décision, chaque jour</p>
+                </header>
+                <div class="about-grid">
+                    <article class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>Authenticité Garantie</h3>
+                        <p>Distributeurs officiels uniquement. Chaque produit possède son code de traçabilité fabricant. Zéro tolérance contrefaçon.</p>
+                    </article>
+                    <article class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12V7H5v5"/>
+                                <path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/>
+                                <line x1="7" y1="17" x2="7" y2="7"/>
+                                <line x1="17" y1="17" x2="17" y2="7"/>
+                            </svg>
+                        </div>
+                        <h3>Livraison 48h Partout</h3>
+                        <p>Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir, Oujda... Partout au Maroc. Suivi SMS temps réel. Point relais 200+.</p>
+                    </article>
+                    <article class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2"/>
+                                <line x1="1" y1="10" x2="23" y2="10"/>
+                                <line x1="12" y1="4" x2="12" y2="20"/>
+                            </svg>
+                        </div>
+                        <h3>Paiement à la Livraison</h3>
+                        <p>Payez en espèces au livreur. Pas de carte, pas de risque. 19 MAD frais seulement. Disponible sur tout le territoire.</p>
+                    </article>
+                    <article class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>Conseil d'Experts</h3>
+                        <p>Notre équipe = combattants & coachs. On vous guide : taille, poids, matière, niveau. Chat, téléphone, showroom.</p>
+                    </article>
+                    <article class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </div>
+                        <h3>Retour 14 Jours Gratuit</h3>
+                        <p>Taille pas bonne ? Changez d'avis. Retour gratuit si erreur notre part. Échange ou remboursement sous 48h.</p>
+                    </article>
+                    <article class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>Communauté Marocaine</h3>
+                        <p>Events, tournois, sponsoring clubs locaux. Nous réinvestissons dans le sport de combat marocain. Votre achat compte.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Histoire / Timeline -->
+            <section class="about-section" aria-labelledby="history-title">
+                <header class="section-header">
+                    <h2 id="history-title" class="section-title">NOTRE PARCOURS</h2>
+                    <p class="section-subtitle">De la passion à la référence nationale</p>
+                </header>
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2020</div>
+                            <h3 class="timeline-title">Naissance du Concept</h3>
+                            <p class="timeline-desc">Deux passionnés MMA/Boxe constatent le manque d'équipements pro authentiques au Maroc. Import parallèle, délais longs, contrefaçons partout.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2021</div>
+                            <h3 class="timeline-title">Premiers Contrats Officiels</h3>
+                            <p class="timeline-desc">Signature distributeur exclusif Venum, Fairtex, Twins pour le Maroc. Premier stock propre dans garage à Casablanca. 50 références.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2022</div>
+                            <h3 class="timeline-title">Lancement E-commerce & Showroom</h3>
+                            <p class="timeline-desc">Site web v1, paiement à la livraison, livraison 48h Amana. Showroom 150m² Bd Mohammed V. 2000 premières commandes.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2023</div>
+                            <h3 class="timeline-title">Expansion Marques & Logistique</h3>
+                            <p class="timeline-desc">+30 marques (Hayabusa, Cleto Reyes, Winning, Top King, RDX...). Entrepôt 800m². Intégration Yalidine, Cash Plus. 15k clients.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2024</div>
+                            <h3 class="timeline-title">Référence Nationale</h3>
+                            <p class="timeline-desc">Leader équipement combat sports Maroc. Sponsoring championnats nationaux MMA, Boxe, Muay Thai. App mobile. 50k+ combattants équipés.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2025</div>
+                            <h3 class="timeline-title">Nouvelle Ère - Combat Arena 2.0</h3>
+                            <p class="timeline-desc">Site redesign complet, programme fidélité GOLD/PLATINUM, click & collect, abonnement équipement, marketplace clubs.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Marques Partenaires -->
+            <section class="about-section brands-section" aria-labelledby="brands-title">
+                <header class="section-header brands-header">
+                    <h2 id="brands-title" class="section-title">MARQUES PARTENAIRES OFFICIELLES</h2>
+                    <p class="section-subtitle">40+ marques, distributeurs agréés, garantie fabricant</p>
+                </header>
+                <div class="brands-marquee" role="list" aria-label="Logos des marques partenaires">
+                    <div class="brands-track">
+                        <!-- Premium Tier -->
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=200&h=80&fit=crop" alt="Venum" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=200&h=80&fit=crop" alt="Fairtex" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=200&h=80&fit=crop" alt="Twins Special" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=200&h=80&fit=crop" alt="Top King" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=200&h=80&fit=crop" alt="Hayabusa" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=200&h=80&fit=crop" alt="Cleto Reyes" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=200&h=80&fit=crop" alt="Winning" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=200&h=80&fit=crop" alt="RDX Sports" loading="lazy"></div>
+                        <!-- Mid Tier -->
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=200&h=80&fit=crop" alt="Adidas Combat" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=200&h=80&fit=crop" alt="Mizuno" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=200&h=80&fit=crop" alt="Shock Doctor" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=200&h=80&fit=crop" alt="Venum Challenger" loading="lazy"></div>
+                        <!-- Duplicate for seamless loop -->
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=200&h=80&fit=crop" alt="Venum" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=200&h=80&fit=crop" alt="Fairtex" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=200&h=80&fit=crop" alt="Twins Special" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=200&h=80&fit=crop" alt="Top King" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=200&h=80&fit=crop" alt="Hayabusa" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=200&h=80&fit=crop" alt="Cleto Reyes" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=200&h=80&fit=crop" alt="Winning" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=200&h=80&fit=crop" alt="RDX Sports" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=200&h=80&fit=crop" alt="Adidas Combat" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=200&h=80&fit=crop" alt="Mizuno" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=200&h=80&fit=crop" alt="Shock Doctor" loading="lazy"></div>
+                        <div class="brand-logo" role="listitem"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=200&h=80&fit=crop" alt="Venum Challenger" loading="lazy"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Équipe -->
+            <section class="about-section" aria-labelledby="team-title">
+                <header class="section-header">
+                    <h2 id="team-title" class="section-title">L'ÉQUIPE DERRIÈRE L'ARÈNE</h2>
+                    <p class="section-subtitle">Combattants, coachs, passionnés — à votre service</p>
+                </header>
+                <div class="team-grid">
+                    <article class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" alt="Ismail Chiboub - Fondateur CEO" loading="lazy">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Ismail Chiboub</h3>
+                            <p class="team-role">Fondateur & CEO</p>
+                            <p class="team-bio">Ceinture noire JJB, 12 ans MMA. Ancien importateur auto. Vision : équiper le Maroc sans compromis.</p>
+                        </div>
+                    </article>
+                    <article class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&crop=face" alt="EYazid El doulafi - Co-fondateur" loading="lazy">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">EYazid El doulafi</h3>
+                            <p class="team-role">Co-fondateur</p>
+                            <p class="team-bio">Passionné sports de combat, expert développement. Co-pilote de la vision Combat Arena. Engagement total pour la communauté marocaine.</p>
+                        </div>
+                    </article>
+                    <article class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face" alt="Sarah Bennani - Directrice Opérations" loading="lazy">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Sarah Bennani</h3>
+                            <p class="team-role">Directrice Opérations</p>
+                            <p class="team-bio">Ex-Decathlon Maroc, 8 ans logistique sport. Elle gère stocks, transporteurs, showroom. Zéro rupture tolérée.</p>
+                        </div>
+                    </article>
+                    <article class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&crop=face" alt="Mehdi Alaoui - Chef Produit & Expert Technique" loading="lazy">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Mehdi Alaoui</h3>
+                            <p class="team-role">Chef Produit & Expert</p>
+                            <p class="team-bio">Coach Muay Thai (Bangkok 3 ans), juge fédéral. Valide chaque référence. Répond à vos questions techniques.</p>
+                        </div>
+                    </article>
+                    <article class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&h=300&fit=crop&crop=face" alt="Amine Tazi - Service Client & Communauté" loading="lazy">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Amine Tazi</h3>
+                            <p class="team-role">Service Client & Communauté</p>
+                            <p class="team-bio">Pratiquant Boxe/MMA, gère WhatsApp, téléphone, showroom. Votre contact privilégié 9h-19h.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Certifications & Engagements -->
+            <section class="about-section" aria-labelledby="cert-title">
+                <header class="section-header">
+                    <h2 id="cert-title" class="section-title">CERTIFICATIONS & ENGAGEMENTS</h2>
+                    <p class="section-subtitle">Transparence totale, conformité légale</p>
+                </header>
+                <div class="cert-grid">
+                    <article class="cert-item">
+                        <div class="cert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div class="cert-text">
+                            <span class="cert-title">Distributeur Agréé</span>
+                            <span class="cert-desc">Contrats officiels Venum, Fairtex, Twins, Hayabusa, Cleto Reyes, Winning...</span>
+                        </div>
+                    </article>
+                    <article class="cert-item">
+                        <div class="cert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="cert-text">
+                            <span class="cert-title">Paiement Sécurisé CMI</span>
+                            <span class="cert-desc">Centre Monétique Interbancaire Maroc - 3D Secure - Visa/Mastercard/CMI</span>
+                        </div>
+                    </article>
+                    <article class="cert-item">
+                        <div class="cert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12V7H5v5"/>
+                                <path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/>
+                                <line x1="7" y1="17" x2="7" y2="7"/>
+                                <line x1="17" y1="17" x2="17" y2="7"/>
+                            </svg>
+                        </div>
+                        <div class="cert-text">
+                            <span class="cert-title">Livraison Amana / Yalidine</span>
+                            <span class="cert-desc">Partenaires logistiques officiels - Suivi temps réel - 50 villes couvertes</span>
+                        </div>
+                    </article>
+                    <article class="cert-item">
+                        <div class="cert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <div class="cert-text">
+                            <span class="cert-title">Sponsoring Fédérations</span>
+                            <span class="cert-desc">Partenaire équipement championnats nationaux MMA, Boxe, Muay Thai, JJB</span>
+                        </div>
+                    </article>
+                    <article class="cert-item">
+                        <div class="cert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <path d="M8 21h8M12 17v4"/>
+                            </svg>
+                        </div>
+                        <div class="cert-text">
+                            <span class="cert-title">RGPD & Données Maroc</span>
+                            <span class="cert-desc">Conforme loi 09-08 - Données hébergées Maroc - Droit suppression garanti</span>
+                        </div>
+                    </article>
+                    <article class="cert-item">
+                        <div class="cert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="cert-text">
+                            <span class="cert-title">Garantie Satisfaction</span>
+                            <span class="cert-desc">14 jours retour gratuit - Échange/remboursement - Produit authentique garanti</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="about-section cta-section" aria-labelledby="cta-title">
+                <div class="cta-content">
+                    <h2 id="cta-title" class="cta-title">PRÊT À REJOINDRE LA LÉGENDE ?</h2>
+                    <p class="cta-text">Des milliers de combattants marocains nous font confiance. Équipez-vous comme un pro, livré chez vous en 48h.</p>
+                    <div class="cta-buttons">
+                        <a href="products.html" class="btn btn-primary btn-large">
+                            <span>VOIR LA COLLECTION</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="contact.html" class="btn btn-secondary btn-large">
+                            <span>CONTACTER UN EXPERT</span>
+                        </a>
+                        <a href="account.html" class="btn btn-outline btn-large">
+                            <span>CRÉER MON COMPTE</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="logo">
+                            <span class="logo-icon">⚔</span>
+                            <span class="logo-text">
+                                <span class="logo-main">COMBAT</span>
+                                <span class="logo-sub">ARENA</span>
+                            </span>
+                            <span class="logo-tagline">MAROC</span>
+                        </a>
+                        <p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/>
+                                    <path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                                    <polygon points="10 15 15 12 10 9"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <nav class="footer-nav" aria-label="Liens rapides">
+                        <h4>LIENS RAPIDES</h4>
+                        <ul>
+                            <li><a href="products.html">Tous les produits</a></li>
+                            <li><a href="offers.html">Promotions</a></li>
+                            <li><a href="products.html?cat=new">Nouveautés</a></li>
+                            <li><a href="products.html?cat=bestsellers">Best-sellers</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Disciplines">
+                        <h4>DISCIPLINES</h4>
+                        <ul>
+                            <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                            <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                            <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                            <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                            <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Service client">
+                        <h4>SERVICE CLIENT</h4>
+                        <ul>
+                            <li><a href="contact.html">Contactez-nous</a></li>
+                            <li><a href="shipping.html">Livraison & Retours</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="tracking.html">Suivre ma commande</a></li>
+                            <li><a href="size-guide.html">Guide des tailles</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="footer-contact">
+                        <h4>CONTACT</h4>
+                        <address>
+                            <p><strong>Combat Arena Maroc</strong></p>
+                            <p>📍 Hay Riad, Agdal, Rabat</p>
+                            <p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p>
+                            <p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p>
+                            <p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p>
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p>
+                    <div class="footer-legal">
+                        <a href="terms.html">CGV</a>
+                        <a href="privacy.html">Confidentialité</a>
+                        <a href="legal.html">Mentions légales</a>
+                    </div>
+                    <div class="payment-methods" aria-label="Moyens de paiement acceptés">
+                        <span class="payment-label">Paiements :</span>
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon">
+                        <span class="payment-cod">💵 Espèces à la livraison</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // SEO initialization for about page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.CombatArenaSEO) {
+                const breadcrumbs = [
+                    { name: 'Accueil', url: 'https://combatarena.ma/' },
+                    { name: 'À propos', url: 'https://combatarena.ma/a-propos/' }
+                ];
+                window.CombatArenaSEO.init(breadcrumbs);
+            }
+        });
+    </script>
+</body>
+</html>

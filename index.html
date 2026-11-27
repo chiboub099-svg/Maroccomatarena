@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rabat Combat Arena - Équipements MMA, Boxe, Muay Thai. Livraison au Maroc.">
+    <title>Rabat Combat Arena | Équipements de Combat Professionnels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="canonical" href="https://combatarena.ma/">
+    <link rel="alternate" hreflang="ar" href="https://combatarena.ma/">
+    <link rel="alternate" hreflang="fr" href="https://combatarena.ma/fr/">
+    <link rel="alternate" hreflang="x-default" href="https://combatarena.ma/">
+    <meta property="fb:app_id" content="123456789012345">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@CombatArenaMA">
+    <meta name="twitter:creator" content="@CombatArenaMA">
+    <script src="seo.js" defer></script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-placeholder"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // Replace with your actual GA4 Measurement ID
+      gtag('config', 'G-placeholder');
+    </script>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Skip Link for Keyboard/Screen Reader Navigation -->
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar">
+                        <span class="announcement-text">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue">
+                            <span class="lang-current">AR</span>
+                            <span class="lang-divider">/</span>
+                            <span class="lang-other">FR</span>
+                        </button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier">
+                            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil">
+                    <span class="logo-icon">⚔</span>
+                    <span class="logo-text">
+                        <span class="logo-main">COMBAT</span>
+                        <span class="logo-sub">ARENA</span>
+                    </span>
+                    <span class="logo-tagline">MAROC</span>
+                </a>
+
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link active" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown">
+                            <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">
+                                DISCIPLINES ▼
+                            </button>
+                            <ul class="dropdown-menu" role="menu">
+                                <li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li>
+                                <li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li>
+                                <li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li>
+                                <li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li>
+                                <li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li>
+                            </ul>
+                        </li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-search">
+                    <form class="search-form" role="search" action="search.html">
+                        <label for="searchInput" class="sr-only">Rechercher des produits</label>
+                        <input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off">
+                        <button type="submit" class="search-btn" aria-label="Rechercher">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚔</span>
+                <span class="logo-text">
+                    <span class="logo-main">COMBAT</span>
+                    <span class="logo-sub">ARENA</span>
+                </span>
+            </a>
+            <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button>
+        </div>
+        <nav class="mobile-nav-menu">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                        <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                        <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                        <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                        <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                    </ul>
+                </li>
+                <li><a href="products.html">Tous les produits</a></li>
+                <li><a href="offers.html">Promos</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-nav-footer">
+            <button class="lang-toggle" id="mobileLangToggle">AR / FR</button>
+        </div>
+    </aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title" id="main-content">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-particles" id="heroParticles"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-text">NOUVELLE COLLECTION 2025</span>
+                </div>
+                <h1 id="hero-title" class="hero-title">
+                    <span class="title-line" data-text="DOMINEZ">DOMINEZ</span>
+                    <span class="title-line" data-text="L'OCTOGONE">L'OCTOGONE</span>
+                    <span class="title-line title-accent" data-text="AVEC STYLE">AVEC STYLE</span>
+                </h1>
+                <p class="hero-subtitle">Équipements de combat professionnels pour guerriers marocains. Qualité premium, livraison nationale.</p>
+                <div class="hero-cta">
+                    <a href="products.html" class="btn btn-primary btn-large">
+                        <span>VOIR LA COLLECTION</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="offers.html" class="btn btn-secondary btn-large">
+                        <span>OFFRES SPÉCIALES</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-count="500">0</span>
+                        <span class="stat-label">Produits</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="50">0</span>
+                        <span class="stat-label">Villes desservies</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="48">0</span>
+                        <span class="stat-label">Livraison 48h</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="100">0</span>
+                        <span class="stat-label">% Authentique</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" aria-labelledby="categories-title">
+        <div class="container">
+            <header class="section-header">
+                <h2 id="categories-title" class="section-title">CHOISISSEZ VOTRE ARME</h2>
+                <p class="section-subtitle">Chaque discipline demande son équipement. Trouvez le vôtre.</p>
+            </header>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products" aria-labelledby="featured-title">
+        <div class="container">
+            <header class="section-header">
+                <div class="section-header-flex">
+                    <div>
+                        <h2 id="featured-title" class="section-title">PRODUITS VEDETTES</h2>
+                        <p class="section-subtitle">Nos best-sellers, choisis par les combattants</p>
+                    </div>
+                    <a href="products.html" class="btn btn-outline">VOIR TOUS</a>
+                </div>
+            </header>
+            <div class="products-carousel" id="featuredCarousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Products loaded via JS -->
+                </div>
+                <button class="carousel-btn carousel-prev" aria-label="Produits précédents" id="carouselPrev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button class="carousel-btn carousel-next" aria-label="Produits suivants" id="carouselNext">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Signals -->
+    <section class="trust-signals" aria-labelledby="trust-title">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12V7H5v5"/>
+                            <path d="M21 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/>
+                            <line x1="7" y1="17" x2="7" y2="7"/>
+                            <line x1="17" y1="17" x2="17" y2="7"/>
+                        </svg>
+                    </div>
+                    <h3>Livraison 48h Maroc</h3>
+                    <p>Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir...</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                            <line x1="12" y1="4" x2="12" y2="20"/>
+                        </svg>
+                    </div>
+                    <h3>Paiement à la livraison</h3>
+                    <p>Payez en espèces à la réception. Sans risque.</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Produits authentiques</h3>
+                    <p>Marques officielles. Garantie anti-contrefaçon.</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>Support expert</h3>
+                    <p>Conseils par combattants, pour combattants.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" aria-labelledby="newsletter-title">
+        <div class="newsletter-bg"></div>
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2 id="newsletter-title" class="section-title">REJOIGNEZ LA LÉGENDE</h2>
+                    <p>Accès anticipé aux drops, codes promo exclusifs, conseils d'entraînement.</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <div class="form-group">
+                        <label for="email" class="sr-only">Votre email</label>
+                        <input type="email" id="email" name="email" placeholder="votre@email.ma" required autocomplete="email">
+                        <span class="form-error" aria-live="polite"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>S'INSCRIRE</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </form>
+                <p class="newsletter-consent">Pas de spam. Désinscription en 1 clic. <a href="privacy.html">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="logo">
+                            <span class="logo-icon">⚔</span>
+                            <span class="logo-text">
+                                <span class="logo-main">COMBAT</span>
+                                <span class="logo-sub">ARENA</span>
+                            </span>
+                            <span class="logo-tagline">MAROC</span>
+                        </a>
+                        <p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/>
+                                    <path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                                    <polygon points="10 15 15 12 10 9"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <nav class="footer-nav" aria-label="Liens rapides">
+                        <h4>LIENS RAPIDES</h4>
+                        <ul>
+                            <li><a href="products.html">Tous les produits</a></li>
+                            <li><a href="offers.html">Promotions</a></li>
+                            <li><a href="products.html?cat=new">Nouveautés</a></li>
+                            <li><a href="products.html?cat=bestsellers">Best-sellers</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Disciplines">
+                        <h4>DISCIPLINES</h4>
+                        <ul>
+                            <li><a href="products.html?cat=mma">MMA / Grappling</a></li>
+                            <li><a href="products.html?cat=boxing">Boxe Anglaise</a></li>
+                            <li><a href="products.html?cat=muaythai">Muay Thai</a></li>
+                            <li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li>
+                            <li><a href="products.html?cat=kickboxing">Kickboxing</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav" aria-label="Service client">
+                        <h4>SERVICE CLIENT</h4>
+                        <ul>
+                            <li><a href="contact.html">Contactez-nous</a></li>
+                            <li><a href="shipping.html">Livraison & Retours</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="tracking.html">Suivre ma commande</a></li>
+                            <li><a href="size-guide.html">Guide des tailles</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="footer-contact">
+                        <h4>CONTACT</h4>
+                        <address>
+                            <p><strong>Combat Arena Maroc</strong></p>
+                            <p>📍 Hay Riad, Agdal, Rabat</p>
+                            <p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p>
+                            <p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p>
+                            <p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p>
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p>
+                    <div class="footer-legal">
+                        <a href="terms.html">CGV</a>
+                        <a href="privacy.html">Confidentialité</a>
+                        <a href="legal.html">Mentions légales</a>
+                    </div>
+                    <div class="payment-methods" aria-label="Moyens de paiement acceptés">
+                        <span class="payment-label">Paiements :</span>
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon">
+                        <span class="payment-cod">💵 Espèces à la livraison</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // SEO initialization for homepage
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.CombatArenaSEO) {
+                window.CombatArenaSEO.init([
+                    { name: 'Accueil', url: 'https://combatarena.ma/' }
+                ]);
+            }
+        });
+    </script>
+</body>
+</html>

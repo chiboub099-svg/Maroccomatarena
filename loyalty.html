@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Combat Arena Maroc - Programme fidélité : gagnez des points, débloquez des paliers (Bronze, Argent, Or, Diamant), parrainez vos amis, réductions exclusives.">
+    <title>Programme Fidélité | Combat Arena Maroc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .loyalty-page { padding: var(--space-3xl) 0 var(--space-4xl); }
+        .loyalty-hero {
+            text-align: center;
+            padding: var(--space-4xl) 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 0%, rgba(212, 168, 67, 0.15) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 50% 100%, rgba(232, 62, 62, 0.1) 0%, transparent 70%),
+                var(--ufc-black);
+            margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--container-padding)) var(--space-4xl);
+            padding-left: var(--container-padding);
+            padding-right: var(--container-padding);
+            border-bottom: 1px solid var(--ufc-gray-border);
+        }
+        .loyalty-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            max-width: 800px;
+            margin: 0 auto var(--space-3xl);
+        }
+        .stat-card {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            text-align: center;
+        }
+        .stat-card .stat-number { font-size: 2rem; font-weight: 800; color: var(--ufc-gold); font-family: var(--font-latin); }
+        .stat-card .stat-label { font-size: 0.8rem; color: var(--ufc-gray); text-transform: uppercase; letter-spacing: 0.05em; margin-top: var(--space-xs); }
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-3xl);
+        }
+        .tier-card {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            position: relative;
+            transition: all var(--transition-base);
+        }
+        .tier-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .tier-card.current { border-color: var(--ufc-gold); box-shadow: 0 0 0 1px var(--ufc-gold), var(--shadow-gold); }
+        .tier-badge {
+            position: absolute;
+            top: -12px;
+            right: var(--space-lg);
+            padding: 4px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .tier-bronze .tier-badge { background: #cd7f32; color: #000; }
+        .tier-silver .tier-badge { background: #c0c0c0; color: #000; }
+        .tier-gold .tier-badge { background: var(--ufc-gold); color: var(--ufc-black); }
+        .tier-diamond .tier-badge { background: linear-gradient(135deg, #00d4ff, #0099cc); color: #000; }
+        .tier-icon { width: 80px; height: 80px; margin: 0 auto var(--space-lg); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .tier-bronze .tier-icon { background: linear-gradient(135deg, #cd7f32, #b87333); border: 2px solid #cd7f32; }
+        .tier-silver .tier-icon { background: linear-gradient(135deg, #c0c0c0, #a8a8a8); border: 2px solid #c0c0c0; }
+        .tier-gold .tier-icon { background: linear-gradient(135deg, var(--ufc-gold), var(--ufc-gold-bright)); border: 2px solid var(--ufc-gold); }
+        .tier-diamond .tier-icon { background: linear-gradient(135deg, #00d4ff, #0099cc); border: 2px solid #00d4ff; }
+        .tier-icon svg { width: 36px; height: 36px; color: var(--ufc-black); }
+        .tier-name { font-family: var(--font-arabic); font-weight: 700; font-size: 1.5rem; color: var(--ufc-white); text-align: center; margin-bottom: var(--space-xs); }
+        body.lang-fr .tier-name { font-family: var(--font-latin); }
+        .tier-threshold { text-align: center; color: var(--ufc-gray); font-size: 0.9rem; margin-bottom: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--ufc-gray-border); }
+        .tier-threshold strong { color: var(--ufc-gold); font-family: var(--font-latin); font-size: 1.25rem; }
+        .tier-benefits { list-style: none; }
+        .tier-benefits li { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0; color: var(--ufc-gray); font-size: 0.9rem; }
+        .tier-benefits li::before { content: '✓'; color: var(--ufc-green); font-weight: 700; }
+        .tier-benefits li.exclusive { color: var(--ufc-gold); font-weight: 600; }
+        .tier-benefits li.exclusive::before { content: '★'; color: var(--ufc-gold); }
+        .how-it-works {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+        .how-it-works h2 { text-align: center; margin-bottom: var(--space-2xl); }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-xl); }
+        .step { text-align: center; position: relative; }
+        .step::after { content: ''; position: absolute; top: 30px; right: -50%; width: 100%; height: 2px; background: var(--ufc-gray-border); z-index: 0; }
+        .step:last-child::after { display: none; }
+        .step-number { width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--ufc-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-latin); font-weight: 800; font-size: 1.5rem; color: var(--ufc-white); z-index: 1; position: relative; }
+        .step h3 { color: var(--ufc-white); margin-bottom: var(--space-xs); }
+        .step p { color: var(--ufc-gray); font-size: 0.9rem; }
+        .referral-section {
+            background: var(--ufc-black-card);
+            border: 1px solid var(--ufc-gray-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+        .referral-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: var(--space-xl); }
+        .referral-header h2 { margin: 0; }
+        .referral-code-box { display: flex; gap: var(--space-sm); }
+        .referral-code-box input { width: 200px; padding: 12px 16px; background: var(--ufc-black); border: 1px solid var(--ufc-gray-border); border-radius: var(--radius-sm); font-family: var(--font-latin); font-weight: 700; font-size: 1.1rem; color: var(--ufc-gold); text-align: center; }
+        .referral-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-bottom: var(--space-xl); }
+        .referral-stat { text-align: center; padding: var(--space-lg); background: var(--ufc-black); border: 1px solid var(--ufc-gray-border); border-radius: var(--radius-sm); }
+        .referral-stat .stat-value { font-family: var(--font-latin); font-weight: 800; font-size: 2rem; color: var(--ufc-gold); }
+        .referral-stat .stat-label { font-size: 0.8rem; color: var(--ufc-gray); text-transform: uppercase; letter-spacing: 0.05em; margin-top: var(--space-xs); }
+        .referral-share { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+        .faq-section { margin-top: var(--space-2xl); }
+        .faq-item { background: var(--ufc-black-card); border: 1px solid var(--ufc-gray-border); border-radius: var(--radius-md); margin-bottom: var(--space-md); overflow: hidden; }
+        .faq-question { display: flex; align-items: center; justify-content: space-between; padding: var(--space-md) var(--space-lg); background: var(--ufc-black); cursor: pointer; }
+        .faq-question h3 { color: var(--ufc-white); margin: 0; }
+        .faq-question svg { width: 20px; height: 20px; color: var(--ufc-gold); transition: transform var(--transition-fast); }
+        .faq-item.open .faq-question svg { transform: rotate(180deg); }
+        .faq-answer { padding: 0 var(--space-lg); max-height: 0; overflow: hidden; transition: all var(--transition-base); }
+        .faq-item.open .faq-answer { padding: var(--space-md) var(--space-lg); max-height: 300px; }
+        .faq-answer p { color: var(--ufc-gray); line-height: 1.7; margin: 0; }
+        .cta-section { text-align: center; padding: var(--space-3xl); background: var(--ufc-black-card); border: 1px solid var(--ufc-gray-border); border-radius: var(--radius-md); }
+        .cta-section h2 { margin-bottom: var(--space-md); }
+        .cta-section p { color: var(--ufc-gray); max-width: 600px; margin: 0 auto var(--space-xl); }
+        @media (max-width: 768px) {
+            .loyalty-stats { grid-template-columns: repeat(2, 1fr); }
+            .stat-card .stat-number { font-size: 1.5rem; }
+            .referral-code-box { flex-direction: column; }
+            .referral-code-box input { width: 100%; }
+            .referral-stats { grid-template-columns: 1fr; }
+            .step::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="announcement-bar"><span class="announcement-text">🇲🇦 Livraison gratuite au Maroc dès 500 MAD | Paiement à la livraison disponible</span></div>
+                    <div class="header-actions">
+                        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue"><span class="lang-current">AR</span><span class="lang-divider">/</span><span class="lang-other">FR</span></button>
+                        <a href="cart.html" class="cart-link" aria-label="Panier"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="cartCount" style="display: none;">0</span></a>
+                        <a href="account.html" class="account-link" aria-label="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Combat Arena Maroc - Accueil"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a>
+                <div class="nav-center">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none"><a href="index.html" class="nav-link" role="menuitem">ACCUEIL</a></li>
+                        <li role="none" class="nav-dropdown"><button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">DISCIPLINES ▼</button><ul class="dropdown-menu" role="menu"><li role="none"><a href="products.html?cat=mma" class="dropdown-item" role="menuitem">MMA / Grappling</a></li><li role="none"><a href="products.html?cat=boxing" class="dropdown-item" role="menuitem">Boxe Anglaise</a></li><li role="none"><a href="products.html?cat=muaythai" class="dropdown-item" role="menuitem">Muay Thai</a></li><li role="none"><a href="products.html?cat=jiujitsu" class="dropdown-item" role="menuitem">Jiu-Jitsu Brésilien</a></li><li role="none"><a href="products.html?cat=kickboxing" class="dropdown-item" role="menuitem">Kickboxing</a></li></ul></li>
+                        <li role="none"><a href="products.html" class="nav-link" role="menuitem">TOUS LES PRODUITS</a></li>
+                        <li role="none"><a href="offers.html" class="nav-link" role="menuitem">PROMOS</a></li>
+                        <li role="none"><a href="about.html" class="nav-link" role="menuitem">À PROPOS</a></li>
+                        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">CONTACT</a></li>
+                    </ul>
+                </div>
+                <div class="nav-search"><form class="search-form" role="search" action="search.html"><label for="searchInput" class="sr-only">Rechercher des produits</label><input type="search" id="searchInput" name="q" placeholder="Rechercher gants, protèges, vêtements..." class="search-input" autocomplete="off"><button type="submit" class="search-btn" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button></form></div>
+            </div>
+        </nav>
+        <div class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></div>
+    </header>
+    <aside class="mobile-nav" id="mobileNav" aria-label="Menu mobile"><div class="mobile-nav-header"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span></a><button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">✕</button></div><nav class="mobile-nav-menu"><ul><li><a href="index.html">Accueil</a></li><li class="mobile-dropdown"><button class="mobile-dropdown-toggle">Disciplines <span>▼</span></button><ul class="mobile-dropdown-menu"><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></li><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promos</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></nav><div class="mobile-nav-footer"><button class="lang-toggle" id="mobileLangToggle">AR / FR</button></div></aside>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <section class="loyalty-hero" aria-labelledby="loyalty-title">
+        <div class="container">
+            <div class="contact-hero-content">
+                <div class="hero-badge"><span class="badge-text">PROGRAMME FIDÉLITÉ</span></div>
+                <h1 id="loyalty-title" class="section-title" style="font-size: clamp(2rem, 5vw, 3rem);"><span class="title-line" data-text="COMBAT">COMBAT</span><span class="title-line title-accent" data-text="CLUB">CLUB</span></h1>
+                <p style="color: var(--ufc-white-muted); max-width: 600px; margin: var(--space-lg) auto 0;">Plus vous combattez, plus vous gagnez. 4 paliers, récompenses exclusives, parrainage.</p>
+            </div>
+            <div class="loyalty-stats" id="loyaltyStats" style="display: none;">
+                <div class="stat-card"><span class="stat-number" id="statPoints">0</span><span class="stat-label">Points actuels</span></div>
+                <div class="stat-card"><span class="stat-number" id="statTier">Bronze</span><span class="stat-label">Palier actuel</span></div>
+                <div class="stat-card"><span class="stat-number" id="statReferrals">0</span><span class="stat-label">Filleuls</span></div>
+                <div class="stat-card"><span class="stat-number" id="statSavings">0 MAD</span><span class="stat-label">Économisés</span></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="loyalty-page" role="main">
+        <div class="container">
+            <!-- Tiers -->
+            <section aria-labelledby="tiers-title" style="margin-bottom: var(--space-3xl);">
+                <header class="section-header" style="text-align: center; margin-bottom: var(--space-2xl);">
+                    <h2 id="tiers-title" class="section-title">LES 4 PALIERS</h2>
+                    <p class="section-subtitle">Grimpez les échelons, débloquez des avantages permanents</p>
+                </header>
+                <div class="tier-grid">
+                    <!-- Bronze -->
+                    <article class="tier-card tier-bronze" data-tier="bronze">
+                        <span class="tier-badge">BRONZE</span>
+                        <div class="tier-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                        <h3 class="tier-name">BRONZE</h3>
+                        <div class="tier-threshold">Dès <strong>0</strong> points</div>
+                        <ul class="tier-benefits">
+                            <li>1 MAD dépensé = 1 point</li>
+                            <li>Échange points : 100 pts = 10 MAD</li>
+                            <li>Accès ventes privées (48h avant public)</li>
+                            <li>Newsletter VIP (nouveautés, conseils)</li>
+                            <li class="exclusive">Cadeau bienvenue : bandages offerts 1ère commande</li>
+                        </ul>
+                    </article>
+                    <!-- Silver -->
+                    <article class="tier-card tier-silver" data-tier="silver">
+                        <span class="tier-badge">ARGENT</span>
+                        <div class="tier-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                        <h3 class="tier-name">ARGENT</h3>
+                        <div class="tier-threshold">Dès <strong>5 000</strong> points</div>
+                        <ul class="tier-benefits">
+                            <li>Tous avantages Bronze</li>
+                            <li>Réduction permanente <strong>5%</strong> sur tout le site</li>
+                            <li>Livraison standard GRATUITE (sans minimum)</li>
+                            <li>Accès pré-commandes exclusives</li>
+                            <li class="exclusive">Cadeau palier : protège-dents gel offert</li>
+                        </ul>
+                    </article>
+                    <!-- Gold -->
+                    <article class="tier-card tier-gold current" data-tier="gold">
+                        <span class="tier-badge">OR</span>
+                        <div class="tier-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                        <h3 class="tier-name">OR</h3>
+                        <div class="tier-threshold">Dès <strong>15 000</strong> points</div>
+                        <ul class="tier-benefits">
+                            <li>Tous avantages Argent</li>
+                            <li>Réduction permanente <strong>10%</strong> sur tout le site</li>
+                            <li>Livraison EXPRESS gratuite (sans minimum)</li>
+                            <li>Service client prioritaire (réponse <1h)</li>
+                            <li>Retours gratuits illimités (30 jours)</li>
+                            <li class="exclusive">Cadeau palier : rashguard premium offert</li>
+                        </ul>
+                    </article>
+                    <!-- Diamond -->
+                    <article class="tier-card tier-diamond" data-tier="diamond">
+                        <span class="tier-badge">DIAMANT</span>
+                        <div class="tier-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg></div>
+                        <h3 class="tier-name">DIAMANT</h3>
+                        <div class="tier-threshold">Dès <strong>50 000</strong> points</div>
+                        <ul class="tier-benefits">
+                            <li>Tous avantages Or</li>
+                            <li>Réduction permanente <strong>15%</strong> sur tout le site</li>
+                            <li>Livraison GRATUITE ILLIMITÉE (express + standard)</li>
+                            <li>Accès collection privée (éditions limitées)</li>
+                            <li>Personal Shopper dédié (WhatsApp direct)</li>
+                            <li>Invitations événements VIP (stages, combats)</li>
+                            <li class="exclusive">Cadeau palier : gants signé champion + kimono</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- How it works -->
+            <section class="how-it-works" aria-labelledby="how-title">
+                <h2 id="how-title" class="section-title" style="text-align: center;">COMMENT ÇA MARCHE</h2>
+                <div class="steps-grid">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Inscrivez-vous</h3>
+                        <p>Créez votre compte gratuit en 30s. Points activés dès 1er achat.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Combattez & Achetez</h3>
+                        <p>1 MAD = 1 point. Bonus : avis (+50 pts), anniversaire (+200 pts), parrainage (+200 pts).</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Grimpez les paliers</h3>
+                        <p>Bronze → Argent (5k) → Or (15k) → Diamant (50k). Avantages permanents débloqués à vie.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Échangez & Profitez</h3>
+                        <p>100 pts = 10 MAD réduction. Utilisables sur toute commande. Cumulable promos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Referral -->
+            <section class="referral-section" aria-labelledby="referral-title">
+                <header class="referral-header">
+                    <h2 id="referral-title" class="section-title">PARRAINAGE</h2>
+                    <div class="referral-code-box">
+                        <input type="text" id="referralCode" readonly placeholder="Votre code" aria-label="Votre code parrainage">
+                        <button class="btn btn-secondary" id="copyReferralBtn"><span>COPIER</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                    </div>
+                </header>
+                <p style="color: var(--ufc-gray); margin-bottom: var(--space-xl);">Partagez votre lien unique. Votre filleul reçoit <strong>50 MAD</strong> sur sa 1ère commande (min 300 MAD). Vous recevez <strong>200 points</strong> (20 MAD) dès sa livraison confirmée.</p>
+                <div class="referral-stats">
+                    <div class="referral-stat"><div class="stat-value" id="refCount">0</div><div class="stat-label">Filleuls</div></div>
+                    <div class="referral-stat"><div class="stat-value" id="refPoints">0</div><div class="stat-label">Points gagnés</div></div>
+                    <div class="referral-stat"><div class="stat-value" id="refConversion">0%</div><div class="stat-label">Taux conversion</div></div>
+                </div>
+                <div class="referral-share">
+                    <button class="btn btn-primary" id="shareWhatsApp"><span>PARTAGER WHATSAPP</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.78 11.78 0 0 0 12 2C6.48 2 2 6.48 2 12c0 1.74.43 3.36 1.18 4.81L2 22l5.41-1.42A11.78 11.78 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zM12 18c-1.1 0-2-.42-2.7-1.13l-2.3.7.76-2.41A9.76 9.76 0 0 1 4 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8z"/></svg></button>
+                    <button class="btn btn-secondary" id="shareFacebook"><span>PARTAGER FACEBOOK</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></button>
+                    <button class="btn btn-outline" id="copyLink"><span>COPIER LIEN</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="faq-section" aria-labelledby="faq-title">
+                <header class="section-header" style="text-align: center;">
+                    <h2 id="faq-title" class="section-title">QUESTIONS FRÉQUENTES</h2>
+                </header>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><h3>Les points expirent-ils ?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <div class="faq-answer"><p>Non, vos points <strong>n'expirent jamais</strong> tant que votre compte est actif. Pas d'activité pendant 2 ans = compte inactif (notification envoyée avant).</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><h3>Puis-je combiner points + code promo ?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <div class="faq-answer"><p>OUI, <strong>cumulable</strong> avec toutes les promotions (sauf cas exceptionnel précisé). Exemple : promo -20% + vos 500 pts (50 MAD) = double économie.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><h3>Comment utiliser mes points ?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <div class="faq-answer"><p>Au moment du paiement, case "Utiliser mes points". Curseur pour choisir montant (min 100 pts = 10 MAD, max = total panier). Points déduits instantanément.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><h3>Le parrainage fonctionne-t-il pour les invités ?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <div class="faq-answer"><p>OUI. Votre filleul peut commander en invité. Il entre votre code parrainage au moment du paiement. Vous recevez les 200 pts dès sa livraison (pas besoin qu'il crée un compte).</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><h3>Perte de palier possible ?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <div class="faq-answer"><p>NON. Une fois un palier atteint (Argent, Or, Diamant), il est <strong>acquis à vie</strong>. Vos avantages restent même si vous utilisez vos points et descendez sous le seuil.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false"><h3>Points sur commande annulée / retournée ?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <div class="faq-answer"><p>Annulation avant expédition : points non crédités. Retour produit : points déduits du remboursement (proportionnel au montant retourné). Échange taille : points conservés.</p></div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="cta-section" aria-labelledby="cta-title">
+                <h2 id="cta-title" class="section-title">PRÊT À REJOINDRE LE CLUB ?</h2>
+                <p>C'est gratuit, immédiat, et vos premiers points vous attendent dès votre prochaine commande.</p>
+                <a href="account.html" class="btn btn-primary btn-large"><span>CRÉER MON COMPTE / ME CONNECTER</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-main"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon">⚔</span><span class="logo-text"><span class="logo-main">COMBAT</span><span class="logo-sub">ARENA</span></span><span class="logo-tagline">MAROC</span></a><p class="brand-desc">Équipements de combat premium pour les guerriers du Maroc. Qualité, honneur, victoire.</p><div class="social-links"><a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 8.5a4.5 4.5 0 1 1 3 4.18v3.66M18.5 10c0 2.8-2.2 5-5 5"/><path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 6.34l1.41 1.41M19.07 19.07l1.41 1.41"/></svg></a><a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9"/></svg></a></div></div><nav class="footer-nav" aria-label="Liens rapides"><h4>LIENS RAPIDES</h4><ul><li><a href="products.html">Tous les produits</a></li><li><a href="offers.html">Promotions</a></li><li><a href="products.html?cat=new">Nouveautés</a></li><li><a href="products.html?cat=bestsellers">Best-sellers</a></li></ul></nav><nav class="footer-nav" aria-label="Disciplines"><h4>DISCIPLINES</h4><ul><li><a href="products.html?cat=mma">MMA / Grappling</a></li><li><a href="products.html?cat=boxing">Boxe Anglaise</a></li><li><a href="products.html?cat=muaythai">Muay Thai</a></li><li><a href="products.html?cat=jiujitsu">Jiu-Jitsu Brésilien</a></li><li><a href="products.html?cat=kickboxing">Kickboxing</a></li></ul></nav><nav class="footer-nav" aria-label="Service client"><h4>SERVICE CLIENT</h4><ul><li><a href="contact.html">Contactez-nous</a></li><li><a href="shipping.html">Livraison & Retours</a></li><li><a href="faq.html">FAQ</a></li><li><a href="tracking.html">Suivre ma commande</a></li><li><a href="size-guide.html">Guide des tailles</a></li></ul></nav><div class="footer-contact"><h4>CONTACT</h4><address><p><strong>Combat Arena Maroc</strong></p><p>📍 Hay Riad, Agdal, Rabat</p><p>📞 <a href="tel:+212522000000">+212 5 22 00 00 00</a></p><p>📧 <a href="mailto:chiboub099@gmail.com">chiboub099@gmail.com</a></p><p>🕐 Lun-Sam: 9h-19h | Dim: Fermé</p></address></div></div></div></div><div class="footer-bottom"><div class="container"><div class="footer-bottom-content"><p class="copyright">© 2025 Combat Arena Maroc. Tous droits réservés.</p><div class="footer-legal"><a href="terms.html">CGV</a><a href="privacy.html">Confidentialité</a><a href="legal.html">Mentions légales</a></div><div class="payment-methods" aria-label="Moyens de paiement acceptés"><span class="payment-label">Paiements :</span><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23e83e3e' font-family='system-ui' font-weight='bold' font-size='14'>CMI</text></svg>" alt="CMI" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%231a1f71' font-family='system-ui' font-weight='bold' font-size='12'>VISA</text></svg>" alt="Visa" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23eb001b' font-family='system-ui' font-weight='bold' font-size='12'>Mastercard</text></svg>" alt="Mastercard" class="payment-icon"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 38'><rect width='60' height='38' rx='6' fill='%231a1a1a'/><text x='30' y='24' text-anchor='middle' fill='%23009cde' font-family='system-ui' font-weight='bold' font-size='11'>PAYPAL</text></svg>" alt="PayPal" class="payment-icon"><span class="payment-cod">💵 Espèces à la livraison</span></div></div></div></div></footer>
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg></button>
+    <script src="script.js"></script>
+    <script src="account.js"></script>
+    <script>
+    (function() {
+        'use strict';
+
+        // Mock loyalty data (in production: from account.js / API)
+        const mockLoyalty = {
+            points: 12450,
+            tier: 'gold',
+            tierLabel: 'OR',
+            referrals: 3,
+            referralCode: 'COMBAT-7K9M2',
+            referralPointsEarned: 600,
+            totalSavings: 1245,
+            referralConversion: 60
+        };
+
+        function updateLoyaltyDisplay() {
+            const statPoints = document.getElementById('statPoints');
+            const statTier = document.getElementById('statTier');
+            const statReferrals = document.getElementById('statReferrals');
+            const statSavings = document.getElementById('statSavings');
+            const loyaltyStats = document.getElementById('loyaltyStats');
+
+            if (statPoints) statPoints.textContent = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-MA' : 'fr-MA').format(mockLoyalty.points);
+            if (statTier) statTier.textContent = mockLoyalty.tierLabel;
+            if (statReferrals) statReferrals.textContent = mockLoyalty.referrals;
+            if (statSavings) statSavings.textContent = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-MA' : 'fr-MA').format(mockLoyalty.totalSavings) + ' MAD';
+            if (loyaltyStats) loyaltyStats.style.display = 'grid';
+
+            // Referral section
+            const referralCode = document.getElementById('referralCode');
+            const refCount = document.getElementById('refCount');
+            const refPoints = document.getElementById('refPoints');
+            const refConversion = document.getElementById('refConversion');
+
+            if (referralCode) referralCode.value = mockLoyalty.referralCode;
+            if (refCount) refCount.textContent = mockLoyalty.referrals;
+            if (refPoints) refPoints.textContent = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-MA' : 'fr-MA').format(mockLoyalty.referralPointsEarned);
+            if (refConversion) refConversion.textContent = mockLoyalty.referralConversion + '%';
+
+            // Highlight current tier
+            document.querySelectorAll('.tier-card').forEach(card => {
+                card.classList.toggle('current', card.dataset.tier === mockLoyalty.tier);
+            });
+        }
+
+        // Referral sharing
+        function setupReferralSharing() {
+            const referralLink = `${window.location.origin}/?ref=${mockLoyalty.referralCode}`;
+
+            document.getElementById('copyReferralBtn')?.addEventListener('click', () => {
+                navigator.clipboard.writeText(mockLoyalty.referralCode).then(() => {
+                    window.CombatArena?.showToast?.('Code copié !', 'success');
+                });
+            });
+
+            document.getElementById('copyLink')?.addEventListener('click', () => {
+                navigator.clipboard.writeText(referralLink).then(() => {
+                    window.CombatArena?.showToast?.('Lien de parrainage copié !', 'success');
+                });
+            });
+
+            document.getElementById('shareWhatsApp')?.addEventListener('click', () => {
+                const text = `Rejoins-moi sur Combat Arena Maroc ! 🥊\n\nUtilise mon code ${mockLoyalty.referralCode} pour 50 MAD offerts sur ta 1ère commande (min 300 MAD).\n\n${referralLink}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            });
+
+            document.getElementById('shareFacebook')?.addEventListener('click', () => {
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(referralLink)}&quote=${encodeURIComponent('Rejoins le Combat Club ! 50 MAD offerts avec mon code ' + mockLoyalty.referralCode)}`, '_blank', 'width=600,height=400');
+            });
+        }
+
+        // FAQ accordion
+        function setupFAQ() {
+            document.querySelectorAll('.faq-question').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const item = this.closest('.faq-item');
+                    const isOpen = item.classList.toggle('open');
+                    this.setAttribute('aria-expanded', isOpen);
+                });
+            });
+        }
+
+        // Language change
+        const originalSetLang = window.setLangAttribute;
+        if (originalSetLang) {
+            window.setLangAttribute = function(lang) {
+                originalSetLang(lang);
+                updateLoyaltyDisplay();
+            };
+        }
+
+        function init() {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+                return;
+            }
+            updateLoyaltyDisplay();
+            setupReferralSharing();
+            setupFAQ();
+            console.log('Combat Arena Loyalty Page initialized');
+        }
+
+        init();
+    })();
+    </script>
+</body>
+</html>

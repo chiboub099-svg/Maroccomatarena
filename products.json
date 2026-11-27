@@ -1,0 +1,1157 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Gants MMA Pro Fight",
+      "nameFr": "Gants MMA Pro Fight",
+      "discipline": "mma",
+      "brand": "Venum",
+      "price": 899,
+      "originalPrice": 1199,
+      "rating": 4.8,
+      "reviews": 124,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://placeholder.com/800x800/e83e3e/ffffff?text=Product+Image",
+      "images": [
+        "https://placeholder.com/800x800/e83e3e/ffffff?text=Product+Image",
+        "https://placeholder.com/800x800/e83e3e/ffffff?text=Product+Image+2",
+        "https://placeholder.com/800x800/e83e3e/ffffff?text=Product+Image+3"
+      ],
+      "description": "Gants MMA professionnels pour compétition et entraînement intensif. Cuir premium, mousse haute densité.",
+      "shortDescription": "Gants MMA pro fight - Cuir premium, protection maximale pour l'octogone.",
+      "colors": ["Noir", "Noir/Or", "Rouge"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": ["4oz", "6oz", "7oz"],
+      "stockDetail": {
+        "S": 10, "M": 15, "L": 8, "XL": 5,
+        "Noir": 12, "Noir/Or": 8, "Rouge": 5,
+        "4oz": 10, "6oz": 15, "7oz": 20
+      },
+      "specifications": {
+        "SKU": "CA-MMA-001",
+        "BRAND": "Venum",
+        "WEIGHT": "0.3 kg",
+        "MATERIALS": "Cuir vachette premium, Mousse EVA haute densité, Nylon renforcé",
+        "CARE": "Essuyer chiffon humide, séchage air libre, ne pas mettre en machine",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Short MMA Fight Short",
+      "nameFr": "Short MMA Fight Short",
+      "discipline": "mma",
+      "brand": "Venum",
+      "price": 349,
+      "originalPrice": 449,
+      "rating": 4.7,
+      "reviews": 145,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop&crop=entropy"
+      ],
+      "description": "Short de combat MMA ultra-résistant, coutures renforcées, fentes latérales pour mobilité maximale.",
+      "shortDescription": "Short MMA fight - Coutures renforcées, fentes latérales, mobilité totale.",
+      "colors": ["Noir", "Noir/Blanc", "Noir/Or"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 12, "M": 20, "L": 15, "XL": 8, "XXL": 5,
+        "Noir": 18, "Noir/Blanc": 12, "Noir/Or": 10
+      },
+      "specifications": {
+        "SKU": "CA-MMA-002",
+        "BRAND": "Venum",
+        "WEIGHT": "0.15 kg",
+        "MATERIALS": "Polyester extensible 4-way stretch, Coutures triples, Velcro taille",
+        "CARE": "Lavage 30°C, séchage air libre, pas de sèche-linge",
+        "ORIGIN": "Chine",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Rashguard MMA Compression",
+      "nameFr": "Rashguard MMA Compression",
+      "discipline": "mma",
+      "brand": "Hayabusa",
+      "price": 449,
+      "originalPrice": null,
+      "rating": 4.9,
+      "reviews": 89,
+      "badge": "new",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop&crop=entropy"
+      ],
+      "description": "Rashguard compression technologie avancée, anti-bactérien, régulation thermique.",
+      "shortDescription": "Rashguard Hayabusa - Compression avancée, anti-bactérien, thermorégulation.",
+      "colors": ["Noir", "Noir/Or", "Bleu/Blanc"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 8, "M": 12, "L": 10, "XL": 6,
+        "Noir": 10, "Noir/Or": 8, "Bleu/Blanc": 6
+      },
+      "specifications": {
+        "SKU": "CA-MMA-003",
+        "BRAND": "Hayabusa",
+        "WEIGHT": "0.2 kg",
+        "MATERIALS": "Polyester/Spandex compression, Traitement anti-bactérien, Coutures plates",
+        "CARE": "Lavage 30°C, séchage air libre",
+        "ORIGIN": "Chine",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Protège-tibias MMA Gel",
+      "nameFr": "Protège-tibias MMA Gel",
+      "discipline": "mma",
+      "brand": "Fairtex",
+      "price": 599,
+      "originalPrice": 749,
+      "rating": 4.6,
+      "reviews": 67,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop"
+      ],
+      "description": "Protection tibiale gel absorbant les chocs, maintien parfait, légèreté extrême.",
+      "shortDescription": "Protège-tibias Fairtex - Gel absorbant chocs, maintien parfait, ultra-léger.",
+      "colors": ["Noir", "Noir/Or"],
+      "sizes": ["S", "M", "L"],
+      "weights": [],
+      "stockDetail": {
+        "S": 5, "M": 10, "L": 8,
+        "Noir": 12, "Noir/Or": 11
+      },
+      "specifications": {
+        "SKU": "CA-MMA-004",
+        "BRAND": "Fairtex",
+        "WEIGHT": "0.4 kg (paire)",
+        "MATERIALS": "Cuir synthétique premium, Gel absorbant, Mousse EVA, Nylon",
+        "CARE": "Essuyer chiffon humide, séchage air libre",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Gants Boxe 16oz Competition",
+      "nameFr": "Gants Boxe 16oz Competition",
+      "discipline": "boxing",
+      "brand": "Cleto Reyes",
+      "price": 799,
+      "originalPrice": 999,
+      "rating": 4.7,
+      "reviews": 156,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://placeholder.com/800x800/1a1a1f/ffffff?text=Product+Image",
+      "images": [
+        "https://placeholder.com/800x800/1a1a1f/ffffff?text=Product+Image",
+        "https://placeholder.com/800x800/1a1a1f/ffffff?text=Product+Image+2"
+      ],
+      "description": "Gants boxe compétition 16oz, cuir Cleto Reyes authentique, mousse horsehair traditionnelle.",
+      "shortDescription": "Gants boxe Cleto Reyes 16oz - Cuir authentique, mousse horsehair traditionnelle.",
+      "colors": ["Noir", "Rouge", "Noir/Or"],
+      "sizes": [],
+      "weights": ["10oz", "12oz", "14oz", "16oz"],
+      "stockDetail": {
+        "Noir": 8, "Rouge": 6, "Noir/Or": 5,
+        "10oz": 10, "12oz": 15, "14oz": 8, "16oz": 12
+      },
+      "specifications": {
+        "SKU": "CA-BOX-005",
+        "BRAND": "Cleto Reyes",
+        "WEIGHT": "0.45 kg (paire 16oz)",
+        "MATERIALS": "Cuir vachette authentique Cleto Reyes, Rembourrage horsehair, Doublure nylon",
+        "CARE": "Essuyer, aérer après usage, baume cuir mensuel recommandé",
+        "ORIGIN": "Mexique",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Gants Boxe 12oz Sparring",
+      "nameFr": "Gants Boxe 12oz Sparring",
+      "discipline": "boxing",
+      "brand": "Winning",
+      "price": 1899,
+      "originalPrice": null,
+      "rating": 4.9,
+      "reviews": 203,
+      "badge": "bestseller",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=800&fit=crop"
+      ],
+      "description": "Gants sparring japonais Winning, protection maximale, durabilité légendaire.",
+      "shortDescription": "Gants Winning 12oz - Protection maximale, durabilité légendaire, favori des pros.",
+      "colors": ["Noir", "Blanc", "Bleu"],
+      "sizes": [],
+      "weights": ["8oz", "10oz", "12oz", "14oz", "16oz"],
+      "stockDetail": {
+        "Noir": 5, "Blanc": 3, "Bleu": 4,
+        "8oz": 4, "10oz": 6, "12oz": 8, "14oz": 5, "16oz": 3
+      },
+      "specifications": {
+        "SKU": "CA-BOX-006",
+        "BRAND": "Winning",
+        "WEIGHT": "0.35 kg (paire 12oz)",
+        "MATERIALS": "Cuir japonais premium, Mousse multi-densité IMF, Doublure respirante",
+        "CARE": "Essuyer, aérer, ne pas exposer au soleil direct",
+        "ORIGIN": "Japon",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Bandages Boxe 4.5m Lot de 2",
+      "nameFr": "Bandages Boxe 4.5m Lot de 2",
+      "discipline": "boxing",
+      "brand": "RDX Sports",
+      "price": 149,
+      "originalPrice": 199,
+      "rating": 4.8,
+      "reviews": 312,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop"
+      ],
+      "description": "Bandages élastiques 4.5m, pouce renforcé, velcro large, lot de 2 couleurs.",
+      "shortDescription": "Bandages RDX 4.5m x2 - Pouce renforcé, velcro large, élastique premium.",
+      "colors": ["Noir/Rouge", "Noir/Blanc", "Bleu/Blanc"],
+      "sizes": ["Taille unique"],
+      "weights": [],
+      "stockDetail": {
+        "Noir/Rouge": 50, "Noir/Blanc": 45, "Bleu/Blanc": 40,
+        "Taille unique": 135
+      },
+      "specifications": {
+        "SKU": "CA-BOX-007",
+        "BRAND": "RDX Sports",
+        "WEIGHT": "0.1 kg (lot de 2)",
+        "MATERIALS": "Coton élastique premium, Velcro large 5cm, Boucle pouce renforcée",
+        "CARE": "Lavage machine 30°C, séchage air libre",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Casque Boxe Pro Full Face",
+      "nameFr": "Casque Boxe Pro Full Face",
+      "discipline": "boxing",
+      "brand": "Venum",
+      "price": 599,
+      "originalPrice": 749,
+      "rating": 4.5,
+      "reviews": 78,
+      "badge": "sale",
+      "stock": "lowstock",
+      "image": "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=800&fit=crop"
+      ],
+      "description": "Casque intégral protection max, mousse multi-couches, vision périphérique préservée.",
+      "shortDescription": "Casque Venum Full Face - Protection intégrale, mousse multi-couches, vision large.",
+      "colors": ["Noir", "Noir/Or"],
+      "sizes": ["S", "M", "L"],
+      "weights": [],
+      "stockDetail": {
+        "S": 2, "M": 4, "L": 3,
+        "Noir": 5, "Noir/Or": 4
+      },
+      "specifications": {
+        "SKU": "CA-BOX-008",
+        "BRAND": "Venum",
+        "WEIGHT": "0.6 kg",
+        "MATERIALS": "Cuir PU premium, Mousse multi-couches haute densité, Mesh respirant",
+        "CARE": "Essuyer intérieur/extérieur, aérer, ne pas laver en machine",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Protège-dents Gel Fit",
+      "nameFr": "Protège-dents Gel Fit",
+      "discipline": "boxing",
+      "brand": "RDX Sports",
+      "price": 199,
+      "originalPrice": null,
+      "rating": 4.5,
+      "reviews": 78,
+      "badge": "new",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop"
+      ],
+      "description": "Protège-dents thermoformable gel, double couche, respirabilité optimale.",
+      "shortDescription": "Protège-dents RDX Gel Fit - Thermoformable, double couche gel, respiration facile.",
+      "colors": ["Transparent", "Noir", "Rouge"],
+      "sizes": ["Taille unique (adulte)", "Taille junior"],
+      "weights": [],
+      "stockDetail": {
+        "Transparent": 25, "Noir": 20, "Rouge": 15,
+        "Taille unique (adulte)": 40, "Taille junior": 20
+      },
+      "specifications": {
+        "SKU": "CA-BOX-009",
+        "BRAND": "RDX Sports",
+        "WEIGHT": "0.02 kg",
+        "MATERIALS": "Gel thermoformable double couche, Cadre polycarbonate, Boîte rangement incluse",
+        "CARE": "Rincer eau froide après usage, stocker dans boîte fournie",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "6 mois défaut fabrication"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Gants Muay Thai 12oz",
+      "nameFr": "Gants Muay Thai 12oz",
+      "discipline": "muaythai",
+      "brand": "Fairtex",
+      "price": 849,
+      "originalPrice": null,
+      "rating": 4.9,
+      "reviews": 189,
+      "badge": "bestseller",
+      "stock": "instock",
+      "image": "https://placeholder.com/800x800/009cde/ffffff?text=Product+Image",
+      "images": [
+        "https://placeholder.com/800x800/009cde/ffffff?text=Product+Image",
+        "https://placeholder.com/800x800/009cde/ffffff?text=Product+Image+2"
+      ],
+      "description": "Gants Muay Thai Fairtex cuir premium, paume ouverte pour clinch, pouce attaché.",
+      "shortDescription": "Gants Fairtex Muay Thai 12oz - Cuir premium, paume ouverte clinch, pouce attaché.",
+      "colors": ["Noir", "Bleu", "Rouge", "Noir/Or"],
+      "sizes": [],
+      "weights": ["8oz", "10oz", "12oz", "14oz", "16oz"],
+      "stockDetail": {
+        "Noir": 10, "Bleu": 8, "Rouge": 6, "Noir/Or": 7,
+        "8oz": 8, "10oz": 12, "12oz": 15, "14oz": 10, "16oz": 8
+      },
+      "specifications": {
+        "SKU": "CA-MUAY-010",
+        "BRAND": "Fairtex",
+        "WEIGHT": "0.38 kg (paire 12oz)",
+        "MATERIALS": "Cuir vachette premium, Mousse IMF Tech, Paume ouverte, Pouce attaché",
+        "CARE": "Essuyer, aérer, huile cuir occasionnelle",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Protège-tibias Muay Thai Elite",
+      "nameFr": "Protège-tibias Muay Thai Elite",
+      "discipline": "muaythai",
+      "brand": "Top King",
+      "price": 649,
+      "originalPrice": null,
+      "rating": 4.9,
+      "reviews": 89,
+      "badge": "bestseller",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop"
+      ],
+      "description": "Protège-tibias Top King, protection intégrale tibia-pied, sangles velcro sécurisées.",
+      "shortDescription": "Protège-tibias Top King Elite - Protection intégrale tibia-pied, 3 sangles velcro.",
+      "colors": ["Noir", "Noir/Or", "Rouge/Noir"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 8, "M": 12, "L": 10, "XL": 5,
+        "Noir": 12, "Noir/Or": 10, "Rouge/Noir": 8
+      },
+      "specifications": {
+        "SKU": "CA-MUAY-011",
+        "BRAND": "Top King",
+        "WEIGHT": "0.7 kg (paire)",
+        "MATERIALS": "Cuir vachette premium, Mousse haute densité 3 couches, 3 sangles velcro, Cheville élastique",
+        "CARE": "Essuyer, aérer, séchage air libre",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Short Muay Thai Traditional",
+      "nameFr": "Short Muay Thai Traditional",
+      "discipline": "muaythai",
+      "brand": "Twins Special",
+      "price": 399,
+      "originalPrice": 499,
+      "rating": 4.8,
+      "reviews": 134,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop&crop=entropy"
+      ],
+      "description": "Short Muay Thai Twins coupe traditionnelle, satin premium, ceinture élastique large.",
+      "shortDescription": "Short Twins Traditional - Coupe thaï authentique, satin premium, ceinture large.",
+      "colors": ["Noir", "Bleu", "Rouge", "Noir/Or", "Blanc"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 10, "M": 15, "L": 12, "XL": 8,
+        "Noir": 12, "Bleu": 10, "Rouge": 8, "Noir/Or": 9, "Blanc": 6
+      },
+      "specifications": {
+        "SKU": "CA-MUAY-012",
+        "BRAND": "Twins Special",
+        "WEIGHT": "0.12 kg",
+        "MATERIALS": "Satin polyester premium, Ceinture élastique 6cm, Fentes latérales 15cm",
+        "CARE": "Lavage 30°C, séchage air libre, repassage doux si nécessaire",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Pads Muay Thai Focus Mitts",
+      "nameFr": "Pads Muay Thai Focus Mitts",
+      "discipline": "muaythai",
+      "brand": "Fairtex",
+      "price": 799,
+      "originalPrice": null,
+      "rating": 4.7,
+      "reviews": 92,
+      "badge": "new",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop"
+      ],
+      "description": "Pattes d'ours Fairtex courbées, mousse haute absorption, prise en main ergonomique.",
+      "shortDescription": "Pads Fairtex Focus Mitts - Courbure anatomique, absorption max, grip ergonomique.",
+      "colors": ["Noir", "Noir/Or", "Rouge/Noir"],
+      "sizes": ["Taille unique"],
+      "weights": [],
+      "stockDetail": {
+        "Noir": 8, "Noir/Or": 6, "Rouge/Noir": 5,
+        "Taille unique": 19
+      },
+      "specifications": {
+        "SKU": "CA-MUAY-013",
+        "BRAND": "Fairtex",
+        "WEIGHT": "0.8 kg (paire)",
+        "MATERIALS": "Cuir vachette, Mousse multi-densité courbée, Poignée ergonomique, Sangle poignet",
+        "CARE": "Essuyer surface, aérer, ne pas exposer au soleil",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Corde à Sauter Vitesse",
+      "nameFr": "Corde à Sauter Vitesse",
+      "discipline": "muaythai",
+      "brand": "RDX Sports",
+      "price": 149,
+      "originalPrice": 199,
+      "rating": 4.6,
+      "reviews": 245,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop"
+      ],
+      "description": "Corde à sauter roulements à billes, câble acier gainé, poignées aluminium.",
+      "shortDescription": "Corde RDX Vitesse - Roulements billes, câble acier gainé, poignées alu, longueur ajustable.",
+      "colors": ["Noir", "Rouge", "Bleu"],
+      "sizes": ["Taille unique (3m ajustable)"],
+      "weights": [],
+      "stockDetail": {
+        "Noir": 30, "Rouge": 25, "Bleu": 20,
+        "Taille unique (3m ajustable)": 75
+      },
+      "specifications": {
+        "SKU": "CA-MUAY-014",
+        "BRAND": "RDX Sports",
+        "WEIGHT": "0.15 kg",
+        "MATERIALS": "Câble acier gainé PVC, Roulements à billes inox, Poignées aluminium 15cm, Longueur 3m ajustable",
+        "CARE": "Essuyer poignées, vérifier câble régulièrement",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Kimono JJB Compétition",
+      "nameFr": "Kimono JJB Compétition",
+      "discipline": "jiujitsu",
+      "brand": "Hayabusa",
+      "price": 1299,
+      "originalPrice": null,
+      "rating": 4.9,
+      "reviews": 67,
+      "badge": "new",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop&crop=entropy"
+      ],
+      "description": "Kimono JJB IBJJF légal, ripstop ultra-léger, renforts genoux, poche ceinture.",
+      "shortDescription": "Kimono Hayabusa Comp - IBJJF légal, ripstop ultra-léger, renforts genoux, poche ceinture.",
+      "colors": ["Blanc", "Bleu", "Noir"],
+      "sizes": ["A0", "A1", "A2", "A3", "A4"],
+      "weights": [],
+      "stockDetail": {
+        "A0": 3, "A1": 8, "A2": 10, "A3": 6, "A4": 3,
+        "Blanc": 12, "Bleu": 10, "Noir": 8
+      },
+      "specifications": {
+        "SKU": "CA-JJB-015",
+        "BRAND": "Hayabusa",
+        "WEIGHT": "1.2 kg (taille A2)",
+        "MATERIALS": "Ripstop polyester 350gsm, Coton perlé 450gsm (col/manches), Renforts genoux EVA, Triple coutures",
+        "CARE": "Lavage 30°C, séchage air libre, PAS de sèche-linge, repassage doux",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Kimono JJB Entraînement",
+      "nameFr": "Kimono JJB Entraînement",
+      "discipline": "jiujitsu",
+      "brand": "Venum",
+      "price": 799,
+      "originalPrice": 999,
+      "rating": 4.7,
+      "reviews": 156,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop&crop=entropy"
+      ],
+      "description": "Kimono entraînement quotidienne, coton perlé résistant, coutures triples.",
+      "shortDescription": "Kimono Venum Training - Coton perlé résistant, coutures triples, usage quotidien.",
+      "colors": ["Blanc", "Bleu", "Noir"],
+      "sizes": ["A0", "A1", "A2", "A3", "A4", "A5"],
+      "weights": [],
+      "stockDetail": {
+        "A0": 5, "A1": 10, "A2": 15, "A3": 10, "A4": 5, "A5": 3,
+        "Blanc": 18, "Bleu": 15, "Noir": 15
+      },
+      "specifications": {
+        "SKU": "CA-JJB-016",
+        "BRAND": "Venum",
+        "WEIGHT": "1.5 kg (taille A2)",
+        "MATERIALS": "Coton perlé 450gsm (veste), Ripstop 300gsm (pantalon), Renforts genoux, Triple coutures",
+        "CARE": "Lavage 30°C, séchage air libre, PAS de sèche-linge",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Rashguard JJB Long Sleeve",
+      "nameFr": "Rashguard JJB Long Sleeve",
+      "discipline": "jiujitsu",
+      "brand": "Hayabusa",
+      "price": 499,
+      "originalPrice": null,
+      "rating": 4.8,
+      "reviews": 112,
+      "badge": "bestseller",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop"
+      ],
+      "description": "Rashguard manches longues compression, graphiques sublimés, coutures plates.",
+      "shortDescription": "Rashguard Hayabusa Long - Compression, graphiques sublimés, coutures plates anti-irritation.",
+      "colors": ["Noir", "Noir/Or", "Bleu/Blanc"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 8, "M": 12, "L": 10, "XL": 6,
+        "Noir": 10, "Noir/Or": 8, "Bleu/Blanc": 6
+      },
+      "specifications": {
+        "SKU": "CA-JJB-017",
+        "BRAND": "Hayabusa",
+        "WEIGHT": "0.2 kg",
+        "MATERIALS": "Polyester/Spandex compression 4-way, Graphiques sublimés, Coutures plates, Traitement anti-bactérien",
+        "CARE": "Lavage 30°C, séchage air libre",
+        "ORIGIN": "Chine",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 18,
+      "name": "Spats JJB Compression",
+      "nameFr": "Spats JJB Compression",
+      "discipline": "jiujitsu",
+      "brand": "Venum",
+      "price": 349,
+      "originalPrice": 449,
+      "rating": 4.6,
+      "reviews": 89,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop"
+      ],
+      "description": "Leggings compression JJB, taille élastique, renforts genoux, anti-frottement.",
+      "shortDescription": "Spats Venum JJB - Compression, taille élastique, renforts genoux, anti-frottement.",
+      "colors": ["Noir", "Noir/Or", "Noir/Blanc"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 10, "M": 15, "L": 12, "XL": 8,
+        "Noir": 15, "Noir/Or": 10, "Noir/Blanc": 10
+      },
+      "specifications": {
+        "SKU": "CA-JJB-018",
+        "BRAND": "Venum",
+        "WEIGHT": "0.18 kg",
+        "MATERIALS": "Polyester/Spandex compression, Taille élastique large, Renforts genoux, Coutures plates",
+        "CARE": "Lavage 30°C, séchage air libre",
+        "ORIGIN": "Chine",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Ceinture JJB Grade",
+      "nameFr": "Ceinture JJB Grade",
+      "discipline": "jiujitsu",
+      "brand": "Venum",
+      "price": 199,
+      "originalPrice": null,
+      "rating": 4.9,
+      "reviews": 45,
+      "badge": "new",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop"
+      ],
+      "description": "Ceinture JJB tous grades (blanc à noir), coton épais, broderie grade incluse.",
+      "shortDescription": "Ceinture Venum JJB - Tous grades blanc à noir, coton épais, broderie grade incluse.",
+      "colors": ["Blanc", "Bleu", "Violet", "Marron", "Noir"],
+      "sizes": ["A0", "A1", "A2", "A3", "A4"],
+      "weights": [],
+      "stockDetail": {
+        "Blanc": 20, "Bleu": 15, "Violet": 10, "Marron": 8, "Noir": 5,
+        "A0": 8, "A1": 12, "A2": 15, "A3": 10, "A4": 8
+      },
+      "specifications": {
+        "SKU": "CA-JJB-019",
+        "BRAND": "Venum",
+        "WEIGHT": "0.3 kg",
+        "MATERIALS": "Coton épais 8 rangs, Broderie grade incluse, Extrémités renforcées",
+        "CARE": "Lavage main recommandé, séchage air libre",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Gants Kickboxing 10oz",
+      "nameFr": "Gants Kickboxing 10oz",
+      "discipline": "kickboxing",
+      "brand": "Top King",
+      "price": 699,
+      "originalPrice": null,
+      "rating": 4.7,
+      "reviews": 98,
+      "badge": "bestseller",
+      "stock": "instock",
+      "image": "https://placeholder.com/800x800/1a1a1f/ffffff?text=Product+Image",
+      "images": [
+        "https://placeholder.com/800x800/1a1a1f/ffffff?text=Product+Image",
+        "https://placeholder.com/800x800/1a1a1f/ffffff?text=Product+Image+2"
+      ],
+      "description": "Gants kickboxing Top King, mousse IMF tech, ventilation paume, poignet renforcé.",
+      "shortDescription": "Gants Top King KB 10oz - Mousse IMF, ventilation paume, poignet renforcé velcro large.",
+      "colors": ["Noir", "Rouge", "Bleu", "Noir/Or"],
+      "sizes": [],
+      "weights": ["8oz", "10oz", "12oz", "14oz", "16oz"],
+      "stockDetail": {
+        "Noir": 10, "Rouge": 8, "Bleu": 6, "Noir/Or": 7,
+        "8oz": 8, "10oz": 12, "12oz": 15, "14oz": 8, "16oz": 6
+      },
+      "specifications": {
+        "SKU": "CA-KB-020",
+        "BRAND": "Top King",
+        "WEIGHT": "0.35 kg (paire 10oz)",
+        "MATERIALS": "Cuir synthétique premium, Mousse IMF Tech, Ventilation paume mesh, Poignet velcro 8cm",
+        "CARE": "Essuyer, aérer, séchage air libre",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 21,
+      "name": "Protège-pieds Kickboxing",
+      "nameFr": "Protège-pieds Kickboxing",
+      "discipline": "kickboxing",
+      "brand": "Top King",
+      "price": 399,
+      "originalPrice": 499,
+      "rating": 4.5,
+      "reviews": 67,
+      "badge": "sale",
+      "stock": "lowstock",
+      "image": "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop"
+      ],
+      "description": "Protège-pieds kickboxing semelle fine, cheville élastique, cuir synthétique premium.",
+      "shortDescription": "Protège-pieds Top King - Semelle fine, cheville élastique, cuir synthétique premium.",
+      "colors": ["Noir", "Blanc", "Noir/Or"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 3, "M": 5, "L": 4, "XL": 2,
+        "Noir": 6, "Blanc": 4, "Noir/Or": 4
+      },
+      "specifications": {
+        "SKU": "CA-KB-021",
+        "BRAND": "Top King",
+        "WEIGHT": "0.25 kg (paire)",
+        "MATERIALS": "Cuir synthétique premium, Semelle fine EVA, Cheville élastique, Doublure mesh",
+        "CARE": "Essuyer, aérer, séchage air libre",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Short Kickboxing Pro",
+      "nameFr": "Short Kickboxing Pro",
+      "discipline": "kickboxing",
+      "brand": "Fairtex",
+      "price": 449,
+      "originalPrice": null,
+      "rating": 4.8,
+      "reviews": 123,
+      "badge": "new",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop&crop=entropy"
+      ],
+      "description": "Short kickboxing Fairtex fentes latérales larges, ceinture velcro, logo brodé.",
+      "shortDescription": "Short Fairtex KB Pro - Fentes larges, ceinture velcro, logo brodé, satin premium.",
+      "colors": ["Noir", "Bleu", "Rouge", "Noir/Or"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 8, "M": 12, "L": 10, "XL": 6,
+        "Noir": 10, "Bleu": 8, "Rouge": 8, "Noir/Or": 8
+      },
+      "specifications": {
+        "SKU": "CA-KB-022",
+        "BRAND": "Fairtex",
+        "WEIGHT": "0.13 kg",
+        "MATERIALS": "Satin polyester premium, Ceinture velcro 5cm, Fentes latérales 18cm, Logo brodé",
+        "CARE": "Lavage 30°C, séchage air libre",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Sac de Frappe 120cm",
+      "nameFr": "Sac de Frappe 120cm",
+      "discipline": "kickboxing",
+      "brand": "RDX Sports",
+      "price": 1499,
+      "originalPrice": 1899,
+      "rating": 4.6,
+      "reviews": 203,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop"
+      ],
+      "description": "Sac frappe 120cm remplissage inclus, chaînes acier, cuir PU résistant déchirure.",
+      "shortDescription": "Sac RDX 120cm - Remplissage inclus, chaînes acier, PU anti-déchirure, base lestée.",
+      "colors": ["Noir", "Noir/Or", "Rouge/Noir"],
+      "sizes": ["120cm"],
+      "weights": ["~35kg rempli"],
+      "stockDetail": {
+        "Noir": 5, "Noir/Or": 4, "Rouge/Noir": 3,
+        "120cm": 12,
+        "~35kg rempli": 12
+      },
+      "specifications": {
+        "SKU": "CA-KB-023",
+        "BRAND": "RDX Sports",
+        "WEIGHT": "35 kg (rempli), 5 kg (vide)",
+        "MATERIALS": "Cuir PU Maya Hide anti-déchirure, Remplissage textile déchiqueté, Chaînes acier 4 points, Anneau D acier",
+        "CARE": "Essuyer surface, vérifier chaînes mensuellement, retendre si nécessaire",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Protège-tibias Pieds Intégral",
+      "nameFr": "Protège-tibias Pieds Intégral",
+      "discipline": "kickboxing",
+      "brand": "Twins Special",
+      "price": 749,
+      "originalPrice": null,
+      "rating": 4.7,
+      "reviews": 89,
+      "badge": "bestseller",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop"
+      ],
+      "description": "Protection tibias-pieds intégrale Twins, mousse haute densité, 3 sangles velcro.",
+      "shortDescription": "Protège tibias-pieds Twins Intégral - Mousse haute densité, 3 sangles velcro, protection complète.",
+      "colors": ["Noir", "Noir/Or", "Rouge/Noir"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 6, "M": 10, "L": 8, "XL": 4,
+        "Noir": 10, "Noir/Or": 8, "Rouge/Noir": 6
+      },
+      "specifications": {
+        "SKU": "CA-KB-024",
+        "BRAND": "Twins Special",
+        "WEIGHT": "0.8 kg (paire)",
+        "MATERIALS": "Cuir vachette premium, Mousse haute densité 3 couches, 3 sangles velcro, Cheville et empeine élastiques",
+        "CARE": "Essuyer, aérer, séchage air libre",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Gants MMA Sparring 7oz",
+      "nameFr": "Gants MMA Sparring 7oz",
+      "discipline": "mma",
+      "brand": "RDX Sports",
+      "price": 549,
+      "originalPrice": 699,
+      "rating": 4.6,
+      "reviews": 87,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop"
+      ],
+      "description": "Gants MMA sparring légers, paume ouverte, protection articulation métacarpienne.",
+      "shortDescription": "Gants RDX MMA Sparring 7oz - Légers, paume ouverte, protection métacarpes.",
+      "colors": ["Noir", "Noir/Or", "Rouge/Noir"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": ["4oz", "6oz", "7oz"],
+      "stockDetail": {
+        "S": 8, "M": 12, "L": 10, "XL": 5,
+        "Noir": 10, "Noir/Or": 8, "Rouge/Noir": 7,
+        "4oz": 8, "6oz": 12, "7oz": 15
+      },
+      "specifications": {
+        "SKU": "CA-MMA-025",
+        "BRAND": "RDX Sports",
+        "WEIGHT": "0.25 kg (paire 7oz)",
+        "MATERIALS": "Cuir Maya Hide, Mousse IMF injectée, Paume ouverte, Protection métacarpes, Pouce attaché",
+        "CARE": "Essuyer, aérer, séchage air libre",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Cotte Mailles MMA",
+      "nameFr": "Cotte Mailles MMA",
+      "discipline": "mma",
+      "brand": "Venum",
+      "price": 899,
+      "originalPrice": null,
+      "rating": 4.4,
+      "reviews": 34,
+      "badge": "new",
+      "stock": "lowstock",
+      "image": "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=800&h=800&fit=crop"
+      ],
+      "description": "Plastron protection torso MMA, mousse absorbante, sangles ajustables, homologué IMMAF.",
+      "shortDescription": "Plastron Venum MMA - Protection torso, mousse absorbante, sangles ajustables, homologué IMMAF.",
+      "colors": ["Noir", "Noir/Or"],
+      "sizes": ["S", "M", "L", "XL"],
+      "weights": [],
+      "stockDetail": {
+        "S": 2, "M": 4, "L": 3, "XL": 1,
+        "Noir": 6, "Noir/Or": 4
+      },
+      "specifications": {
+        "SKU": "CA-MMA-026",
+        "BRAND": "Venum",
+        "WEIGHT": "1.2 kg",
+        "MATERIALS": "Cuir PU, Mousse absorbante multi-couches, Sangles nylon ajustables, Bouclerie métal",
+        "CARE": "Essuyer, aérer, vérifier sangles",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 27,
+      "name": "Gants Boxe 10oz Sac",
+      "nameFr": "Gants Boxe 10oz Sac",
+      "discipline": "boxing",
+      "brand": "RDX Sports",
+      "price": 449,
+      "originalPrice": 599,
+      "rating": 4.5,
+      "reviews": 178,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=800&fit=crop"
+      ],
+      "description": "Gants sac de frappe 10oz, mousse injectée, ventilation, poignet large velcro.",
+      "shortDescription": "Gants RDX Sac 10oz - Mousse injectée, ventilation paume, poignet velcro large 8cm.",
+      "colors": ["Noir", "Rouge", "Bleu", "Noir/Or"],
+      "sizes": [],
+      "weights": ["8oz", "10oz", "12oz"],
+      "stockDetail": {
+        "Noir": 12, "Rouge": 10, "Bleu": 8, "Noir/Or": 8,
+        "8oz": 10, "10oz": 15, "12oz": 12
+      },
+      "specifications": {
+        "SKU": "CA-BOX-027",
+        "BRAND": "RDX Sports",
+        "WEIGHT": "0.3 kg (paire 10oz)",
+        "MATERIALS": "Cuir Maya Hide, Mousse injectée EVA, Ventilation paume mesh, Velcro poignet 8cm",
+        "CARE": "Essuyer, aérer, séchage air libre",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 28,
+      "name": "Mitaines Boxe Focus",
+      "nameFr": "Mitaines Boxe Focus",
+      "discipline": "boxing",
+      "brand": "Cleto Reyes",
+      "price": 649,
+      "originalPrice": null,
+      "rating": 4.8,
+      "reviews": 56,
+      "badge": "bestseller",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=800&fit=crop"
+      ],
+      "description": "Mitaines focus Cleto Reyes, courbure anatomique, mousse multi-densité, cuir premium.",
+      "shortDescription": "Mitaines Cleto Reyes Focus - Courbure anatomique, mousse multi-densité, cuir vachette premium.",
+      "colors": ["Noir", "Noir/Or"],
+      "sizes": ["Taille unique"],
+      "weights": [],
+      "stockDetail": {
+        "Noir": 8, "Noir/Or": 6,
+        "Taille unique": 14
+      },
+      "specifications": {
+        "SKU": "CA-BOX-028",
+        "BRAND": "Cleto Reyes",
+        "WEIGHT": "0.6 kg (paire)",
+        "MATERIALS": "Cuir vachette authentique, Mousse multi-densité courbée, Poignée ergonomique, Sangle poignet",
+        "CARE": "Essuyer, aérer, baume cuir mensuel",
+        "ORIGIN": "Mexique",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 29,
+      "name": "Huile Muay Thai Liniment",
+      "nameFr": "Huile Muay Thai Liniment",
+      "discipline": "muaythai",
+      "brand": "Twins Special",
+      "price": 199,
+      "originalPrice": null,
+      "rating": 4.9,
+      "reviews": 234,
+      "badge": "bestseller",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=800&fit=crop"
+      ],
+      "description": "Huile liniment Twins traditionnelle, réchauffe muscles, prévient courbatures, 120ml.",
+      "shortDescription": "Huile Twins Liniment 120ml - Traditionnelle, réchauffe muscles, prévient courbatures, avant/après entraînement.",
+      "colors": ["Transparent (flacon brun)"],
+      "sizes": ["120ml"],
+      "weights": [],
+      "stockDetail": {
+        "Transparent (flacon brun)": 50,
+        "120ml": 50
+      },
+      "specifications": {
+        "SKU": "CA-MUAY-029",
+        "BRAND": "Twins Special",
+        "WEIGHT": "0.15 kg",
+        "MATERIALS": "Huile minérale, Menthol, Camphre, Méthyl salicylate, Eucalyptol, Flacon brun 120ml avec bouchon doseur",
+        "CARE": "Conserver à température ambiante, tenir hors portée enfants",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "2 ans date fabrication"
+      }
+    },
+    {
+      "id": 30,
+      "name": "Short Muay Thai Femme",
+      "nameFr": "Short Muay Thai Femme",
+      "discipline": "muaythai",
+      "brand": "Fairtex",
+      "price": 379,
+      "originalPrice": 479,
+      "rating": 4.7,
+      "reviews": 89,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop&crop=entropy"
+      ],
+      "description": "Short Muay Thai coupe femme Fairtex, taille haute, fentes latérales, tissu respirant.",
+      "shortDescription": "Short Fairtex Femme - Coupe féminine, taille haute, fentes latérales, satin respirant.",
+      "colors": ["Noir", "Noir/Rose", "Bleu/Blanc"],
+      "sizes": ["XS", "S", "M", "L"],
+      "weights": [],
+      "stockDetail": {
+        "XS": 5, "S": 10, "M": 8, "L": 5,
+        "Noir": 10, "Noir/Rose": 8, "Bleu/Blanc": 10
+      },
+      "specifications": {
+        "SKU": "CA-MUAY-030",
+        "BRAND": "Fairtex",
+        "WEIGHT": "0.1 kg",
+        "MATERIALS": "Satin polyester premium, Taille haute élastique, Fentes latérales 15cm, Coutures renforcées",
+        "CARE": "Lavage 30°C, séchage air libre",
+        "ORIGIN": "Thaïlande",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 31,
+      "name": "Kimono JJB Enfant",
+      "nameFr": "Kimono JJB Enfant",
+      "discipline": "jiujitsu",
+      "brand": "Venum",
+      "price": 549,
+      "originalPrice": 699,
+      "rating": 4.8,
+      "reviews": 67,
+      "badge": "sale",
+      "stock": "instock",
+      "image": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=800&fit=crop"
+      ],
+      "description": "Kimono JJB enfants tailles 000-4, coton perlé léger, renforts genoux, ceinture blanche incluse.",
+      "shortDescription": "Kimono Venum Kids - Tailles 000 à 4, coton perlé léger, renforts genoux, ceinture blanche incluse.",
+      "colors": ["Blanc", "Bleu"],
+      "sizes": ["000", "00", "0", "1", "2", "3", "4"],
+      "weights": [],
+      "stockDetail": {
+        "000": 3, "00": 5, "0": 8, "1": 10, "2": 8, "3": 5, "4": 3,
+        "Blanc": 22, "Bleu": 20
+      },
+      "specifications": {
+        "SKU": "CA-JJB-031",
+        "BRAND": "Venum",
+        "WEIGHT": "0.6 kg (taille 2)",
+        "MATERIALS": "Coton perlé 350gsm (veste), Ripstop 250gsm (pantalon), Renforts genoux, Ceinture blanche incluse",
+        "CARE": "Lavage 30°C, séchage air libre, PAS de sèche-linge",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    },
+    {
+      "id": 32,
+      "name": "Sac Frappe Enfant 80cm",
+      "nameFr": "Sac Frappe Enfant 80cm",
+      "discipline": "kickboxing",
+      "brand": "RDX Sports",
+      "price": 899,
+      "originalPrice": 1199,
+      "rating": 4.5,
+      "reviews": 45,
+      "badge": "sale",
+      "stock": "lowstock",
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&h=800&fit=crop"
+      ],
+      "description": "Sac frappe junior 80cm, remplissage mousse souple, hauteur ajustable, base lestée.",
+      "shortDescription": "Sac RDX Junior 80cm - Remplissage mousse souple, hauteur ajustable, base lestée stable.",
+      "colors": ["Noir/Rouge", "Bleu/Noir", "Noir/Or"],
+      "sizes": ["80cm"],
+      "weights": ["~15kg rempli"],
+      "stockDetail": {
+        "Noir/Rouge": 3, "Bleu/Noir": 3, "Noir/Or": 2,
+        "80cm": 8,
+        "~15kg rempli": 8
+      },
+      "specifications": {
+        "SKU": "CA-KB-032",
+        "BRAND": "RDX Sports",
+        "WEIGHT": "15 kg (rempli), 3 kg (vide)",
+        "MATERIALS": "Cuir PU Maya Hide, Remplissage mousse souple, Hauteur ajustable 100-140cm, Base lestée eau/sable",
+        "CARE": "Essuyer, vérifier base, retendre chaînes si besoin",
+        "ORIGIN": "Pakistan",
+        "WARRANTY": "1 an défaut fabrication"
+      }
+    }
+  ],
+  "categories": [
+    { "id": "mma", "name": "MMA / Grappling", "nameFr": "MMA / Grappling", "count": 6 },
+    { "id": "boxing", "name": "Boxe Anglaise", "nameFr": "Boxe Anglaise", "count": 5 },
+    { "id": "muaythai", "name": "Muay Thai", "nameFr": "Muay Thai", "count": 5 },
+    { "id": "jiujitsu", "name": "Jiu-Jitsu Brésilien", "nameFr": "Jiu-Jitsu Brésilien", "count": 5 },
+    { "id": "kickboxing", "name": "Kickboxing", "nameFr": "Kickboxing", "count": 5 }
+  ],
+  "brands": [
+    { "id": "venum", "name": "Venum", "count": 6 },
+    { "id": "fairtex", "name": "Fairtex", "count": 4 },
+    { "id": "twins", "name": "Twins Special", "count": 3 },
+    { "id": "topking", "name": "Top King", "count": 3 },
+    { "id": "rdx", "name": "RDX Sports", "count": 5 },
+    { "id": "hayabusa", "name": "Hayabusa", "count": 3 },
+    { "id": "cleto", "name": "Cleto Reyes", "count": 2 },
+    { "id": "winning", "name": "Winning", "count": 1 }
+  ]
+}
